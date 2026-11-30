@@ -2,6 +2,8 @@
 
 Choose by the question the graph should answer, then tune against actual node sizes and labels. Preserve known `x`/`y` by omitting layout.
 
+The external class examples below require a G6Lite build that includes the layout refactor and `@antv/layout@^2.1.0` as a direct dependency. For the published G6Lite `0.1.0`, use built-in string names such as `dagre`. Import and register optional layouts from `@antv/g6-lite/layouts/*`, or load the same release's `g6-lite-layouts.min.js` alongside the main UMD script and register from `G6LiteLayouts`.
+
 ## Decision table
 
 | Need | Layout | Useful starting options | Loading |
@@ -54,21 +56,24 @@ The same pattern applies to `CircularLayout`, `GridLayout`, `DagreLayout`, `Conc
 
 ## CDN: use built-in layouts or load @antv/layout separately
 
-The UMD main entry `https://unpkg.com/@antv/g6-lite` includes the four built-in force-directed layouts. For other layouts, load `@antv/layout` from a CDN and pass the layout class:
+Use the built-in force-directed layouts with the main UMD script. To use a layout class, serve the `g6-lite.min.js` from a G6Lite build that includes the layout refactor and load the AntV Layout UMD script:
 
 ```html
-<script src="https://unpkg.com/@antv/g6-lite"></script>
-<script src="https://unpkg.com/@antv/layout"></script>
+<div id="container" style="width: 100%; height: 360px"></div>
+<script src="./g6-lite.min.js"></script>
+<script src="https://unpkg.com/@antv/layout@2.1.0/dist/index.min.js"></script>
 <script>
   const graph = new G6Lite.Graph({
     container: '#container',
-    data,
-    layout: { type: AntVLayout.MindmapLayout, direction: 'H' },
+    data: {
+      nodes: [{ id: 'root' }, { id: 'branch' }],
+      edges: [{ source: 'root', target: 'branch' }],
+    },
+    layout: { type: Layout.MindmapLayout, direction: 'H' },
   });
+  graph.render().catch(console.error);
 </script>
 ```
-
-Resolve one version for all scripts rather than independently resolving `latest` during a release.
 
 ## Relayout and fitting
 

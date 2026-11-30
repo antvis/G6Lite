@@ -98,7 +98,7 @@ Use a connected tree with one root and no cycles.
 | `branchColors` | `string[]` | Built-in 10 colors; writes data._branchColor, which needs an explicit style function to affect colors |
 | `getWidth` | `(node: GraphNode) => number` | Returns 100 |
 | `getHeight` | `(node: GraphNode) => number` | Returns 40 |
-| `getSide` | `(node: GraphNode, index: number, parentSide?: 'left' \| 'right') => 'left' \| 'right'` | Returns right; node contains only id and data |
+| `getSide` | `(node: GraphNode, index: number, parentSide?: 'left' \| 'right') => 'left' \| 'right'` | Defaults to right. To access application data, look up the original node by ID. |
 
 The first parentless input node becomes root; otherwise the first node does. Root position is (0, 0). Use levelGap/nodeGap; legacy hGap/vGap names are not supported.
 

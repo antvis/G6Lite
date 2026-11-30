@@ -8,7 +8,7 @@ Start with the observed failure and a small reproduction. Retain the application
 | --- | --- | --- |
 | `G6Lite` is undefined | Script response, status, CSP, load order | Load the UMD entry before initialization; show an actionable load error |
 | Blank canvas | Actual container bounds, selector, WebGL, console errors | Use an existing sized client-side DOM element; reduce to two nodes |
-| All nodes overlap | Coordinates, layout type, optional registration | Supply coordinates or load/register the selected layout |
+| All nodes overlap | Coordinates, layout type, and installed version | Supply coordinates or use the selected layout's API for that version |
 | Missing labels/borders | `node.style` fields and callback return values | Use `label`, `labelColor`, `strokeWidth`; remove G6 v5 option shapes |
 | State styles do not apply | State names, configuration location, whole-object node style function | Use per-field node style callbacks and node/edge `stateStyles` |
 | Dragging fails after arrows were added | Arrow value types | Use boolean `endArrow`/`startArrow`, numeric `arrowSize` |
@@ -25,7 +25,7 @@ Start with the observed failure and a small reproduction. Retain the application
 
 1. Record package version, input size, browser/device, container dimensions, error text, and relevant failing requests.
 2. Reduce to valid node IDs, existing edge endpoints, a sized container, and a built-in layout or supplied coordinates.
-3. Add labels/styles, interactions, Combo, optional layouts, and extensions back according to the failing feature. Confirm the first addition that reproduces it.
+3. Add labels/styles, interactions, Combo, external layouts, and extensions back according to the failing feature. Confirm the first addition that reproduces it.
 4. Compare that configuration to installed declarations and an official example. If it is a library defect, retain the minimal reproduction and expected/observed behavior.
 
 For React/SSR, Graph construction belongs in a client effect. Static imports of the ESM package are not evidence that Graph can render server-side. For async refresh, check whether `setData()` ran before `render()` completed; no initialized runtime exists at that point.

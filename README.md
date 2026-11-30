@@ -85,11 +85,11 @@ Only package-root exports from `@antv/g6-lite` and `package.json#exports` are pu
 
 ## CDN / UMD
 
-Use the UMD build directly in a browser without a bundler. It exposes `window.G6Lite` and includes the runtime dependencies and built-in force-directed layouts (`force`, `force-atlas2`, `d3-force`, `fruchterman`). Other `@antv/layout` algorithms can be passed as layout classes; see [Built-in and external layouts](https://g6lite.antv.vision/en/docs/guides/layout-overview#builtin-and-external-layouts). See [Optional layouts](https://g6lite.antv.vision/en/docs/guides/layout-overview#optional-layouts) for additional registered layouts.
+Use the UMD build in a browser to access `window.G6Lite`. This example uses the built-in `force` layout in `0.1.0`. See the [layout overview](https://g6lite.antv.vision/en/docs/guides/layout-overview) for layout options by version.
 
 ```html
 <div id="container" style="width: 100%; height: 500px"></div>
-<script src="https://cdn.jsdelivr.net/npm/@antv/g6-lite/dist/g6-lite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@antv/g6-lite@0.1.0/dist/g6-lite.min.js"></script>
 <script>
   const graph = new G6Lite.Graph({
     container: '#container',

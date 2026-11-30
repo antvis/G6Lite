@@ -608,7 +608,7 @@ const layout: LayoutConfig = {
 | `branchColors` | Writes the branch color to `data._branchColor` for style functions to read. | `string[]` | Built-in palette of 10 colors |
 | `getWidth` | Gets the node width. | `(node: GraphNode) => number` | Returns `100` |
 | `getHeight` | Gets the node height. | `(node: GraphNode) => number` | Returns `40` |
-| `getSide` | Chooses the side for a branch. The callback's node contains only `id` and `data`. | `(node: GraphNode, index: number, parentSide?: 'left' \| 'right') => 'left' \| 'right'` | Returns `'right'` |
+| `getSide` | Chooses the side for a branch. To access application data, look up the original node by `id`. | `(node: GraphNode, index: number, parentSide?: 'left' \| 'right') => 'left' \| 'right'` | Returns `'right'` |
 
 #### Indented tree (indented) [#config-layout-indented]
 

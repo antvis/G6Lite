@@ -115,7 +115,7 @@ export async function run(container: string | HTMLElement) {
     data,
     node: { type: 'rect', style: (n) => getNodeStyle(n) },
     edge: { type: 'polyline', style: { stroke: getEdgeColor, lineWidth: 1.5, router: 'fishbone', endArrow: false, startArrow: false } },
-    layout: { type: FishboneLayout, direction: 'LR', categoryGap: 180, itemGap: 44, itemHStep: 50, categoryDistance: 200 },
+    layout: { type: FishboneLayout, direction: 'LR', categoryGap: 180, itemHStep: 50, categoryDistance: 200 },
     behaviors: ['zoom-canvas', 'drag-canvas'],
     theme: 'light',
   });

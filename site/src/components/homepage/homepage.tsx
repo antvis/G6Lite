@@ -107,7 +107,7 @@ export async function Homepage({ locale = 'zh' }: { locale?: Locale }) {
               <Link
                 prefetch={false}
                 className={styles.advantageLink}
-                href={localizedPath('/docs/metrics/performance#bundle-size', locale)}
+                href={localizedPath('/docs/metrics/performance#umd-size', locale)}
               >
                 {copy.performance.sizeLink} <ArrowRight aria-hidden="true" />
               </Link>

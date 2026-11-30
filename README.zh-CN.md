@@ -85,11 +85,11 @@ await graph.render();
 
 ## CDN / UMD
 
-无需构建工具，在浏览器中直接加载 UMD 包即可使用 `window.G6Lite`。主脚本包含运行时依赖和内置力导向布局（`force`、`force-atlas2`、`d3-force`、`fruchterman`）。其他 `@antv/layout` 算法可作为布局类传入，见[内置与外部布局](https://g6lite.antv.vision/docs/guides/layout-overview#builtin-and-external-layouts)。可选布局的接入方式见[布局总览](https://g6lite.antv.vision/docs/guides/layout-overview#optional-layouts)。
+无需构建工具，在浏览器中直接加载 UMD 包即可使用 `window.G6Lite`。以下示例使用 `0.1.0` 中内置的 `force`。其他算法的接入方式随 G6Lite 版本变化，见[布局总览](https://g6lite.antv.vision/docs/guides/layout-overview)。
 
 ```html
 <div id="container" style="width: 100%; height: 500px"></div>
-<script src="https://cdn.jsdelivr.net/npm/@antv/g6-lite/dist/g6-lite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@antv/g6-lite@0.1.0/dist/g6-lite.min.js"></script>
 <script>
   const graph = new G6Lite.Graph({
     container: '#container',

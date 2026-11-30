@@ -57,5 +57,24 @@ for (const example of definitions) {
   }
   matrix.push({ id: example.id, file: example.file, category: example.category, bilingualFields: true, documentation: docs.map((d) => d.href), reverseLinks: true, htmlAndMarkdown: true, visualScope: 'Existing runtime; representative cases are browser-checked separately' });
 }
+
+// Check the actual production output, where class names can be minified.
+const showcaseLayouts = {
+  'org-chart': 'DagreLayout',
+  mindmap: 'MindmapLayout',
+  fishbone: 'FishboneLayout',
+};
+for (const [id, layout] of Object.entries(showcaseLayouts)) {
+  for (const locale of ['zh', 'en']) {
+    for (const theme of ['light', 'dark']) {
+      const file = path.join(root, 'out/showcase', locale, id, theme, 'data.json');
+      const { source } = JSON.parse(fs.readFileSync(file, 'utf8'));
+      if (!source.includes(`import { ${layout} } from '@antv/layout';`) || !source.includes(`"type": ${layout},`)) {
+        throw new Error(`Homepage example ${id} (${locale}, ${theme}) must use ${layout}`);
+      }
+    }
+  }
+}
+
 if (process.argv.includes('--json')) console.log(JSON.stringify(matrix, null, 2));
-else console.log(matrix.length + ' example identities, bilingual descriptions, links and exact editor/Markdown/LLM runtime sources verified.');
+else console.log(matrix.length + ' examples and homepage layout imports verified in the static output.');

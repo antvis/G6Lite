@@ -1,9 +1,10 @@
 {
   "version": "0.1.0",
-  "measuredAt": "2026-11-27",
-  "gzipBytes": 118214,
+  "measuredAt": "2026-11-30",
+  "gzipBytes": 150304,
   "unitBytes": 1000,
   "entry": "dist/g6-lite.min.js",
   "compression": "Gzip -9",
-  "command": "gzip -9 -c dist/g6-lite.min.js | wc -c"
+  "source": "https://registry.npmjs.org/@antv/g6-lite/-/g6-lite-0.1.0.tgz",
+  "command": "gzip -9 -c package/dist/g6-lite.min.js | wc -c"
 }

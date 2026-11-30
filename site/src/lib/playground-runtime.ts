@@ -81,7 +81,7 @@ function rewriteImports(code: string): string {
   output = output.replace(/^import\s*(["'])([^"']+)\1\s*;?$/gm, '');
 
   if (/^import[\s{*]/m.test(output)) {
-    throw new Error('Playground supports static imports of @antv/g6-lite, its optional layouts, lil-gui, demo-panel, and tooling only');
+    throw new Error('Playground supports static imports of @antv/g6-lite, @antv/layout, lil-gui, demo-panel, and tooling only');
   }
   return output;
 }

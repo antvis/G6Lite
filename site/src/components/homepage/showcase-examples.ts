@@ -219,7 +219,8 @@ export function showcaseOptions(id: ShowcaseId, locale: Locale, dark = false): O
       direction: 'H',
       levelGap: 40,
       nodeGap: 120,
-      getSide: (node: GraphNode) => (node.data?.side === 'left' ? 'left' : 'right'),
+      getSide: (_node: GraphNode, index: number, parentSide?: 'left' | 'right') =>
+        parentSide ?? (index < 2 ? 'left' : 'right'),
     };
     options.edge = {
       type: 'cubic',
@@ -268,12 +269,6 @@ export function showcaseOptions(id: ShowcaseId, locale: Locale, dark = false): O
     nodes: labels.map((label) => ({ id: label })),
     edges: links.map(([source, target]) => ({ source: labels[source], target: labels[target] })),
   };
-  if (id === 'mindmap') {
-    const leftBranches = new Set([1, 2, 5, 6]);
-    options.data.nodes.forEach((node, index) => {
-      if (index > 0) node.data = { side: leftBranches.has(index) ? 'left' : 'right' };
-    });
-  }
   const groups =
     id === 'org-chart'
       ? [0, 3, 0, 1, 3, 0, 0]

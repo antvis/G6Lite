@@ -98,7 +98,7 @@ import { NodeDocExample as LayoutDocExample } from '@/components/node-doc-exampl
 | `branchColors` | `string[]` | 内置 10 色；结果写入节点 data._branchColor，需样式函数读取才会着色 |
 | `getWidth` | `(node: GraphNode) => number` | 返回 100 |
 | `getHeight` | `(node: GraphNode) => number` | 返回 40 |
-| `getSide` | `(node: GraphNode, index: number, parentSide?: 'left' \| 'right') => 'left' \| 'right'` | 返回 right；node 仅包含 id 和 data |
+| `getSide` | `(node: GraphNode, index: number, parentSide?: 'left' \| 'right') => 'left' \| 'right'` | 默认返回 right。需要原始业务数据时，用节点 ID 查找输入数据。 |
 
 根取输入中第一个无父节点；没有时取第一个节点，根坐标 (0, 0)。不支持旧写法 hGap/vGap，使用 levelGap/nodeGap。
 

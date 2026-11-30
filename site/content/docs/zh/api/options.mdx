@@ -608,7 +608,7 @@ const layout: LayoutConfig = {
 | `branchColors` | 将分支颜色写入 `data._branchColor`，可在样式函数中读取。 | `string[]` | 内置 10 色 |
 | `getWidth` | 获取节点宽度。 | `(node: GraphNode) => number` | 返回 `100` |
 | `getHeight` | 获取节点高度。 | `(node: GraphNode) => number` | 返回 `40` |
-| `getSide` | 决定分支放在哪一侧。回调中的节点只包含 `id` 和 `data`。 | `(node: GraphNode, index: number, parentSide?: 'left' \| 'right') => 'left' \| 'right'` | 返回 `'right'` |
+| `getSide` | 决定分支所在侧。需要原始业务数据时，用节点 `id` 查找输入数据。 | `(node: GraphNode, index: number, parentSide?: 'left' \| 'right') => 'left' \| 'right'` | 返回 `'right'` |
 
 #### 缩进树 (indented) [#config-layout-indented]
 

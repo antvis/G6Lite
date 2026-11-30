@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Graph, type GraphData, type NodeGraphEvent } from '@antv/g6-lite';
+import { DagreLayout } from '@antv/layout';
 
 type Props = {
   data: GraphData;
@@ -16,7 +17,8 @@ type Runtime = {
 };
 
 // Pass immutable data snapshots: <RelationshipGraph data={data} onNodeClick={openDetails} />.
-// The host application needs React and @antv/g6-lite; no repository demo helpers are used.
+// This template requires React, a G6Lite build with layout class support, and @antv/layout@^2.1.0.
+// For the published G6Lite 0.1.0, remove the DagreLayout import and use type: 'dagre' below.
 export function RelationshipGraph({ data, onNodeClick }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const runtimeRef = useRef<Runtime | null>(null);
@@ -48,7 +50,7 @@ export function RelationshipGraph({ data, onNodeClick }: Props) {
           style: { stroke: '#94a3b8', endArrow: true, arrowSize: 6 },
           stateStyles: { inactive: { opacity: 0.15 } },
         },
-        layout: { type: 'dagre', rankdir: 'LR', ranksep: 100 },
+        layout: { type: DagreLayout, rankdir: 'LR', ranksep: 100 },
         behaviors: [
           'zoom-canvas',
           'drag-canvas',

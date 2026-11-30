@@ -3,9 +3,9 @@ title: Performance comparison
 description: First-draw timing and browser bundle sizes for G6Lite, G6, Sigma.js, and ECharts on the same graph data
 ---
 
-This comparison covers G6Lite, G6, Sigma.js, and the ECharts Graph series. All renderers receive the same precomputed positions, and all bundles use the same build settings. The 2026-11-13 comparison used a local G6Lite development build whose version field was `0.1.0`, rather than the package later published to npm.
+This page records first-draw timings and UMD file sizes for G6Lite, G6, Sigma.js, and the ECharts Graph series. Each renderer receives the same precomputed positions in the first-draw test. The G6Lite timing from November 13, 2026 uses a local development build whose version field was `0.1.0`.
 
-The original record did not retain a source commit or package integrity identifier for that development build, so these results apply only to that build. First-draw performance of the published package needs a separate measurement. The [CDN file sizes](#umd-size) below have been measured again using the published npm package.
+The original record did not retain a source commit or package integrity identifier for that development build, so these results apply only to that build. First-draw performance of the published package needs a separate measurement. See [UMD file sizes](#umd-size) for measurements of the layout-refactor build and published CDN files.
 
 <span id="library-selection-comparison" style={{ display: 'block', scrollMarginTop: '8rem' }} />
 
@@ -38,27 +38,31 @@ The table shows the median time in milliseconds from graph creation through two 
 
 These results apply only to the environment above and do not certify minimum supported browser versions. See [Minimum browser versions](/en/docs/compatibility/browser#minimum-browser-versions) for capability version references and the remaining acceptance scope.
 
-## Browser bundle size [#bundle-size]
+<span id="bundle-size" style={{ display: 'block', scrollMarginTop: '8rem' }} />
 
-esbuild 0.21.5 bundles each npm entry and its dependencies into a single minified browser script. The G6Lite measurement uses the default entry, with optional layouts imported separately as needed. ECharts imports GraphChart and CanvasRenderer only. Sigma.js includes Graphology. Sizes are in KiB and exclude source maps.
+## UMD file sizes [#umd-size]
 
-| npm package | Minified (KiB) | gzip -9 (KiB) |
-| --- | ---: | ---: |
-| `@antv/g6-lite` development build (`0.1.0`) | 511.3 | 159.5 |
-| `@antv/g6@5.1.1` | 1,435.3 | 413.4 |
-| `sigma@4.0.4` + `graphology@0.26.0` | 438.4 | 110.7 |
-| `echarts@6.1.0` | 386.3 | 130.2 |
+The homepage shows the [source build for the layout refactor in PR #75](https://github.com/antvis/G6Lite/commit/34bf8b6d8bdac3ee97f339e2f06314c279d7c865). On November 30, 2026, `npm run size` measured `dist/g6-lite.min.js` at **118,503 bytes (118.5 kB)** with the default Node.js gzip settings. The minified file before compression was 408.1 kB. This build includes four built-in force-directed layouts and the runtime dependencies. Import other layouts as needed from `@antv/layout`. [Built-in and external layouts](/en/docs/guides/layout-overview#builtin-and-external-layouts)
 
-### G6Lite CDN file sizes [#umd-size]
+The table below measures published CDN files with `gzip -9`. The G6Lite measurement uses the `@antv/g6-lite@0.1.0` npm package. The other libraries use their UMD files from unpkg. One kB is 1,000 bytes.
 
-These files come from the published npm package `@antv/g6-lite@0.1.0`, downloaded again and measured with `gzip -9` on 2026-11-24. One kB is 1,000 bytes. The homepage uses the default script's measurement from the same run. These are the distributed UMD files, measured separately from the esbuild bundles above.
+| Library | UMD bundle | Minified (kB) | gzip -9 (kB) |
+| --- | --- | ---: | ---: |
+| `@antv/g6-lite@0.1.0` | `g6-lite.min.js` | 504.2 | 150.3 |
+| `@antv/g6@5.1.1` | `g6.min.js` | 1,383.3 | 390.6 |
+| `echarts@6.1.0` | `echarts.min.js` | 1,121.9 | 368.2 |
+| `sigma@4.0.4` + `graphology@0.26.0` | `sigma.min.js` + `graphology.umd.min.js` | 466.7 | 117.6 |
 
-| Published file | Contents | gzip -9 (kB) |
-| --- | --- | ---: |
-| `g6-lite.min.js` | Default script with rendering, interactions, and built-in layouts | 150.3 |
-| `g6-lite-layouts.min.js` | Six optional layouts, loaded when needed | 29.1 |
+### Reproduce UMD size measurements [#umd-measurement]
 
-Load the optional script before registering the layout you want to use. [Optional layouts](/en/docs/guides/layout-overview#optional-layouts)
+Build G6Lite from the source commit you want to measure, then run the size check.
+
+```bash
+npm run build
+npm run size
+```
+
+For published artifacts, download the UMD file for the version in the table and run `gzip -9 -c <file-path> | wc -c` to count bytes.
 
 ## Measuring your own graph [#performance-tuning]
 

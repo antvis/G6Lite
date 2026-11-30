@@ -762,9 +762,9 @@ console.log(client, point);
 
 ### setLayout() [#setlayout]
 
-`graph.setLayout(config: LayoutConfig): void`
+`graph.setLayout(config: LayoutConfig | LayoutConstructor): void`
 
-替换布局配置。要让已有的图按新配置重排，再调用 [layout()](#graph-layout-layout)。
+替换布局配置。可直接传入布局类，例如 `graph.setLayout(CircularLayout)`，也可通过 `config.type` 指定布局类并设置参数。导入和版本要求见[内置与外部布局](/docs/guides/layout-overview#builtin-and-external-layouts)。要按新配置重排，再调用 [layout()](#graph-layout-layout)。
 
 ### layout() [#graph-layout-layout]
 
@@ -775,7 +775,9 @@ console.log(client, point);
 <span id="graph-layout-代码与对应效果" style={{ display: 'block', scrollMarginTop: '8rem' }} />
 
 ```ts
-graph.setLayout({ type: 'circular' });
+import { CircularLayout } from '@antv/layout';
+
+graph.setLayout({ type: CircularLayout });
 await graph.layout();
 graph.fitView();
 ```
@@ -824,14 +826,15 @@ declare function runLayout(
 
 ```ts
 import { runLayout } from '@antv/g6-lite';
+import { DagreLayout } from '@antv/layout';
 
-const { nodes } = await runLayout(data, { type: 'dagre', rankdir: 'LR' });
+const { nodes } = await runLayout(data, { type: DagreLayout, rankdir: 'LR' });
 console.log(nodes);
 ```
 
 <Callout type="warn" title="独立计算的边界">
 
-执行顺序同布局配置参考：已注册同名扩展、内置函数式树布局、Worker、库算法。传 viewport 时，扩展 execute 上下文的 width/height 优先使用 viewport；显式 config.width/height 仍在 context.options 中。无 viewport 时，上下文尺寸回退到 config 或 800×600。
+字符串布局先查找已注册的同名扩展，再对内置算法尝试 G6Lite Worker，最后执行主线程算法。直接传入的布局类由自身实现负责计算。传 viewport 时，扩展 execute 上下文的 width/height 优先使用 viewport；显式 config.width/height 仍在 context.options 中。无 viewport 时，上下文尺寸回退到 config 或 800×600。
 
 独立 runLayout 不执行 Graph 的最终 fx/fy 覆盖，不运行 Graph transforms，也不发送 Graph 布局事件。返回后将坐标用于自己的渲染器；需要 Graph 的数据写回、状态和事件链时，使用实例 layout。
 

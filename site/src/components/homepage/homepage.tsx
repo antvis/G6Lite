@@ -101,13 +101,14 @@ export async function Homepage({ locale = 'zh' }: { locale?: Locale }) {
                 </div>
                 <code className={styles.bundleArtifact}>{bundleMeasurement.entry}</code>
                 <span className={styles.visualCaption}>
-                  v{bundleMeasurement.version} · {bundleMeasurement.measuredAt}
+                  {copy.performance.measurementSource} · {bundleMeasurement.sourceCommit.slice(0, 7)} ·{' '}
+                  {bundleMeasurement.measuredAt}
                 </span>
               </div>
               <Link
                 prefetch={false}
                 className={styles.advantageLink}
-                href={localizedPath('/docs/metrics/performance#bundle-size', locale)}
+                href={localizedPath('/docs/metrics/performance#umd-size', locale)}
               >
                 {copy.performance.sizeLink} <ArrowRight aria-hidden="true" />
               </Link>

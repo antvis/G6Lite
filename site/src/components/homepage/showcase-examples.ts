@@ -1,3 +1,4 @@
+import { DagreLayout, FishboneLayout, MindmapLayout } from '@antv/layout';
 import type { Graph, GraphNode, GraphOptions } from '../../../../src/index.ts';
 import type { Locale } from '@/lib/i18n';
 
@@ -183,7 +184,7 @@ export function showcaseOptions(id: ShowcaseId, locale: Locale, dark = false): O
       [2, 6],
     ];
     options.layout = {
-      type: 'dagre',
+      type: DagreLayout,
       rankdir: 'TB',
       nodesep: 32,
       ranksep: 70,
@@ -214,11 +215,12 @@ export function showcaseOptions(id: ShowcaseId, locale: Locale, dark = false): O
       [4, 8],
     ];
     options.layout = {
-      type: 'mindmap',
+      type: MindmapLayout,
       direction: 'H',
       levelGap: 40,
       nodeGap: 120,
-      getSide: (node: GraphNode) => (node.data?.side === 'left' ? 'left' : 'right'),
+      getSide: (_node: GraphNode, index: number, parentSide?: 'left' | 'right') =>
+        parentSide ?? (index < 2 ? 'left' : 'right'),
     };
     options.edge = {
       type: 'cubic',
@@ -239,7 +241,7 @@ export function showcaseOptions(id: ShowcaseId, locale: Locale, dark = false): O
       [4, 8],
     ];
     options.layout = {
-      type: 'fishbone',
+      type: FishboneLayout,
       direction: 'LR',
       categoryGap: 110,
       categoryDistance: 100,
@@ -267,12 +269,6 @@ export function showcaseOptions(id: ShowcaseId, locale: Locale, dark = false): O
     nodes: labels.map((label) => ({ id: label })),
     edges: links.map(([source, target]) => ({ source: labels[source], target: labels[target] })),
   };
-  if (id === 'mindmap') {
-    const leftBranches = new Set([1, 2, 5, 6]);
-    options.data.nodes.forEach((node, index) => {
-      if (index > 0) node.data = { side: leftBranches.has(index) ? 'left' : 'right' };
-    });
-  }
   const groups =
     id === 'org-chart'
       ? [0, 3, 0, 1, 3, 0, 0]

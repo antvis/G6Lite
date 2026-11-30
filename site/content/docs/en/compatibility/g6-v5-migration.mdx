@@ -34,7 +34,7 @@ export async function mountGraph(container: HTMLElement) {
       edges: [{ id: 'a-b', source: 'a', target: 'b' }],
     },
     node: { style: { label: (node) => node.id } },
-    layout: { type: 'circular', radius: 100 },
+    layout: { type: 'force', linkDistance: 100 },
     behaviors: ['zoom-canvas', 'drag-canvas', 'drag-node', 'click-select'],
   });
   try {

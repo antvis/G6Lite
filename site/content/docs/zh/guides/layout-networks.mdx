@@ -18,7 +18,7 @@ import { NodeDocExample } from '@/components/node-doc-example';
 
 示例默认使用放射布局。中心节点通过 `focusNode` 设为 `0`，圈间距通过 `unitRadius` 设为 68。用 **Layout** 切换布局，对比同一张关系图的排布。
 
-放射布局和 MDS 需要先注册。 [可选布局](/docs/guides/layout-overview#optional-layouts)
+从 `@antv/layout` 导入 `RadialLayout` 和 `MDSLayout` 后，可以直接作为 `layout.type` 传入。 [内置与外部布局](/docs/guides/layout-overview#builtin-and-external-layouts)
 
 <NodeDocExample id="layout-networks" locale="zh" focus="network-options" />
 

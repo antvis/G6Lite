@@ -76,7 +76,7 @@ export function quickStartOptions(): Omit<GraphOptions, 'container'> {
       },
     },
     edge: { style: { endArrow: true } },
-    layout: { type: 'circular', radius: 120 },
+    layout: { type: 'force', linkDistance: 120 },
     autoFit: { padding: 32 },
     behaviors: ['zoom-canvas', 'drag-canvas', 'drag-node', 'hover-highlight'],
   };

@@ -14,7 +14,7 @@ Read only the resources needed for the current task. Paths below are relative to
 | Task | Start here |
 | --- | --- |
 | Single HTML file or browser preview | Adapt [references/templates/standalone.html](references/templates/standalone.html); use the default CDN below |
-| React application | Adapt [references/templates/react-graph.tsx](references/templates/react-graph.tsx); retain the existing project's dependency version and styling conventions |
+| React application | Adapt [references/templates/react-graph.tsx](references/templates/react-graph.tsx) for the installed G6Lite version. See the template's notes for Dagre. |
 | Data, styles, events, selection, updates, or Combo | [references/api-recipes.md](references/api-recipes.md) |
 | Choose, configure, register, or switch layouts | [references/layouts.md](references/layouts.md) |
 | Improve visual clarity and interaction feedback | [references/visual-design.md](references/visual-design.md) |
@@ -25,7 +25,7 @@ Read only the resources needed for the current task. Paths below are relative to
 ## Work from the actual environment
 
 1. Identify the runtime/framework, input data, approximate node/edge counts, required interactions, and target viewport. Infer routine choices from the project; ask only when missing information changes the implementation.
-2. In an existing project, inspect the installed package version and public declarations before choosing options. These recipes reflect the 0.1.0 contract; a moving CDN may resolve a newer release. Match code to the version actually loaded.
+2. In an existing project, inspect the installed package version and public declarations before choosing options. The basic examples work with 0.1.0. External layout classes require a G6Lite build that includes the layout refactor.
 3. For a new graph, prove the container and data with a small runnable configuration. Preserve an existing working instance when modifying a graph.
 4. Add the selected layout, visual encoding, and interactions. Use public state/data APIs for updates and destroy the instance on unmount.
 5. Validate the requested behavior in a browser when available. Report the delivered files, how to run them, what was checked, and any capability still unverified.
@@ -42,7 +42,7 @@ Default to this unversioned URL for standalone examples and previews:
 
 It resolves npm's `latest` tag and the package's UMD entry, exposing `window.G6Lite`. Do not hardcode `0.1.0` throughout generated examples. When the user requests a fixed release or reproducible deployment, resolve and use that exact version. The unversioned URL does not upgrade an already loaded page.
 
-For an alternative CDN, use `https://cdn.jsdelivr.net/npm/@antv/g6-lite/dist/g6-lite.min.js`. Load one main script, not both. Optional layouts need an additional bundle and registration; see [layouts.md](references/layouts.md). When using companion bundles, resolve one version for all scripts rather than independently resolving `latest` during a release.
+For an alternative CDN, use `https://cdn.jsdelivr.net/npm/@antv/g6-lite/dist/g6-lite.min.js`. The layout loading steps depend on the G6Lite version. See [layouts.md](references/layouts.md) for the external class and 0.1.0 optional layout APIs.
 
 In bundled applications, use ESM:
 
@@ -56,7 +56,7 @@ const graph = new Graph({
     edges: [{ id: 'a-b', source: 'a', target: 'b' }],
   },
   node: { style: { label: (node) => node.name ?? node.id } },
-  layout: { type: 'dagre', rankdir: 'LR', ranksep: 80 },
+  layout: { type: 'force', linkDistance: 100 },
   behaviors: ['zoom-canvas', 'drag-canvas', 'drag-node', 'hover-highlight'],
 });
 await graph.render();
@@ -67,7 +67,7 @@ The container must already exist, have nonzero width/height, and use `position: 
 
 ## Contract details that prevent common failures
 
-- Import runtime APIs from the package root or documented exports such as `@antv/g6-lite/layouts/mindmap`. Do not deep-import source or distribution internals in application code; CDN browser distribution URLs are separate.
+- Import runtime APIs from the package root. Import layout classes such as `MindmapLayout` from `@antv/layout`. Do not deep-import source or distribution internals in application code; CDN browser distribution URLs are separate.
 - Nodes need unique string IDs and edges must reference existing node IDs. Give edges stable explicit IDs when selection or updates must survive data replacement.
 - Node borders use `node.style.strokeWidth`; labels use `node.style.label`, `labelColor`, `labelFontSize`, and `labelPlacement`. Do not use nested `node.label` objects.
 - Arrows use `edge.style.endArrow: true` and `arrowSize: 6`; `startArrow` is also boolean. Arrow objects such as `{ fill, size }` are unsupported and can cause rendering errors during dragging in 0.1.0.
@@ -75,7 +75,7 @@ The container must already exist, have nonzero width/height, and use `position: 
 - Use `hover-highlight`, not `hover-element`. To dim unrelated elements, combine `{ type: 'hover-highlight', inactiveState: 'inactive' }` with `stateStyles.inactive`; related elements use `stateStyles.highlight`.
 - Omitting `behaviors` enables default canvas zoom/drag. A supplied array replaces defaults; `[]` disables them. Include each required behavior explicitly.
 - Await `render()`, `setData()`, and `layout()`. `setData()` replaces data and normally fits the view; pass `{ fitView: false }` to retain the camera. Incremental mutations schedule drawing without another `render()`.
-- `setLayout()` configures only; follow it with `await graph.layout()`. Registered optional layouts execute on the main thread. A resolved Promise alone does not prove that a Worker ran or a cancelled layout was applied.
+- Follow `setLayout()` with `await graph.layout()` to compute new positions. G6Lite's Worker option applies to string-named built-in layouts.
 - Custom stateful extensions need a factory returning a fresh instance and cleanup of owned listeners, DOM, timers, or Workers. Use public `ExtensionContext` rather than renderer internals.
 
 ## Capability boundary

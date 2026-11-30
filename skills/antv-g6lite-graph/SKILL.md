@@ -14,7 +14,7 @@ Read only the resources needed for the current task. Paths below are relative to
 | Task | Start here |
 | --- | --- |
 | Single HTML file or browser preview | Adapt [references/templates/standalone.html](references/templates/standalone.html); use the default CDN below |
-| React application | Adapt [references/templates/react-graph.tsx](references/templates/react-graph.tsx); retain the existing project's dependency version and styling conventions |
+| React application | Adapt [references/templates/react-graph.tsx](references/templates/react-graph.tsx) for the installed G6Lite version. See the template's notes for Dagre. |
 | Data, styles, events, selection, updates, or Combo | [references/api-recipes.md](references/api-recipes.md) |
 | Choose, configure, register, or switch layouts | [references/layouts.md](references/layouts.md) |
 | Improve visual clarity and interaction feedback | [references/visual-design.md](references/visual-design.md) |
@@ -75,7 +75,7 @@ The container must already exist, have nonzero width/height, and use `position: 
 - Use `hover-highlight`, not `hover-element`. To dim unrelated elements, combine `{ type: 'hover-highlight', inactiveState: 'inactive' }` with `stateStyles.inactive`; related elements use `stateStyles.highlight`.
 - Omitting `behaviors` enables default canvas zoom/drag. A supplied array replaces defaults; `[]` disables them. Include each required behavior explicitly.
 - Await `render()`, `setData()`, and `layout()`. `setData()` replaces data and normally fits the view; pass `{ fitView: false }` to retain the camera. Incremental mutations schedule drawing without another `render()`.
-- Follow `setLayout()` with `await graph.layout()` to compute new positions. External layout classes and registered layout extensions execute on the main thread.
+- Follow `setLayout()` with `await graph.layout()` to compute new positions. G6Lite's Worker option applies to string-named built-in layouts.
 - Custom stateful extensions need a factory returning a fresh instance and cleanup of owned listeners, DOM, timers, or Workers. Use public `ExtensionContext` rather than renderer internals.
 
 ## Capability boundary

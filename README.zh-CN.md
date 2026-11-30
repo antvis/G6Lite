@@ -110,7 +110,7 @@ await graph.render();
 - [jsDelivr](https://cdn.jsdelivr.net/npm/@antv/g6-lite/dist/g6-lite.min.js)
 - [UNPKG](https://unpkg.com/@antv/g6-lite/dist/g6-lite.min.js)
 
-minzip 徽章记录 Bundlephobia 对 npm 入口的测量值；UMD 徽章通过 UNPKG 测量完整 CDN 文件的下载体积。
+UMD gzip 徽章测量 UNPKG 提供的完整 UMD 文件体积。
 
 ## 继续阅读
 

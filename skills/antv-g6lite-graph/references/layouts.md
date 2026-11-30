@@ -91,8 +91,8 @@ if (!graph.destroyed) graph.fitView({ padding: 48 });
 
 ## Workers and scale
 
-- Built-in library layouts may attempt a Worker at 1,000 nodes when `worker` is omitted. `worker: true` requests a Worker; `worker: false` disables the attempt.
-- Custom layout classes, including tree layouts imported from `@antv/layout`, execute on the main thread. `worker: true` does not move custom layout code.
+- String-named built-in layouts may attempt a G6Lite Worker at 1,000 nodes or more when `worker` is omitted. Use `worker: true` to request a G6Lite Worker or `worker: false` to disable it.
+- Registered layout extensions and imported layout classes manage their own execution.
 - Worker configuration and transferred data must be structured-cloneable. Use `worker: false` when algorithm callbacks are required. Node/edge rendering style callbacks are separate from layout configuration.
 - Creation, loading, transfer, or computation failures can fall back to the main thread. Confirm Worker requests and execution threads; neither `worker: true` nor successful layout proves off-thread computation.
 - Keep emitted ESM Worker assets and relative paths. UMD does not guarantee standalone Worker assets; prefer bundled ESM when off-thread execution is required.

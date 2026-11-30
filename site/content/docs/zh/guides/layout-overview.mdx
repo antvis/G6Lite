@@ -55,7 +55,7 @@ const graph = new Graph({
 
 也可以省略配置对象，直接传布局类：`layout: DagreLayout`。
 
-外部布局类在主线程执行，不支持 Worker。
+外部布局类由各自的实现负责计算。`layout.worker` 调度的是 G6Lite 的字符串内置布局。
 
 ## 其他布局 [#optional-layouts]
 
@@ -66,8 +66,6 @@ import { RadialLayout } from '@antv/layout';
 
 const layout = { type: RadialLayout, focusNode: '0', unitRadius: 68 };
 ```
-
-这些布局类也在主线程运行。
 
 ## 配置与示例
 

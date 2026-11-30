@@ -110,7 +110,7 @@ Use the UMD build in a browser to access `window.G6Lite`. This example uses the 
 - [jsDelivr](https://cdn.jsdelivr.net/npm/@antv/g6-lite/dist/g6-lite.min.js)
 - [UNPKG](https://unpkg.com/@antv/g6-lite/dist/g6-lite.min.js)
 
-The minzip badge records Bundlephobia's measurement of the npm entry. The UMD badge measures the complete CDN download via UNPKG.
+The UMD gzip badge measures the complete UMD file served by UNPKG.
 
 ## Learn More
 

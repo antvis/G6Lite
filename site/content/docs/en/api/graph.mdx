@@ -762,9 +762,9 @@ console.log(client, point);
 
 ### setLayout() [#setlayout]
 
-`graph.setLayout(config: LayoutConfig): void`
+`graph.setLayout(config: LayoutConfig | LayoutConstructor): void`
 
-Replaces the layout configuration. External layout classes imported from `@antv/layout` can be passed directly as `config.type` without registration. To rearrange an existing graph with the new configuration, call [layout()](#graph-layout-layout).
+Replaces the layout configuration. Pass a layout class directly, as in `graph.setLayout(CircularLayout)`, or set it as `config.type` alongside algorithm options. See [Built-in and external layouts](/en/docs/guides/layout-overview#builtin-and-external-layouts) for imports and version requirements. Call [layout()](#graph-layout-layout) to rearrange the graph.
 
 ### layout() [#graph-layout-layout]
 
@@ -834,7 +834,7 @@ console.log(nodes);
 
 <Callout type="warn" title="Standalone calculation boundaries">
 
-String-named layouts resolve through a registered extension, Worker, then the main-thread library algorithm. Layout classes imported from `@antv/layout` execute directly on the main thread. With viewport, extension execute context width/height prefer viewport values; explicit config.width/height remain in context.options. Without viewport, context dimensions fall back to config or 800×600.
+For a string name, G6Lite checks for a registered extension first. Built-in algorithms can use a G6Lite Worker and fall back to the main-thread algorithm. A layout class manages its own execution. With viewport, extension execute context width/height prefer viewport values; explicit config.width/height remain in context.options. Without viewport, context dimensions fall back to config or 800×600.
 
 Standalone runLayout does not perform Graph's final fx/fy override, execute Graph transforms, or emit Graph layout events. Use results in your own renderer; use instance layout for Graph's writeback, state, and event sequence.
 

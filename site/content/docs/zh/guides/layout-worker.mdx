@@ -9,7 +9,7 @@ Worker 可以把布局计算放到后台线程，让画布在计算期间保持�
 
 ## 启用方式
 
-布局是否尝试在后台计算，由 `layout.worker` 设置。
+`layout.worker` 控制内置布局是否尝试使用 G6Lite Worker。
 
 ```ts
 layout: { type: 'force-atlas2', worker: true, maxIteration: 100 },
@@ -17,11 +17,11 @@ layout: { type: 'force-atlas2', worker: true, maxIteration: 100 },
 
 | layout.worker | Graph 中的行为 |
 | --- | --- |
-| 省略 | 节点数 ≥ 1000 时尝试启用；低于 1000 时走主线程 |
-| true | 对字符串形式的内置布局尝试 Worker；从 `@antv/layout` 导入的布局类和注册扩展均在主线程执行 |
-| false | 显式关闭，包括大图 |
+| 省略 | 字符串形式的内置布局在节点数 ≥ 1000 时尝试启用 |
+| true | 对字符串形式的内置布局尝试使用 G6Lite Worker |
+| false | 关闭 G6Lite Worker，包括大图 |
 
-独立 runLayout 没有按节点数自动启用的行为。Worker 失败会回退到同一算法的主线程实现；具体执行顺序和默认迭代值见[布局参考](/docs/guides/layout#worker)。
+已注册的同名扩展优先。注册扩展和导入的布局类自行管理计算。独立调用 `runLayout` 时按显式的 `worker` 值启用 G6Lite Worker。Worker 失败会回退到同一算法的主线程实现，见[布局参考](/docs/guides/layout#worker)。
 
 ## 代码与对应效果
 
@@ -41,7 +41,7 @@ Worker 仅收到节点 id/x/y/data 和边 source/target/data。Graph 在结果�
 
 ## 取消与清理
 
-在渲染完成的实例上调用 graph.cancelLayout()，可终止该实例正在使用的 Worker 并放弃结果；不会回滚已完成布局，也不会影响其他 Graph 的 Worker。继续切换时，重新 setLayout 后 await layout。
+在渲染完成的实例上调用 `graph.cancelLayout()`，可以终止该实例的 G6Lite Worker 并放弃本次布局结果。自定义布局自己管理后台任务与资源。继续切换时，调用 `setLayout()` 后等待 `layout()`。
 
 示例的 generation 检查还保护应用自己的完成提示和 fitView，避免过期调用结束后继续执行这些副作用。卸载时调用 graph.destroy()；自行创建的按钮、计时器和订阅也要清理。
 

@@ -28,7 +28,8 @@ const zh = {
     loadTitle: '轻量加载',
     loadDescription: '核心入口与布局算法分离，按需加载所选布局，降低初始化阶段的加载开销。',
     measured: 'UMD 包体积',
-    umdScope: '含内置布局和依赖',
+    umdScope: '含 4 种内置力导向布局和依赖',
+    measurementSource: '源码构建',
     sizeLink: '查看体积测量口径',
     interactionTitle: '高性能渲染',
     interactionDescription:
@@ -182,7 +183,8 @@ const en: typeof zh = {
     loadTitle: 'Lightweight loading',
     loadDescription: 'Layout algorithms load on demand, keeping the initial core bundle small.',
     measured: 'UMD bundle size',
-    umdScope: 'Includes built-in layouts and dependencies',
+    umdScope: 'Includes four built-in force layouts and dependencies',
+    measurementSource: 'Source build',
     sizeLink: 'How we measure bundle size',
     interactionTitle: 'High-performance rendering',
     interactionDescription:

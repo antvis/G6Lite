@@ -3,9 +3,9 @@ title: 性能对比
 description: 同一图数据下 G6Lite、G6、Sigma.js 与 ECharts 的首绘耗时和浏览器包体积
 ---
 
-本页比较 G6Lite、G6、Sigma.js 和 ECharts 的 Graph 系列。首绘使用同一份预置坐标数据，包体积使用同一种构建方式。2026-11-13 的对比测试使用 G6Lite 本地开发构建，当时的版本字段为 `0.1.0`；它不是后来发布到 npm 的正式包。
+本页记录 G6Lite、G6、Sigma.js 和 ECharts Graph 系列的首绘耗时与 UMD 文件体积。首绘使用同一份预置坐标数据。2026-11-13 的 G6Lite 首绘测试使用版本字段为 `0.1.0` 的本地开发构建。
 
-原始记录未保存该开发构建的源码提交号或包完整性标识，因此这些结果仅对应当时的构建。正式包的首绘性能需要单独复测；下方 [CDN 文件体积](#umd-size)已按 npm 正式发布包重新测量。
+原始记录未保存该开发构建的源码提交号或包完整性标识，因此这些结果仅对应当时的构建。正式包的首绘性能需要单独复测。下方 [UMD 文件体积](#umd-size)列出布局重构构建和已发布 CDN 产物的测量值。
 
 <span id="常用图库选型对比" style={{ display: 'block', scrollMarginTop: '8rem' }} />
 
@@ -36,9 +36,11 @@ description: 同一图数据下 G6Lite、G6、Sigma.js 与 ECharts 的首绘耗�
 
 <span id="bundle-size" style={{ display: 'block', scrollMarginTop: '8rem' }} />
 
-## G6Lite CDN 文件体积 [#umd-size]
+## UMD 文件体积 [#umd-size]
 
-G6Lite 的发布数据来自 npm 上的 `@antv/g6-lite@0.1.0`，与首页使用同一口径。其他库测量自 unpkg 上发布的 UMD 产物。1 kB = 1,000 字节。
+首页展示 [PR #75 的布局重构源码构建](https://github.com/antvis/G6Lite/commit/34bf8b6d8bdac3ee97f339e2f06314c279d7c865)。2026-11-30 构建后运行 `npm run size`，用 Node.js 的默认 gzip 设置测得 `dist/g6-lite.min.js` 为 **118,503 字节（118.5 kB）**，压缩前为 408.1 kB。该构建包含四种内置力导向布局和运行时依赖。其他布局可从 `@antv/layout` 按需导入。 [内置与外部布局](/docs/guides/layout-overview#builtin-and-external-layouts)
+
+下表使用 `gzip -9` 测量已发布的 CDN 产物。G6Lite 使用 npm 上的 `@antv/g6-lite@0.1.0`，其他库使用 unpkg 上的 UMD 文件。1 kB = 1,000 字节。
 
 | 库 | UMD 产物 | 压缩前（kB） | gzip 后（kB） |
 | --- | --- | ---: | ---: |
@@ -47,7 +49,16 @@ G6Lite 的发布数据来自 npm 上的 `@antv/g6-lite@0.1.0`，与首页使用�
 | `echarts@6.1.0` | `echarts.min.js` | 1,121.9 | 368.2 |
 | `sigma@4.0.4` + `graphology@0.26.0` | `sigma.min.js` + `graphology.umd.min.js` | 466.7 | 117.6 |
 
-布局重构的本地开发构建记录为 408.1 kB，gzip 后为 118.2 kB。该构建只内置四种力导向布局，其他布局从 `@antv/layout` 导入后在主线程执行。 [内置与外部布局](/docs/guides/layout-overview#builtin-and-external-layouts)
+### 复测 UMD 体积 [#umd-measurement]
+
+从要测量的源码提交构建 G6Lite，再运行体积检查。
+
+```bash
+npm run build
+npm run size
+```
+
+测量已发布产物时，下载表中对应版本的 UMD 文件，再用 `gzip -9 -c <文件路径> | wc -c` 获取字节数。
 
 ## 业务图怎么测 [#performance-tuning]
 

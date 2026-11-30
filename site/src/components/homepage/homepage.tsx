@@ -101,7 +101,8 @@ export async function Homepage({ locale = 'zh' }: { locale?: Locale }) {
                 </div>
                 <code className={styles.bundleArtifact}>{bundleMeasurement.entry}</code>
                 <span className={styles.visualCaption}>
-                  v{bundleMeasurement.version} · {bundleMeasurement.measuredAt}
+                  {copy.performance.measurementSource} · {bundleMeasurement.sourceCommit.slice(0, 7)} ·{' '}
+                  {bundleMeasurement.measuredAt}
                 </span>
               </div>
               <Link

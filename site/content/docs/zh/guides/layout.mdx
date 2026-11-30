@@ -149,7 +149,7 @@ graph.fitView({ padding: 48, maxZoom: 1 });
 
 ## Worker
 
-字符串形式的内置布局可通过 `worker: true` 尝试在后台线程计算，图达到 1000 个节点时默认尝试启用。从 `@antv/layout` 导入的布局类及自定义布局类无法传入 Worker，始终在主线程执行。算法参数包含函数时，可设置 `worker: false` 在主线程计算。启用、回退和取消示例见 [Worker 布局指南](/docs/guides/layout-worker)。
+字符串形式的内置布局可通过 `worker: true` 尝试使用 G6Lite Worker。省略该选项时，达到 1000 个节点的内置布局会默认尝试启用。注册扩展和导入的布局类自行管理计算。内置算法参数包含函数时，可设置 `worker: false` 在主线程计算。启用、回退和取消示例见 [Worker 布局指南](/docs/guides/layout-worker)。
 
 ## 常见问题
 

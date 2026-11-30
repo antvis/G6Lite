@@ -55,7 +55,7 @@ const graph = new Graph({
 
 You can also pass the class directly without an options object: `layout: DagreLayout`.
 
-External layout classes run on the main thread and do not support Workers.
+External layout classes manage their own execution. `layout.worker` controls the G6Lite Worker for string-named built-in layouts.
 
 ## Other layouts [#optional-layouts]
 
@@ -66,8 +66,6 @@ import { RadialLayout } from '@antv/layout';
 
 const layout = { type: RadialLayout, focusNode: '0', unitRadius: 68 };
 ```
-
-These layout classes also run on the main thread.
 
 ## Configuration and example
 

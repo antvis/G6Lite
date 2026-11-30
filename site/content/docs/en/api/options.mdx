@@ -20,7 +20,7 @@ import { NodeDocExample } from '@/components/node-doc-example';
 | `node` | Sets node shapes, appearance, state styles, labels, and decorations. | [`NodeConfig`](#options-node) | `circle` with theme and built-in styles |
 | `edge` | Sets edge shapes, line styles, arrowheads, labels, and state styles. | [`EdgeConfig`](#options-edge) | `line` with theme and built-in styles |
 | `combo` | Sets the appearance, labels, and collapsed shapes of all Combos. Define membership through `data.combos` and each node's `comboId`. | [`ComboConfig`](#options-combo) | Default Combo styles |
-| `layout` | Sets the algorithm and parameters used to position nodes. | [`LayoutConfig`](#options-layout) | Existing `x` and `y`, with missing axes set to `0` |
+| `layout` | Sets the algorithm and its parameters. Pass a layout class directly to use its defaults. | [`LayoutConfig`](#options-layout) or `LayoutConstructor` | Existing `x` and `y`, with missing axes set to `0` |
 | `behaviors` | Configures interactions such as zoom, drag, and selection. An explicit array replaces the defaults. Pass `[]` to disable all behaviors. | [`BehaviorOption[]`](#options-behaviors) | `['zoom-canvas', 'drag-canvas']` |
 | `transforms` | Enables custom transforms or parallel edge separation. | [`TransformOption[]`](#transforms) | — |
 | `plugins` | Configures registered plugins to mount in the graph container. | [`PluginOption[]`](#plugins) | No plugins |
@@ -552,7 +552,7 @@ See the [Labels and icons guide](/en/docs/guides/label#global-label-policies) fo
 | Property | Description | Type | Default |
 | --- | --- | --- | --- |
 | `type` | Required. A built-in layout name (`'force'`, `'force-atlas2'`, `'d3-force'`, `'fruchterman'`), a registered layout name, or a layout class imported from `@antv/layout` (such as `DagreLayout`). Unknown names use random placement. | `string \| LayoutConstructor` | — |
-| `worker` | Set to `false` to disable. Only string-named built-in layouts support Workers; layout classes imported from `@antv/layout` and custom layout classes run on the main thread. See the [layout guide](/en/docs/guides/layout#worker) for execution order and fallback behavior. | `boolean` | Graph attempts to use a Worker by default at 1,000 nodes or more for string-named built-in layouts |
+| `worker` | Controls whether a string-named built-in layout attempts to use a G6Lite Worker. See the [layout guide](/en/docs/guides/layout#worker) for execution order and fallback. | `boolean` | Graph attempts a Worker at 1,000 nodes or more for string-named built-in layouts |
 | `width` | Width used for layout computation. | `number` | Current canvas width |
 | `height` | Height used for layout computation. | `number` | Current canvas height |
 | `center` | Layout center. Each algorithm decides whether to use it. | `[number, number]` | `[width / 2, height / 2]` |

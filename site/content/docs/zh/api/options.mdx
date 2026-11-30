@@ -20,7 +20,7 @@ import { NodeDocExample } from '@/components/node-doc-example';
 | `node` | 设置节点形状、外观、状态样式、标签和装饰。 | [`NodeConfig`](#options-node) | `circle`，使用主题和内置样式 |
 | `edge` | 设置边的形状、线条、箭头、标签和状态样式。 | [`EdgeConfig`](#options-edge) | `line`，使用主题和内置样式 |
 | `combo` | 设置所有 Combo 的外观、标签和折叠形态。分组关系由 `data.combos` 和节点的 `comboId` 声明。 | [`ComboConfig`](#options-combo) | 使用默认分组样式 |
-| `layout` | 指定布局算法及其参数，用于计算节点位置。 | [`LayoutConfig`](#options-layout) | 使用已有 `x`、`y`，缺省轴为 `0` |
+| `layout` | 指定布局算法及其参数。可直接传入布局类以使用其默认参数。 | [`LayoutConfig`](#options-layout) 或 `LayoutConstructor` | 使用已有 `x`、`y`，缺省轴为 `0` |
 | `behaviors` | 配置缩放、拖拽、选择等交互。显式数组替换默认行为，`[]` 禁用全部行为。 | [`BehaviorOption[]`](#options-behaviors) | `['zoom-canvas', 'drag-canvas']` |
 | `transforms` | 启用自定义数据处理或平行边分离。 | [`TransformOption[]`](#transforms) | — |
 | `plugins` | 配置要在图容器中挂载的已注册插件。 | [`PluginOption[]`](#plugins) | 无插件 |
@@ -552,7 +552,7 @@ graph.updateNodeData('A', { score: 80 });
 | 属性 | 描述 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | `type` | 必填。内置布局名称（`'force'`、`'force-atlas2'`、`'d3-force'`、`'fruchterman'`）、已注册的布局名，或直接从 `@antv/layout` 导入的布局类（如 `DagreLayout`）。未知名称采用随机坐标。 | `string \| LayoutConstructor` | — |
-| `worker` | 设为 `false` 可关闭。仅字符串形式的内置布局支持 Worker；从 `@antv/layout` 导入的布局类和自定义布局类在主线程执行。执行顺序与回退见[布局指南](/docs/guides/layout#worker)。 | `boolean` | Graph 中节点数 ≥ 1000 且为字符串内置布局时默认尝试启用 |
+| `worker` | 控制字符串形式的内置布局是否尝试使用 G6Lite Worker。执行顺序与回退见[布局指南](/docs/guides/layout#worker)。 | `boolean` | Graph 中节点数 ≥ 1000 且为字符串内置布局时默认尝试启用 |
 | `width` | 布局计算使用的宽度。 | `number` | 当前画布宽度 |
 | `height` | 布局计算使用的高度。 | `number` | 当前画布高度 |
 | `center` | 布局中心，是否使用由算法决定。 | `[number, number]` | `[width / 2, height / 2]` |

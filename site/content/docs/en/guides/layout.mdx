@@ -151,7 +151,7 @@ Layout may change existing x/y. Graph's fx/fy override the corresponding final a
 
 ## Worker
 
-Graph supplies worker: true when node count ≥ 1000 and worker is omitted for string-named built-in layouts. Layout classes imported from `@antv/layout` and custom layout classes cannot be transferred to a Worker and always run on the main thread. Standalone runLayout has no automatic switch. Execution order is registered extension → Worker → main-thread library. Worker creation, cloning, or execution failures fall back to the same main-thread algorithm, which may block again.
+Graph attempts a G6Lite Worker for string-named built-in layouts when `worker` is omitted and the graph has 1,000 nodes or more. Registered extensions take precedence, and they manage their own execution, as do imported layout classes. Standalone `runLayout` requires an explicit Worker request. Worker creation, cloning, or execution failures fall back to the same main-thread algorithm.
 
 Prefer explicit worker: false for function-valued options. See [layout methods](/en/docs/api/graph#layout) for cancellation. Successful configuration does not prove a Worker actually ran.
 

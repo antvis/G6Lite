@@ -42,7 +42,7 @@ const graph = new Graph({
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -106,7 +106,7 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 
 export function run(container: HTMLElement) {
   const layout: LayoutConfig = { type: 'force', linkDistance: 100 };
-  return render(container, layout, network(layout.type));
+  return render(container, layout, network('force'));
 }
 ```
 

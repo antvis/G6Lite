@@ -47,7 +47,7 @@
 | `node`                                                                                      | Sets node shapes, appearance, state styles, labels, and decorations.                                                                                           | [`NodeConfig`](#options-node)                                                        | `circle` with theme and built-in styles            |
 | `edge`                                                                                      | Sets edge shapes, line styles, arrowheads, labels, and state styles.                                                                                           | [`EdgeConfig`](#options-edge)                                                        | `line` with theme and built-in styles              |
 | `combo`                                                                                     | Sets the appearance, labels, and collapsed shapes of all Combos. Define membership through `data.combos` and each node's `comboId`.                            | [`ComboConfig`](#options-combo)                                                      | Default Combo styles                               |
-| `layout`                                                                                    | Sets the algorithm and parameters used to position nodes.                                                                                                      | [`LayoutConfig`](#options-layout)                                                    | Existing `x` and `y`, with missing axes set to `0` |
+| `layout`                                                                                    | Sets the algorithm and its parameters. Pass a layout class directly to use its defaults.                                                                       | [`LayoutConfig`](#options-layout) or `LayoutConstructor`                             | Existing `x` and `y`, with missing axes set to `0` |
 | `behaviors`                                                                                 | Configures interactions such as zoom, drag, and selection. An explicit array replaces the defaults. Pass `[]` to disable all behaviors.                        | [`BehaviorOption[]`](#options-behaviors)                                             | `['zoom-canvas', 'drag-canvas']`                   |
 | `transforms`                                                                                | Enables custom transforms or parallel edge separation.                                                                                                         | [`TransformOption[]`](#transforms)                                                   | —                                                  |
 | `plugins`                                                                                   | Configures registered plugins to mount in the graph container.                                                                                                 | [`PluginOption[]`](#plugins)                                                         | No plugins                                         |
@@ -71,6 +71,7 @@ This configuration creates a left-to-right dependency graph and places Cache and
 
 ```ts
 import { Graph } from '@antv/g6-lite';
+import { DagreLayout } from '@antv/layout';
 
 export async function run(container: HTMLElement) {
   const graph = new Graph({
@@ -127,7 +128,7 @@ export async function run(container: HTMLElement) {
       },
     },
     // #endregion element-options
-    layout: { type: 'dagre', rankdir: 'LR', ranksep: 84, nodesep: 16, nodeSize: 96 },
+    layout: { type: DagreLayout, rankdir: 'LR', ranksep: 84, nodesep: 16, nodeSize: 96 },
     label: { hideOnLowZoom: false, scaleWithZoom: false },
     behaviors: ['click-select', 'drag-canvas', 'zoom-canvas'],
     autoFit: { padding: 36 },
@@ -279,6 +280,7 @@ The example uses `comboId` to group nodes and `parentId` to nest groups.
 
 ```ts
 import { Graph, type GraphNode } from '@antv/g6-lite';
+import { CircularLayout } from '@antv/layout';
 
 // Without a layout, x and y position each node.
 const nodes: GraphNode[] = [
@@ -293,7 +295,7 @@ const graph = new Graph({
 await graph.render();
 
 // Enable circular layout and pass fx through setData() to fix A's x coordinate.
-graph.setLayout({ type: 'circular' });
+graph.setLayout({ type: CircularLayout });
 await graph.setData({
   nodes: [{ id: 'A', fx: 100 }, { id: 'B' }],
   edges: [],
@@ -1176,20 +1178,22 @@ See the [Labels and icons guide](/en/docs/guides/label#global-label-policies) fo
 
 ### Common options [#config-layout-common]
 
-| Property        | Description                                                                                                                                              | Type               | Default                                                          |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ---------------------------------------------------------------- |
-| `type`          | Required. A built-in or registered layout name, such as `'dagre'` or `'grid'`. Unknown names use random placement. Register optional layouts before use. | `string`           | —                                                                |
-| `worker`        | Set to `false` to disable. See the [layout guide](/en/docs/guides/layout#worker) for execution order and fallback behavior.                              | `boolean`          | Graph attempts to use a Worker by default at 1,000 nodes or more |
-| `width`         | Width used for layout computation.                                                                                                                       | `number`           | Current canvas width                                             |
-| `height`        | Height used for layout computation.                                                                                                                      | `number`           | Current canvas height                                            |
-| `center`        | Layout center. Each algorithm decides whether to use it.                                                                                                 | `[number, number]` | `[width / 2, height / 2]`                                        |
-| `[key: string]` | Algorithm-specific options such as `rankdir`, `nodesep`, and `ranksep` for `dagre`. See [supported layouts](/en/docs/guides/layout#supported-layouts).   | `unknown`          | Depends on the algorithm                                         |
+| Property        | Description                                                                                                                                                                                                                          | Type                          | Default                                                                          |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------- | -------------------------------------------------------------------------------- |
+| `type`          | Required. A built-in layout name (`'force'`, `'force-atlas2'`, `'d3-force'`, `'fruchterman'`), a registered layout name, or a layout class imported from `@antv/layout` (such as `DagreLayout`). Unknown names use random placement. | `string \| LayoutConstructor` | —                                                                                |
+| `worker`        | Controls whether a string-named built-in layout attempts to use a G6Lite Worker. See the [layout guide](/en/docs/guides/layout#worker) for execution order and fallback.                                                             | `boolean`                     | Graph attempts a Worker at 1,000 nodes or more for string-named built-in layouts |
+| `width`         | Width used for layout computation.                                                                                                                                                                                                   | `number`                      | Current canvas width                                                             |
+| `height`        | Height used for layout computation.                                                                                                                                                                                                  | `number`                      | Current canvas height                                                            |
+| `center`        | Layout center. Each algorithm decides whether to use it.                                                                                                                                                                             | `[number, number]`            | `[width / 2, height / 2]`                                                        |
+| `[key: string]` | Algorithm-specific options such as `rankdir`, `nodesep`, and `ranksep` for `dagre`. See [supported layouts](/en/docs/guides/layout#supported-layouts).                                                                               | `unknown`                     | Depends on the algorithm                                                         |
 
 `width`, `height`, and `center` use graph coordinates. Graph uses the canvas dimensions in CSS pixels as the default layout width and height. `mindmap`, `indented`, and `fishbone` use their own sizing and spacing options.
 
 ### Tree layouts [#config-tree-layout-fields]
 
 The same tree can appear as a mind map, an indented list, or a fishbone diagram. Declare nodes in `nodes` and express each parent-to-child relationship as an edge from `source` to `target`. Use a connected tree with one root.
+
+All three are external layouts. Import `MindmapLayout`, `IndentedLayout`, or `FishboneLayout` from `@antv/layout` and pass the class as `layout.type`; no registration is required.
 
 <div className="effect-table">
   | Layout                                                 | Preview                                                                                             | When to use it                                               |
@@ -1209,10 +1213,11 @@ Branches extend horizontally from a central topic. This example uses ID prefixes
 
 ```ts
 import type { GraphNode, LayoutConfig } from '@antv/g6-lite';
+import { MindmapLayout } from '@antv/layout';
 
 const leftBranches = new Set(['A', 'C']);
 const layout: LayoutConfig = {
-  type: 'mindmap',
+  type: MindmapLayout,
   direction: 'H',
   levelGap: 100,
   nodeGap: 24,
@@ -1230,14 +1235,16 @@ const layout: LayoutConfig = {
 | `branchColors` | Writes the branch color to `data._branchColor` for style functions to read.                                                                           | `string[]`                                                                              | Built-in palette of 10 colors |
 | `getWidth`     | Gets the node width.                                                                                                                                  | `(node: GraphNode) => number`                                                           | Returns `100`                 |
 | `getHeight`    | Gets the node height.                                                                                                                                 | `(node: GraphNode) => number`                                                           | Returns `40`                  |
-| `getSide`      | Chooses the side for a branch. The callback's node contains only `id` and `data`.                                                                     | `(node: GraphNode, index: number, parentSide?: 'left' \| 'right') => 'left' \| 'right'` | Returns `'right'`             |
+| `getSide`      | Chooses the side for a branch. To access application data, look up the original node by `id`.                                                         | `(node: GraphNode, index: number, parentSide?: 'left' \| 'right') => 'left' \| 'right'` | Returns `'right'`             |
 
 #### Indented tree (indented) [#config-layout-indented]
 
 Each node occupies a row. Children appear below their parents and indent farther at each level. Use `indent` for horizontal spacing and `rowHeight` for vertical spacing.
 
 ```ts
-const layout: LayoutConfig = { type: 'indented', indent: 72, rowHeight: 30 };
+import { IndentedLayout } from '@antv/layout';
+
+const layout: LayoutConfig = { type: IndentedLayout, indent: 72, rowHeight: 30 };
 const edge: EdgeConfig = { type: 'polyline', style: { router: 'indented', endArrow: false } };
 ```
 
@@ -1255,7 +1262,9 @@ const edge: EdgeConfig = { type: 'polyline', style: { router: 'indented', endArr
 Use three levels for a problem, categories of causes, and individual causes. `categoryGap` spaces the categories along the spine and `categoryDistance` moves them away from it.
 
 ```ts
-const layout: LayoutConfig = { type: 'fishbone', categoryGap: 156, categoryDistance: 130, itemHStep: 54 };
+import { FishboneLayout } from '@antv/layout';
+
+const layout: LayoutConfig = { type: FishboneLayout, categoryGap: 156, categoryDistance: 130, itemHStep: 54 };
 const edge: EdgeConfig = { type: 'polyline', style: { router: 'fishbone', endArrow: false } };
 ```
 
@@ -1271,7 +1280,7 @@ const edge: EdgeConfig = { type: 'polyline', style: { router: 'fishbone', endArr
 
 ### Layout options [#config-library-layout-fields]
 
-Set the layout `type` and its options in `layout`. For example, `layout: { type: 'dagre', rankdir: 'LR' }` arranges a flow from left to right.
+Set the layout `type` and its options in `layout`. For example, `layout: { type: DagreLayout, rankdir: 'LR' }` arranges a flow from left to right.
 
 | Layout type                        | Example options                               | Effect                                                                                       |
 | ---------------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------- |
@@ -1292,9 +1301,9 @@ Set the layout `type` and its options in `layout`. For example, `layout: { type:
 
 ```ts
 const layouts: Record<string, LayoutConfig> = {
-  grid: { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 },
-  circular: { type: 'circular', radius: 100 },
-  dagre: { type: 'dagre', rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
+  grid: { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 },
+  circular: { type: CircularLayout, radius: 100 },
+  dagre: { type: DagreLayout, rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
 };
 ```
 
@@ -1303,6 +1312,9 @@ const layouts: Record<string, LayoutConfig> = {
 ```ts
 import { Graph, type FitViewOptions, type LayoutConfig } from '@antv/g6-lite';
 import GUI from 'lil-gui';
+import { GridLayout } from '@antv/layout';
+import { CircularLayout } from '@antv/layout';
+import { DagreLayout } from '@antv/layout';
 
 export function getFitOptions(): FitViewOptions {
   return { padding: [56, 48, 76, 48] };
@@ -1311,9 +1323,9 @@ export function getFitOptions(): FitViewOptions {
 export async function run(container: HTMLElement) {
   // #region layout-options
   const layouts: Record<string, LayoutConfig> = {
-    grid: { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 },
-    circular: { type: 'circular', radius: 100 },
-    dagre: { type: 'dagre', rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
+    grid: { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 },
+    circular: { type: CircularLayout, radius: 100 },
+    dagre: { type: DagreLayout, rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
   };
   // #endregion layout-options
   const graph = new Graph({

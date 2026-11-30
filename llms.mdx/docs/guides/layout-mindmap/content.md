@@ -14,18 +14,16 @@
 
 ## 基本用法 [#基本用法]
 
-这是可选布局。先导入并注册，再设置 `layout.type`。CDN 接入见[可选布局](/docs/guides/layout-overview#optional-layouts)。
+这是外部布局。从 `@antv/layout` 导入布局类并作为 `layout.type` 传入，无需注册。详见[内置与外部布局](/docs/guides/layout-overview#builtin-and-external-layouts)。
 
 ```ts
-import { Graph, register } from '@antv/g6-lite';
-import mindmap from '@antv/g6-lite/layouts/mindmap';
-
-register('layout', 'mindmap', mindmap);
+import { Graph } from '@antv/g6-lite';
+import { MindmapLayout } from '@antv/layout';
 
 const graph = new Graph({
   container,
   data,
-  layout: { type: 'mindmap' },
+  layout: { type: MindmapLayout },
 });
 ```
 
@@ -49,9 +47,9 @@ const graph = new Graph({
 
 
 ```ts
-import { Graph, register, type GraphNode, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphNode, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
 
-import mindmap from '@antv/g6-lite/layouts/mindmap';
+import { MindmapLayout } from '@antv/layout';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -97,9 +95,8 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 }
 
 export function run(container: HTMLElement) {
-  register('layout', 'mindmap', mindmap);
   const layout: LayoutConfig = {
-    type: 'mindmap',
+    type: MindmapLayout,
     direction: 'H',
     levelGap: 100,
     nodeGap: 24,
@@ -107,7 +104,7 @@ export function run(container: HTMLElement) {
     getHeight: (node: GraphNode) => node.id.length === 1 ? 64 : 16,
     getSide: (node: GraphNode) => /^[AC]/.test(node.id) ? 'left' : 'right',
   };
-  return render(container, layout, tree(layout.type));
+  return render(container, layout, tree('mindmap'));
 }
 ```
 

@@ -17,10 +17,12 @@ Use a circle for networks without a hierarchy, or a spiral for ordered nodes.
 Set the layout type with `layout.type`.
 
 ```ts
+import { CircularLayout } from '@antv/layout';
+
 const graph = new Graph({
   container,
   data,
-  layout: { type: 'circular' },
+  layout: { type: CircularLayout },
 });
 ```
 
@@ -42,7 +44,9 @@ Eight nodes sit on a circle with a radius of 100.
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+
+import { CircularLayout } from '@antv/layout';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -97,8 +101,8 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 }
 
 export function run(container: HTMLElement) {
-  const layout: LayoutConfig = { type: 'circular', radius: 100 };
-  return render(container, layout, arrangement(layout.type));
+  const layout: LayoutConfig = { type: CircularLayout, radius: 100 };
+  return render(container, layout, arrangement('circular'));
 }
 ```
 
@@ -109,7 +113,9 @@ export function run(container: HTMLElement) {
 Set `startRadius` and `endRadius` to different values and omit `radius`.
 
 ```ts
-const layout = { type: 'circular', startRadius: 30, endRadius: 140 };
+import { CircularLayout } from '@antv/layout';
+
+const layout = { type: CircularLayout, startRadius: 30, endRadius: 140 };
 ```
 
 [Compare Grid, Circular, and Dagre](/en/docs/guides/layout-arrangements)

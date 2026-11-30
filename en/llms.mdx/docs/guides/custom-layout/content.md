@@ -6,6 +6,8 @@
 
 Use a `LayoutExtension` to calculate node positions from graph data. This example arranges nodes in a row with equal spacing. See the [Layout overview](/en/docs/guides/layout-overview) for built-in layouts.
 
+Existing layout classes imported from `@antv/layout` can be passed directly as `layout.type` without registration. Only a custom `LayoutExtension` needs to be registered with `register`.
+
 ## Implement and execute [#implement-and-execute]
 
 Read current data and runtime.options, retain node IDs/business fields, and return finite x/y. Reading options from runtime also supports standalone execution without init.
@@ -38,6 +40,7 @@ register('layout', 'docs-column', () => createColumnLayout());
 ```ts
 import { Graph, register, type ExtensionContext, type LayoutExtension } from '@antv/g6-lite';
 import GUI from 'lil-gui';
+import { GridLayout } from '@antv/layout';
 
 interface ColumnOptions extends Record<string, unknown> { gap?: number; delay?: number }
 function pause(signal: AbortSignal | undefined, delay: number) {
@@ -87,7 +90,7 @@ export async function run(container: HTMLElement) {
     const request = ++revision;
     status.textContent = mode === 'slow' ? 'Running slow layout…' : 'Running…';
     if (mode === 'grid') graph.cancelLayout();
-    graph.setLayout(mode === 'grid' ? { type: 'grid' } : { type: 'docs-column', gap: 100, delay: mode === 'slow' ? 180 : 0 });
+    graph.setLayout(mode === 'grid' ? { type: GridLayout } : { type: 'docs-column', gap: 100, delay: mode === 'slow' ? 180 : 0 });
     await graph.layout();
     if (graph.destroyed || request !== revision) return;
     graph.fitView({ padding: 56 });

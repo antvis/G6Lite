@@ -17,14 +17,14 @@
 
 示例默认使用放射布局。中心节点通过 `focusNode` 设为 `0`，圈间距通过 `unitRadius` 设为 68。用 **Layout** 切换布局，对比同一张关系图的排布。
 
-放射布局和 MDS 需要先注册。 [可选布局](/docs/guides/layout-overview#optional-layouts)
+从 `@antv/layout` 导入 `RadialLayout` 和 `MDSLayout` 后，可以直接作为 `layout.type` 传入。 [内置与外部布局](/docs/guides/layout-overview#builtin-and-external-layouts)
 
 
 
 ```ts
 const layouts: Record<string, LayoutConfig> = {
-  radial: { type: 'radial', focusNode: '0', unitRadius: 68 },
-  concentric: { type: 'concentric', sortBy: 'degree', nodeSize: 24 },
+  radial: { type: RadialLayout, focusNode: '0', unitRadius: 68 },
+  concentric: { type: ConcentricLayout, sortBy: 'degree', nodeSize: 24 },
   force: { type: 'force', linkDistance: 100 },
   'd3-force': { type: 'd3-force', linkDistance: 100 },
   'force-atlas2': { type: 'force-atlas2', kr: 12, kg: 0.5, preventOverlap: true, nodeSize: 24, maxIteration: 200 },
@@ -37,25 +37,22 @@ const layouts: Record<string, LayoutConfig> = {
     maxIteration: 250,
     minMovement: 0.05,
   },
-  mds: { type: 'mds', linkDistance: 80 },
+  mds: { type: MDSLayout, linkDistance: 80 },
 };
 ```
 
 **完整运行代码**
 
 ```ts
-import { Graph, register, type LayoutConfig } from '@antv/g6-lite';
-import mds from '@antv/g6-lite/layouts/mds';
-import radial from '@antv/g6-lite/layouts/radial';
+import { Graph, type LayoutConfig } from '@antv/g6-lite';
+import { ConcentricLayout, MDSLayout, RadialLayout } from '@antv/layout';
 import GUI from 'lil-gui';
 
 export async function run(container: HTMLElement) {
-  register('layout', 'mds', mds);
-  register('layout', 'radial', radial);
   // #region network-options
   const layouts: Record<string, LayoutConfig> = {
-    radial: { type: 'radial', focusNode: '0', unitRadius: 68 },
-    concentric: { type: 'concentric', sortBy: 'degree', nodeSize: 24 },
+    radial: { type: RadialLayout, focusNode: '0', unitRadius: 68 },
+    concentric: { type: ConcentricLayout, sortBy: 'degree', nodeSize: 24 },
     force: { type: 'force', linkDistance: 100 },
     'd3-force': { type: 'd3-force', linkDistance: 100 },
     'force-atlas2': { type: 'force-atlas2', kr: 12, kg: 0.5, preventOverlap: true, nodeSize: 24, maxIteration: 200 },
@@ -68,7 +65,7 @@ export async function run(container: HTMLElement) {
       maxIteration: 250,
       minMovement: 0.05,
     },
-    mds: { type: 'mds', linkDistance: 80 },
+    mds: { type: MDSLayout, linkDistance: 80 },
   };
   // #endregion network-options
   const connections = [

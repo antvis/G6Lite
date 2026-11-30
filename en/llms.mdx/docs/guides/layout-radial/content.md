@@ -14,18 +14,16 @@ Use it to see the direct and indirect relationships of an account, service, or d
 
 ## Basic usage [#basic-usage]
 
-This layout is optional. Import and register it before setting `layout.type`. For CDN usage, see [Optional layouts](/en/docs/guides/layout-overview#optional-layouts).
+This is an external layout. Import its class from `@antv/layout` and pass it as `layout.type`; no registration is required. See [Built-in and external layouts](/en/docs/guides/layout-overview#builtin-and-external-layouts).
 
 ```ts
-import { Graph, register } from '@antv/g6-lite';
-import radial from '@antv/g6-lite/layouts/radial';
-
-register('layout', 'radial', radial);
+import { Graph } from '@antv/g6-lite';
+import { RadialLayout } from '@antv/layout';
 
 const graph = new Graph({
   container,
   data,
-  layout: { type: 'radial' },
+  layout: { type: RadialLayout },
 });
 ```
 
@@ -47,9 +45,9 @@ The purple node `0` sits at the center, with 68 units between rings.
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
 
-import radial from '@antv/g6-lite/layouts/radial';
+import { RadialLayout } from '@antv/layout';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -112,9 +110,8 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 }
 
 export function run(container: HTMLElement) {
-  register('layout', 'radial', radial);
-  const layout: LayoutConfig = { type: 'radial', focusNode: '0', unitRadius: 68 };
-  return render(container, layout, network(layout.type));
+  const layout: LayoutConfig = { type: RadialLayout, focusNode: '0', unitRadius: 68 };
+  return render(container, layout, network('radial'));
 }
 ```
 

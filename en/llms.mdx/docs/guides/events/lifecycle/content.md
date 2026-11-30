@@ -58,6 +58,7 @@ for (const event of events) watch(event); // Before render: capture initial even
 ```ts
 import { Graph, type FitViewOptions, type GraphData, type GraphEventMap } from '@antv/g6-lite';
 import GUI from 'lil-gui';
+import { GridLayout } from '@antv/layout';
 
 export async function run(container: HTMLElement) {
   const initialData = (): GraphData => ({
@@ -71,7 +72,7 @@ export async function run(container: HTMLElement) {
   const graph = new Graph({
     container,
     data: initialData(),
-    layout: { type: 'grid', rows: 1, width: 320, height: 80 },
+    layout: { type: GridLayout, rows: 1, width: 320, height: 80 },
     node: { style: { size: 30, label: (node) => `${node.id}: ${node.data?.edits ?? 0}`, labelOffsetY: 8 } },
     behaviors: [],
     autoFit: fit,

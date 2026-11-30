@@ -1429,9 +1429,9 @@ console.log(client, point);
 
 ### setLayout() [#setlayout]
 
-`graph.setLayout(config: LayoutConfig): void`
+`graph.setLayout(config: LayoutConfig | LayoutConstructor): void`
 
-Replaces the layout configuration. To rearrange an existing graph with the new configuration, call [layout()](#graph-layout-layout).
+Replaces the layout configuration. Pass a layout class directly, as in `graph.setLayout(CircularLayout)`, or set it as `config.type` alongside algorithm options. See [Built-in and external layouts](/en/docs/guides/layout-overview#builtin-and-external-layouts) for imports and version requirements. Call [layout()](#graph-layout-layout) to rearrange the graph.
 
 ### layout() [#graph-layout-layout]
 
@@ -1442,7 +1442,9 @@ After the first render, recalculates and updates node positions using the curren
 <span id="graph-layout-code-and-rendered-result" style="{ display: 'block', scrollMarginTop: '8rem' }" />
 
 ```ts
-graph.setLayout({ type: 'circular' });
+import { CircularLayout } from '@antv/layout';
+
+graph.setLayout({ type: CircularLayout });
 await graph.layout();
 graph.fitView();
 ```
@@ -1491,13 +1493,14 @@ declare function runLayout(
 
 ```ts
 import { runLayout } from '@antv/g6-lite';
+import { DagreLayout } from '@antv/layout';
 
-const { nodes } = await runLayout(data, { type: 'dagre', rankdir: 'LR' });
+const { nodes } = await runLayout(data, { type: DagreLayout, rankdir: 'LR' });
 console.log(nodes);
 ```
 
 <Callout type="warn" title="Standalone calculation boundaries">
-  Execution order follows the configuration reference: registered names, built-in functional trees, Worker, then library algorithm. With viewport, extension execute context width/height prefer viewport values; explicit config.width/height remain in context.options. Without viewport, context dimensions fall back to config or 800×600.
+  For a string name, G6Lite checks for a registered extension first. Built-in algorithms can use a G6Lite Worker and fall back to the main-thread algorithm. A layout class manages its own execution. With viewport, extension execute context width/height prefer viewport values; explicit config.width/height remain in context.options. Without viewport, context dimensions fall back to config or 800×600.
 
   Standalone runLayout does not perform Graph's final fx/fy override, execute Graph transforms, or emit Graph layout events. Use results in your own renderer; use instance layout for Graph's writeback, state, and event sequence.
 </Callout>
@@ -1669,7 +1672,7 @@ See the [extension reference](/en/docs/api/extensions) for configuration and cal
 | `node`                                                                                      | Sets node shapes, appearance, state styles, labels, and decorations.                                                                                           | [`NodeConfig`](#options-node)                                                        | `circle` with theme and built-in styles            |
 | `edge`                                                                                      | Sets edge shapes, line styles, arrowheads, labels, and state styles.                                                                                           | [`EdgeConfig`](#options-edge)                                                        | `line` with theme and built-in styles              |
 | `combo`                                                                                     | Sets the appearance, labels, and collapsed shapes of all Combos. Define membership through `data.combos` and each node's `comboId`.                            | [`ComboConfig`](#options-combo)                                                      | Default Combo styles                               |
-| `layout`                                                                                    | Sets the algorithm and parameters used to position nodes.                                                                                                      | [`LayoutConfig`](#options-layout)                                                    | Existing `x` and `y`, with missing axes set to `0` |
+| `layout`                                                                                    | Sets the algorithm and its parameters. Pass a layout class directly to use its defaults.                                                                       | [`LayoutConfig`](#options-layout) or `LayoutConstructor`                             | Existing `x` and `y`, with missing axes set to `0` |
 | `behaviors`                                                                                 | Configures interactions such as zoom, drag, and selection. An explicit array replaces the defaults. Pass `[]` to disable all behaviors.                        | [`BehaviorOption[]`](#options-behaviors)                                             | `['zoom-canvas', 'drag-canvas']`                   |
 | `transforms`                                                                                | Enables custom transforms or parallel edge separation.                                                                                                         | [`TransformOption[]`](#transforms)                                                   | —                                                  |
 | `plugins`                                                                                   | Configures registered plugins to mount in the graph container.                                                                                                 | [`PluginOption[]`](#plugins)                                                         | No plugins                                         |
@@ -1693,6 +1696,7 @@ This configuration creates a left-to-right dependency graph and places Cache and
 
 ```ts
 import { Graph } from '@antv/g6-lite';
+import { DagreLayout } from '@antv/layout';
 
 export async function run(container: HTMLElement) {
   const graph = new Graph({
@@ -1749,7 +1753,7 @@ export async function run(container: HTMLElement) {
       },
     },
     // #endregion element-options
-    layout: { type: 'dagre', rankdir: 'LR', ranksep: 84, nodesep: 16, nodeSize: 96 },
+    layout: { type: DagreLayout, rankdir: 'LR', ranksep: 84, nodesep: 16, nodeSize: 96 },
     label: { hideOnLowZoom: false, scaleWithZoom: false },
     behaviors: ['click-select', 'drag-canvas', 'zoom-canvas'],
     autoFit: { padding: 36 },
@@ -1901,6 +1905,7 @@ The example uses `comboId` to group nodes and `parentId` to nest groups.
 
 ```ts
 import { Graph, type GraphNode } from '@antv/g6-lite';
+import { CircularLayout } from '@antv/layout';
 
 // Without a layout, x and y position each node.
 const nodes: GraphNode[] = [
@@ -1915,7 +1920,7 @@ const graph = new Graph({
 await graph.render();
 
 // Enable circular layout and pass fx through setData() to fix A's x coordinate.
-graph.setLayout({ type: 'circular' });
+graph.setLayout({ type: CircularLayout });
 await graph.setData({
   nodes: [{ id: 'A', fx: 100 }, { id: 'B' }],
   edges: [],
@@ -2798,20 +2803,22 @@ See the [Labels and icons guide](/en/docs/guides/label#global-label-policies) fo
 
 ### Common options [#config-layout-common]
 
-| Property        | Description                                                                                                                                              | Type               | Default                                                          |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ---------------------------------------------------------------- |
-| `type`          | Required. A built-in or registered layout name, such as `'dagre'` or `'grid'`. Unknown names use random placement. Register optional layouts before use. | `string`           | —                                                                |
-| `worker`        | Set to `false` to disable. See the [layout guide](/en/docs/guides/layout#worker) for execution order and fallback behavior.                              | `boolean`          | Graph attempts to use a Worker by default at 1,000 nodes or more |
-| `width`         | Width used for layout computation.                                                                                                                       | `number`           | Current canvas width                                             |
-| `height`        | Height used for layout computation.                                                                                                                      | `number`           | Current canvas height                                            |
-| `center`        | Layout center. Each algorithm decides whether to use it.                                                                                                 | `[number, number]` | `[width / 2, height / 2]`                                        |
-| `[key: string]` | Algorithm-specific options such as `rankdir`, `nodesep`, and `ranksep` for `dagre`. See [supported layouts](/en/docs/guides/layout#supported-layouts).   | `unknown`          | Depends on the algorithm                                         |
+| Property        | Description                                                                                                                                                                                                                          | Type                          | Default                                                                          |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------- | -------------------------------------------------------------------------------- |
+| `type`          | Required. A built-in layout name (`'force'`, `'force-atlas2'`, `'d3-force'`, `'fruchterman'`), a registered layout name, or a layout class imported from `@antv/layout` (such as `DagreLayout`). Unknown names use random placement. | `string \| LayoutConstructor` | —                                                                                |
+| `worker`        | Controls whether a string-named built-in layout attempts to use a G6Lite Worker. See the [layout guide](/en/docs/guides/layout#worker) for execution order and fallback.                                                             | `boolean`                     | Graph attempts a Worker at 1,000 nodes or more for string-named built-in layouts |
+| `width`         | Width used for layout computation.                                                                                                                                                                                                   | `number`                      | Current canvas width                                                             |
+| `height`        | Height used for layout computation.                                                                                                                                                                                                  | `number`                      | Current canvas height                                                            |
+| `center`        | Layout center. Each algorithm decides whether to use it.                                                                                                                                                                             | `[number, number]`            | `[width / 2, height / 2]`                                                        |
+| `[key: string]` | Algorithm-specific options such as `rankdir`, `nodesep`, and `ranksep` for `dagre`. See [supported layouts](/en/docs/guides/layout#supported-layouts).                                                                               | `unknown`                     | Depends on the algorithm                                                         |
 
 `width`, `height`, and `center` use graph coordinates. Graph uses the canvas dimensions in CSS pixels as the default layout width and height. `mindmap`, `indented`, and `fishbone` use their own sizing and spacing options.
 
 ### Tree layouts [#config-tree-layout-fields]
 
 The same tree can appear as a mind map, an indented list, or a fishbone diagram. Declare nodes in `nodes` and express each parent-to-child relationship as an edge from `source` to `target`. Use a connected tree with one root.
+
+All three are external layouts. Import `MindmapLayout`, `IndentedLayout`, or `FishboneLayout` from `@antv/layout` and pass the class as `layout.type`; no registration is required.
 
 <div className="effect-table">
   | Layout                                                 | Preview                                                                                             | When to use it                                               |
@@ -2831,10 +2838,11 @@ Branches extend horizontally from a central topic. This example uses ID prefixes
 
 ```ts
 import type { GraphNode, LayoutConfig } from '@antv/g6-lite';
+import { MindmapLayout } from '@antv/layout';
 
 const leftBranches = new Set(['A', 'C']);
 const layout: LayoutConfig = {
-  type: 'mindmap',
+  type: MindmapLayout,
   direction: 'H',
   levelGap: 100,
   nodeGap: 24,
@@ -2852,14 +2860,16 @@ const layout: LayoutConfig = {
 | `branchColors` | Writes the branch color to `data._branchColor` for style functions to read.                                                                           | `string[]`                                                                              | Built-in palette of 10 colors |
 | `getWidth`     | Gets the node width.                                                                                                                                  | `(node: GraphNode) => number`                                                           | Returns `100`                 |
 | `getHeight`    | Gets the node height.                                                                                                                                 | `(node: GraphNode) => number`                                                           | Returns `40`                  |
-| `getSide`      | Chooses the side for a branch. The callback's node contains only `id` and `data`.                                                                     | `(node: GraphNode, index: number, parentSide?: 'left' \| 'right') => 'left' \| 'right'` | Returns `'right'`             |
+| `getSide`      | Chooses the side for a branch. To access application data, look up the original node by `id`.                                                         | `(node: GraphNode, index: number, parentSide?: 'left' \| 'right') => 'left' \| 'right'` | Returns `'right'`             |
 
 #### Indented tree (indented) [#config-layout-indented]
 
 Each node occupies a row. Children appear below their parents and indent farther at each level. Use `indent` for horizontal spacing and `rowHeight` for vertical spacing.
 
 ```ts
-const layout: LayoutConfig = { type: 'indented', indent: 72, rowHeight: 30 };
+import { IndentedLayout } from '@antv/layout';
+
+const layout: LayoutConfig = { type: IndentedLayout, indent: 72, rowHeight: 30 };
 const edge: EdgeConfig = { type: 'polyline', style: { router: 'indented', endArrow: false } };
 ```
 
@@ -2877,7 +2887,9 @@ const edge: EdgeConfig = { type: 'polyline', style: { router: 'indented', endArr
 Use three levels for a problem, categories of causes, and individual causes. `categoryGap` spaces the categories along the spine and `categoryDistance` moves them away from it.
 
 ```ts
-const layout: LayoutConfig = { type: 'fishbone', categoryGap: 156, categoryDistance: 130, itemHStep: 54 };
+import { FishboneLayout } from '@antv/layout';
+
+const layout: LayoutConfig = { type: FishboneLayout, categoryGap: 156, categoryDistance: 130, itemHStep: 54 };
 const edge: EdgeConfig = { type: 'polyline', style: { router: 'fishbone', endArrow: false } };
 ```
 
@@ -2893,7 +2905,7 @@ const edge: EdgeConfig = { type: 'polyline', style: { router: 'fishbone', endArr
 
 ### Layout options [#config-library-layout-fields]
 
-Set the layout `type` and its options in `layout`. For example, `layout: { type: 'dagre', rankdir: 'LR' }` arranges a flow from left to right.
+Set the layout `type` and its options in `layout`. For example, `layout: { type: DagreLayout, rankdir: 'LR' }` arranges a flow from left to right.
 
 | Layout type                        | Example options                               | Effect                                                                                       |
 | ---------------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------- |
@@ -2914,9 +2926,9 @@ Set the layout `type` and its options in `layout`. For example, `layout: { type:
 
 ```ts
 const layouts: Record<string, LayoutConfig> = {
-  grid: { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 },
-  circular: { type: 'circular', radius: 100 },
-  dagre: { type: 'dagre', rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
+  grid: { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 },
+  circular: { type: CircularLayout, radius: 100 },
+  dagre: { type: DagreLayout, rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
 };
 ```
 
@@ -2925,6 +2937,9 @@ const layouts: Record<string, LayoutConfig> = {
 ```ts
 import { Graph, type FitViewOptions, type LayoutConfig } from '@antv/g6-lite';
 import GUI from 'lil-gui';
+import { GridLayout } from '@antv/layout';
+import { CircularLayout } from '@antv/layout';
+import { DagreLayout } from '@antv/layout';
 
 export function getFitOptions(): FitViewOptions {
   return { padding: [56, 48, 76, 48] };
@@ -2933,9 +2948,9 @@ export function getFitOptions(): FitViewOptions {
 export async function run(container: HTMLElement) {
   // #region layout-options
   const layouts: Record<string, LayoutConfig> = {
-    grid: { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 },
-    circular: { type: 'circular', radius: 100 },
-    dagre: { type: 'dagre', rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
+    grid: { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 },
+    circular: { type: CircularLayout, radius: 100 },
+    dagre: { type: DagreLayout, rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
   };
   // #endregion layout-options
   const graph = new Graph({
@@ -4021,7 +4036,7 @@ export async function mountGraph(container: HTMLElement) {
       edges: [{ id: 'a-b', source: 'a', target: 'b' }],
     },
     node: { style: { label: (node) => node.id } },
-    layout: { type: 'circular', radius: 100 },
+    layout: { type: 'force', linkDistance: 100 },
     behaviors: ['zoom-canvas', 'drag-canvas', 'drag-node', 'click-select'],
   });
   try {
@@ -4683,6 +4698,7 @@ combo: {
 
 ```ts
 import { Graph } from '@antv/g6-lite';
+import { DagreLayout } from '@antv/layout';
 
 export async function run(container: HTMLElement) {
   const graph = new Graph({
@@ -4739,7 +4755,7 @@ export async function run(container: HTMLElement) {
       },
     },
     // #endregion element-options
-    layout: { type: 'dagre', rankdir: 'LR', ranksep: 84, nodesep: 16, nodeSize: 96 },
+    layout: { type: DagreLayout, rankdir: 'LR', ranksep: 84, nodesep: 16, nodeSize: 96 },
     label: { hideOnLowZoom: false, scaleWithZoom: false },
     behaviors: ['click-select', 'drag-canvas', 'zoom-canvas'],
     autoFit: { padding: 36 },
@@ -4766,6 +4782,638 @@ Switch examples to see how extensions use `register()` in G6Lite. Each guide inc
 * [Custom label renderers](/en/docs/guides/custom-label-renderer) draw multiline text for nodes and edges.
 
 
+# Quick start (/en/docs/getting-started/quick-start)
+
+
+
+
+
+Choose a package manager or CDN integration. The complete package-manager and ESM CDN examples below create the same team collaboration graph with 6 nodes and 7 edges.
+
+* [Package manager](#package-manager) works with projects that use a bundler such as Vite or Webpack. Install the package and import `Graph` from `@antv/g6-lite`.
+* [CDN](#cdn) works directly in HTML. Import `Graph` from an ES module, or load the [UMD script](#cdn-umd) and use `G6Lite.Graph`.
+
+## Package manager [#package-manager]
+
+### Install [#install]
+
+For projects using a bundler such as Vite or Webpack, install G6Lite with one of the following package managers:
+
+<div className="quick-start-install">
+  ```bash
+  # npm
+  npm install @antv/g6-lite@0.1.0
+  ```
+
+  ```bash
+  # pnpm
+  pnpm add @antv/g6-lite@0.1.0
+  ```
+
+  ```bash
+  # Yarn
+  yarn add @antv/g6-lite@0.1.0
+  ```
+</div>
+
+### Create the graph [#create-the-graph]
+
+After installation, add a container with an explicit size:
+
+```html
+<div id="container" style="width: 100%; height: 360px"></div>
+```
+
+Then create a graph in your JavaScript or TypeScript entry after the container has mounted. Use `await` in an ES module or an `async` function.
+
+```ts
+import { Graph } from '@antv/g6-lite';
+
+const data = {
+  nodes: [
+    { id: 'Alice', data: { color: '#5B8FF9', size: 40 } },
+    { id: 'Bob', data: { color: '#5B8FF9', size: 28 } },
+    { id: 'Carol', data: { color: '#5B8FF9', size: 28 } },
+    { id: 'David', data: { color: '#61DDAA', size: 40 } },
+    { id: 'Eva', data: { color: '#61DDAA', size: 28 } },
+    { id: 'Frank', data: { color: '#61DDAA', size: 28 } },
+  ],
+  edges: [
+    { source: 'Alice', target: 'Bob' },
+    { source: 'Alice', target: 'Carol' },
+    { source: 'David', target: 'Eva' },
+    { source: 'David', target: 'Frank' },
+    { source: 'Alice', target: 'David' },
+    { source: 'Bob', target: 'Eva' },
+    { source: 'Carol', target: 'Frank' },
+  ],
+};
+
+const graph = new Graph({
+  container: '#container',
+  data,
+  node: {
+    style: {
+      size: (node) => Number(node.data?.size ?? 26),
+      fill: (node) => String(node.data?.color ?? '#5B8FF9'),
+      stroke: '#fff',
+      strokeWidth: 2,
+      label: (node) => node.id,
+      labelPlacement: 'bottom',
+      labelColor: '#334155',
+    },
+  },
+  edge: { style: { stroke: '#CBD5E1', lineWidth: 1.5 } },
+  layout: {
+    type: 'd3-force',
+    linkDistance: 100,
+    nodeStrength: -400,
+    collide: { radius: 32 },
+  },
+  behaviors: ['zoom-canvas', 'drag-canvas', 'drag-node', 'hover-highlight'],
+});
+
+try {
+  await graph.render();
+  graph.fitView({ padding: 48 });
+} catch (error) {
+  graph.destroy();
+  throw error;
+}
+```
+
+TypeScript declarations are included in the package.
+
+Call `graph.destroy()` before removing the container or unmounting the component.
+
+## CDN [#cdn]
+
+The ESM CDN imports `Graph` through a module script and loads the selected layout. For a regular `<script>` tag, use the [UMD integration](#cdn-umd) below.
+
+```js
+import { Graph } from 'https://esm.sh/@antv/g6-lite@0.1.0?bundle';
+```
+
+### Create the graph [#create-the-graph-1]
+
+Save the HTML below as `index.html` and open it in your browser.
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>G6Lite team collaboration network</title>
+  </head>
+  <body>
+    <div id="container" style="height: 360px"></div>
+    <script type="module">
+      import { Graph } from 'https://esm.sh/@antv/g6-lite@0.1.0?bundle';
+
+      const data = {
+        nodes: [
+          { id: 'Alice', data: { color: '#5B8FF9', size: 40 } },
+          { id: 'Bob', data: { color: '#5B8FF9', size: 28 } },
+          { id: 'Carol', data: { color: '#5B8FF9', size: 28 } },
+          { id: 'David', data: { color: '#61DDAA', size: 40 } },
+          { id: 'Eva', data: { color: '#61DDAA', size: 28 } },
+          { id: 'Frank', data: { color: '#61DDAA', size: 28 } },
+        ],
+        edges: [
+          { source: 'Alice', target: 'Bob' },
+          { source: 'Alice', target: 'Carol' },
+          { source: 'David', target: 'Eva' },
+          { source: 'David', target: 'Frank' },
+          { source: 'Alice', target: 'David' },
+          { source: 'Bob', target: 'Eva' },
+          { source: 'Carol', target: 'Frank' },
+        ],
+      };
+
+      const graph = new Graph({
+        container: '#container',
+        data,
+        node: {
+          style: {
+            size: (node) => Number(node.data?.size ?? 26),
+            fill: (node) => String(node.data?.color ?? '#5B8FF9'),
+            stroke: '#fff',
+            strokeWidth: 2,
+            label: (node) => node.id,
+            labelPlacement: 'bottom',
+            labelColor: '#334155',
+          },
+        },
+        edge: { style: { stroke: '#CBD5E1', lineWidth: 1.5 } },
+        layout: {
+          type: 'd3-force',
+          linkDistance: 100,
+          nodeStrength: -400,
+          collide: { radius: 32 },
+        },
+        behaviors: ['zoom-canvas', 'drag-canvas', 'drag-node', 'hover-highlight'],
+      });
+
+      graph.render().then(() => {
+        graph.fitView({ padding: 48 });
+      }).catch((error) => {
+        graph.destroy();
+        console.error(error);
+      });
+      window.addEventListener('pagehide', () => graph.destroy(), { once: true });
+    </script>
+  </body>
+</html>
+```
+
+### Use the UMD script [#cdn-umd]
+
+The UMD script includes runtime dependencies and built-in layouts. This `0.1.0` example uses the built-in `force` layout to draw two nodes and one edge with `G6Lite.Graph`:
+
+```html
+<div id="container" style="width: 100%; height: 360px"></div>
+<script src="https://cdn.jsdelivr.net/npm/@antv/g6-lite@0.1.0/dist/g6-lite.min.js"></script>
+<script>
+  const graph = new G6Lite.Graph({
+    container: '#container',
+    data: {
+      nodes: [{ id: 'Alice' }, { id: 'Bob' }],
+      edges: [{ source: 'Alice', target: 'Bob' }],
+    },
+    layout: { type: 'force', linkDistance: 80 },
+    node: { style: { label: (node) => node.id } },
+    behaviors: ['zoom-canvas', 'drag-canvas', 'drag-node'],
+  });
+  graph.render().catch((error) => {
+    graph.destroy();
+    console.error(error);
+  });
+  window.addEventListener('pagehide', () => graph.destroy(), { once: true });
+</script>
+```
+
+ESM integrations support on-demand layout loading through a bundler. The UMD script bundles built-in layouts. See the [layout overview](/en/docs/guides/layout-overview#builtin-and-external-layouts) for the layout options available in each version and the [Worker guide](/en/docs/guides/layout-worker) for Worker deployment requirements.
+
+The standalone HTML examples above destroy their instances on `pagehide`. Recreate them if the browser restores the page from its back/forward cache.
+
+<span id="verify-and-clean-up" style="{ scrollMarginTop: '8rem' }" />
+
+## Result [#result]
+
+The complete package-manager and ESM CDN examples render the team collaboration graph below, with 6 labeled nodes and 7 edges. Drag the background to pan the canvas.
+
+<QuickStartExample locale="en" variant="network" />
+
+For a blank graph, check the container dimensions, WebGL support, and browser console.
+
+## Use in frontend frameworks [#use-in-frontend-frameworks]
+
+In React and Vue, obtain the DOM element through a ref, create the graph after client-side mount, and call `graph.destroy()` on unmount.
+
+<Cards>
+  <Card title="Use with React" href="/en/docs/getting-started/react#use-with-react">
+    Mount a graph in an effect, update its data, and clean up on unmount.
+  </Card>
+
+  <Card title="Use with Vue" href="/en/docs/getting-started/vue">
+    Manage a graph with template refs and lifecycle hooks.
+  </Card>
+</Cards>
+
+
+# React integration (/en/docs/getting-started/react)
+
+
+
+
+
+## Use with React [#use-with-react]
+
+Import `GraphView` into your page.
+
+```tsx
+import GraphView from './GraphView';
+
+export default function App() {
+  return <GraphView />;
+}
+```
+
+<span id="prepare-two-datasets" style="{ display: 'block', scrollMarginTop: '8rem' }" />
+
+<span id="react-respond-to-data-dependency-changes" style="{ display: 'block', scrollMarginTop: '8rem' }" />
+
+### Define GraphView [#define-graphview]
+
+Save the following as `GraphView.tsx`. The component creates a graph on mount, calls `setData()` when you switch datasets, and destroys the instance on unmount.
+
+```tsx
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import { Graph, type GraphData } from '@antv/g6-lite';
+
+const basicData: GraphData = {
+  nodes: [{ id: 'Alice' }, { id: 'Bob' }, { id: 'Carol' }],
+  edges: [
+    { source: 'Alice', target: 'Bob' },
+    { source: 'Alice', target: 'Carol' },
+  ],
+};
+
+const expandedData: GraphData = {
+  nodes: [...basicData.nodes, { id: 'David' }],
+  edges: [...basicData.edges, { source: 'Bob', target: 'David' }],
+};
+
+const fitView = { padding: 32 };
+
+export default function GraphView() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const graphRef = useRef<Graph | null>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+
+    const graph = new Graph({
+      container: containerRef.current,
+      data: basicData,
+      layout: { type: 'force', linkDistance: 120 },
+      node: { style: { size: 24, label: (node) => node.id, labelPlacement: 'bottom' } },
+      edge: { style: { endArrow: true } },
+      autoFit: fitView,
+      behaviors: ['zoom-canvas', 'drag-canvas', 'drag-node', 'hover-highlight'],
+    });
+
+    graph.render().then(() => {
+      if (graph.destroyed) return;
+      graphRef.current = graph;
+      setReady(true);
+    }).catch((error) => {
+      if (!graph.destroyed) {
+        graph.destroy();
+        console.error(error);
+      }
+    });
+
+    return () => {
+      graphRef.current = null;
+      graph.destroy();
+    };
+  }, []);
+
+  async function changeData(data: GraphData) {
+    const graph = graphRef.current;
+    if (!graph) return;
+    try {
+      await graph.setData(data, { fitView });
+    } catch (error) {
+      if (!graph.destroyed) console.error(error);
+    }
+  }
+
+  return (
+    <div>
+      <select
+        aria-label="Graph data"
+        defaultValue="basic"
+        disabled={!ready}
+        onChange={(event) => void changeData(event.target.value === 'expanded' ? expandedData : basicData)}
+      >
+        <option value="basic">Basic network</option>
+        <option value="expanded">Extended network</option>
+      </select>
+      <div ref={containerRef} style={{ width: '100%', height: 360 }} />
+    </div>
+  );
+}
+```
+
+## Result [#update-the-graph-when-data-changes]
+
+Select “Extended network” to add David and the Bob → David edge. Select “Basic network” to restore the original graph.
+
+<QuickStartExample locale="en" variant="framework-data" />
+
+<span id="use-with-vue" style="{ display: 'block', scrollMarginTop: '8rem' }" />
+
+<span id="vue-synchronize-data-with-watch" style="{ display: 'block', scrollMarginTop: '8rem' }" />
+
+
+# Vue integration (/en/docs/getting-started/vue)
+
+
+
+
+
+## Use with Vue [#use-with-vue]
+
+Import `GraphView` into your page.
+
+```vue
+<script setup lang="ts">
+import GraphView from './GraphView.vue';
+</script>
+
+<template>
+  <GraphView />
+</template>
+```
+
+<span id="prepare-two-datasets" style="{ display: 'block', scrollMarginTop: '8rem' }" />
+
+<span id="vue-synchronize-data-with-watch" style="{ display: 'block', scrollMarginTop: '8rem' }" />
+
+### Define GraphView [#define-graphview]
+
+Save the following as `GraphView.vue`. The component creates a graph on mount, calls `setData()` when you switch datasets, and destroys the instance on unmount.
+
+```vue
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { Graph, type GraphData } from '@antv/g6-lite';
+
+const basicData: GraphData = {
+  nodes: [{ id: 'Alice' }, { id: 'Bob' }, { id: 'Carol' }],
+  edges: [
+    { source: 'Alice', target: 'Bob' },
+    { source: 'Alice', target: 'Carol' },
+  ],
+};
+
+const expandedData: GraphData = {
+  nodes: [...basicData.nodes, { id: 'David' }],
+  edges: [...basicData.edges, { source: 'Bob', target: 'David' }],
+};
+
+const fitView = { padding: 32 };
+const containerRef = ref<HTMLDivElement | null>(null);
+const ready = ref(false);
+let graph: Graph | undefined;
+
+onMounted(async () => {
+  if (!containerRef.value) return;
+
+  const instance = new Graph({
+    container: containerRef.value,
+    data: basicData,
+    layout: { type: 'force', linkDistance: 120 },
+    node: { style: { size: 24, label: (node) => node.id, labelPlacement: 'bottom' } },
+    edge: { style: { endArrow: true } },
+    autoFit: fitView,
+    behaviors: ['zoom-canvas', 'drag-canvas', 'drag-node', 'hover-highlight'],
+  });
+  graph = instance;
+
+  try {
+    await instance.render();
+    if (!instance.destroyed) ready.value = true;
+  } catch (error) {
+    if (!instance.destroyed) {
+      instance.destroy();
+      console.error(error);
+    }
+  }
+});
+
+onBeforeUnmount(() => graph?.destroy());
+
+async function changeData(event: Event) {
+  const instance = graph;
+  if (!ready.value || !instance || instance.destroyed) return;
+
+  const { value } = event.target as HTMLSelectElement;
+  const data = value === 'expanded' ? expandedData : basicData;
+  try {
+    await instance.setData(data, { fitView });
+  } catch (error) {
+    if (!instance.destroyed) console.error(error);
+  }
+}
+</script>
+
+<template>
+  <div>
+    <select aria-label="Graph data" :disabled="!ready" @change="changeData">
+      <option value="basic">Basic network</option>
+      <option value="expanded">Extended network</option>
+    </select>
+    <div ref="containerRef" style="width: 100%; height: 360px" />
+  </div>
+</template>
+```
+
+## Result [#update-the-graph-when-data-changes]
+
+Select “Extended network” to add David and the Bob → David edge. Select “Basic network” to restore the original graph.
+
+<QuickStartExample locale="en" variant="framework-data" />
+
+
+# Graph overview (/en/docs/graph/overview)
+
+
+
+
+
+## What is a Graph? [#what-is-a-graph]
+
+A graph describes objects as nodes and relationships as edges. A G6Lite `Graph` instance draws that data in a container and provides methods to query elements, adjust the viewport, and listen for interactions.
+
+A graph instance typically goes through four steps.
+
+1. **Create.** Call `new Graph(options)` to bind the container and initialize rendering resources.
+2. **Render.** Await `graph.render()` to complete the initial layout and draw the graph.
+3. **Update.** Reuse the instance. Call `setData()` to replace graph data and `updateOptions()` to change supported options.
+4. **Destroy.** Call `graph.destroy()` when leaving the page or unmounting the component to release the canvas and listeners.
+
+<span id="working-with-a-graph" />
+
+## Use G6Lite Graph [#use-g6lite-graph]
+
+Follow the [quick start](/en/docs/getting-started/quick-start) to install `@antv/g6-lite`. Mount a container with nonzero width and height, then create and render the graph.
+
+```html
+<div id="container" style="width: 100%; height: 320px"></div>
+```
+
+```ts
+import { Graph } from '@antv/g6-lite';
+
+const graph = new Graph({
+  container: '#container',
+  data: {
+    nodes: [
+      { id: 'browser', x: 0, y: 0 },
+      { id: 'api', x: 120, y: 0 },
+    ],
+    edges: [{ source: 'browser', target: 'api' }],
+  },
+});
+
+await graph.render();
+```
+
+After the first render, you can focus a node or update the data. For method timing and cleanup, see the [Graph lifecycle API](/en/docs/api/graph#graph-lifecycle).
+
+<span id="container-and-options" />
+
+## Graph options [#graph-options]
+
+`GraphOptions` is the configuration object passed to the constructor. See the [GraphOptions API](/en/docs/api/options#graphoptions) for the full type definitions and details.
+
+| Option       | Type                                  | Default              | Purpose                                                                                |
+| ------------ | ------------------------------------- | -------------------- | -------------------------------------------------------------------------------------- |
+| `container`  | `string \| HTMLElement`               | Required             | Mounts the graph. String values are CSS selectors.                                     |
+| `data`       | `GraphData`                           | Required             | Supplies nodes, edges, and optional Combo groups.                                      |
+| `autoFit`    | `boolean \| number \| FitViewOptions` | `false`              | Controls refitting on container resize. The first render fits the graph automatically. |
+| `node`       | `NodeConfig`                          | Circle nodes         | Sets node shapes, styles, and states.                                                  |
+| `edge`       | `EdgeConfig`                          | Straight edges       | Sets edge shapes, arrowheads, and states.                                              |
+| `combo`      | `ComboConfig`                         | Built-in styles      | Sets group appearance, labels, and collapsed shapes.                                   |
+| `label`      | `LabelOptions`                        | Built-in policy      | Controls label scaling and visibility.                                                 |
+| `layout`     | `LayoutConfig` or `LayoutConstructor` | Input coordinates    | Configures an algorithm and its options, or accepts a layout class directly.           |
+| `behaviors`  | `BehaviorOption[]`                    | Canvas zoom and drag | Configures interactions such as zooming, dragging, and selection.                      |
+| `theme`      | `ThemeOption`                         | `'light'`            | Sets default styles for the canvas and elements.                                       |
+| `transforms` | `TransformOption[]`                   | None                 | Processes input data in order before layout.                                           |
+| `plugins`    | `PluginOption[]`                      | None                 | Mounts registered plugins.                                                             |
+
+The container sets the initial canvas dimensions. See [Viewport and coordinates](/en/docs/guides/viewport) for fitting and resizing.
+
+## Graph properties [#graph-properties]
+
+| Property                                                          | Type      | Description                                                                                                       |
+| ----------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------- |
+| [`graph.destroyed`](/en/docs/api/graph#graph-lifecycle-destroyed) | `boolean` | Read-only. Becomes `true` when destruction begins. Check it before using the graph after an asynchronous request. |
+
+Use `await graph.render()` to wait for the initial render.
+
+## Example [#example]
+
+### Complete creation and configuration example [#complete-creation-and-configuration-example]
+
+The example uses Dagre to lay out the dependencies from left to right and groups Cache and Database in a Combo. Click a node to see its selected style, or drag and zoom the canvas.
+
+
+
+```ts
+import { Graph } from '@antv/g6-lite';
+import { DagreLayout } from '@antv/layout';
+
+export async function run(container: HTMLElement) {
+  const graph = new Graph({
+    container,
+    data: {
+      nodes: [
+        { id: 'web', name: 'Browser' },
+        { id: 'api', name: 'API' },
+        { id: 'cache', name: 'Cache', comboId: 'storage' },
+        { id: 'db', name: 'Database', comboId: 'storage' },
+      ],
+      edges: [
+        { source: 'web', target: 'api', data: { protocol: 'HTTPS' } },
+        { source: 'api', target: 'cache', data: { protocol: 'GET' } },
+        { source: 'api', target: 'db', data: { protocol: 'SQL' } },
+      ],
+      combos: [{ id: 'storage' }],
+    },
+    // #region element-options
+    node: {
+      type: 'rect',
+      style: {
+        width: 96,
+        height: 38,
+        borderRadius: 8,
+        fill: '#eef2ff',
+        stroke: '#6366f1',
+        strokeWidth: 1,
+        label: (node) => node.name ?? node.id,
+        labelPlacement: 'center',
+        labelColor: '#1e293b',
+      },
+      stateStyles: { selected: { stroke: '#4338ca', strokeWidth: 3 } },
+    },
+    edge: {
+      style: {
+        stroke: '#64748b',
+        endArrow: true,
+        label: (_source, _target, edge) => String(edge.data?.protocol ?? ''),
+        labelColor: '#334155',
+        labelBackground: '#fff',
+        labelBackgroundPadding: 4,
+      },
+    },
+    combo: {
+      style: {
+        label: 'Storage',
+        labelPlacement: 'top',
+        labelColor: '#065f46',
+        padding: 20,
+        borderRadius: 12,
+        fill: 'rgba(16,185,129,0.08)',
+        stroke: '#6ee7b7',
+      },
+    },
+    // #endregion element-options
+    layout: { type: DagreLayout, rankdir: 'LR', ranksep: 84, nodesep: 16, nodeSize: 96 },
+    label: { hideOnLowZoom: false, scaleWithZoom: false },
+    behaviors: ['click-select', 'drag-canvas', 'zoom-canvas'],
+    autoFit: { padding: 36 },
+  });
+  try {
+    await graph.render();
+    return graph;
+  } catch (error) {
+    graph.destroy();
+    throw error;
+  }
+}
+```
+
+
+
+
 # Minimal graph (/en/docs/examples/basic)
 
 
@@ -4789,6 +5437,7 @@ A minimal connected dataset with 5 nodes and 5 edges.
  * Demo: 最简示例 — 少量节点边 + 环形布局
  */
 import { Graph } from '@antv/g6-lite';
+import { CircularLayout } from '@antv/layout';
 
 export async function run(container: string | HTMLElement) {
   const graph = new Graph({
@@ -4810,7 +5459,7 @@ export async function run(container: string | HTMLElement) {
         { source: '3', target: '4' },
       ],
     },
-    layout: { type: 'circular', radius: 150 },
+    layout: { type: CircularLayout, radius: 150 },
     behaviors: ['zoom-canvas', 'drag-canvas'],
     theme: 'light',
   });
@@ -5450,6 +6099,7 @@ import {
   type BehaviorOptions,
   type ExtensionContext,
 } from '@antv/g6-lite';
+import { DagreLayout } from '@antv/layout';
 
 const PIN_BEHAVIOR = 'pin-node' as const;
 
@@ -5515,7 +6165,7 @@ export async function run(container: string | HTMLElement) {
       },
     },
     edge: { style: { endArrow: true } },
-    layout: { type: 'dagre', rankdir: 'LR', nodesep: 24, ranksep: 70, nodeSize: [88, 36] },
+    layout: { type: DagreLayout, rankdir: 'LR', nodesep: 24, ranksep: 70, nodeSize: [88, 36] },
     behaviors: ['zoom-canvas', 'drag-canvas', { type: PIN_BEHAVIOR } satisfies PinBehaviorOptions],
   });
   await graph.render();
@@ -5553,6 +6203,7 @@ Nodes and edges share one multiline label renderer.
  * The multiline behavior lives entirely in this demo, not in G6Lite core.
  */
 import { Graph, register, type LabelRenderer } from '@antv/g6-lite';
+import { DagreLayout } from '@antv/layout';
 
 interface MultilineLayoutData {
   lines: string[];
@@ -5612,7 +6263,7 @@ export async function run(container: string | HTMLElement) {
         { source: 'gateway', target: 'target', data: { label: 'RPC\nresponse' } },
       ],
     },
-    layout: { type: 'dagre', rankdir: 'LR', nodeSize: 32, ranksep: 180 },
+    layout: { type: DagreLayout, rankdir: 'LR', nodeSize: 32, ranksep: 180 },
     behaviors: ['zoom-canvas', 'drag-canvas', 'drag-node'],
     // #region node-label
     node: {
@@ -5763,6 +6414,7 @@ A custom node, explicit edge IDs, and a combo share one graph.
 
 import { Graph, register, type NodeExtension } from '@antv/g6-lite';
 import { createDemoPanel } from './demo-panel.ts';
+import { DagreLayout } from '@antv/layout';
 
 const statusBadgeNode: NodeExtension = {
   base: 'rect',
@@ -5847,7 +6499,7 @@ export async function run(container: string | HTMLElement) {
         labelFontSize: 13,
       },
     },
-    layout: { type: 'dagre', rankdir: 'LR', nodesep: 45, ranksep: 90, nodeSize: [96, 34] },
+    layout: { type: DagreLayout, rankdir: 'LR', nodesep: 45, ranksep: 90, nodeSize: [96, 34] },
     behaviors: ['zoom-canvas', 'drag-canvas', 'drag-node', 'click-select', 'hover-highlight'],
   });
 
@@ -6073,6 +6725,7 @@ Three nodes stack built-in badges on their boundary.
  * Demo: stack built-in badges on a node boundary.
  */
 import { Graph, type NodeBadgeItem } from '@antv/g6-lite';
+import { DagreLayout } from '@antv/layout';
 
 export async function run(container: string | HTMLElement) {
   const graph = new Graph({
@@ -6130,7 +6783,7 @@ export async function run(container: string | HTMLElement) {
       ],
     },
     edge: { style: { endArrow: true, stroke: '#99ADD1' } },
-    layout: { type: 'dagre', rankdir: 'LR', nodesep: 40, ranksep: 120, nodeSize: 56 },
+    layout: { type: DagreLayout, rankdir: 'LR', nodesep: 40, ranksep: 120, nodeSize: 56 },
     behaviors: ['zoom-canvas', 'drag-canvas'],
   });
   await graph.render();
@@ -6384,6 +7037,7 @@ Service nodes are ordered from left to right by call direction.
  * Demo: a left-to-right service call chain.
  */
 import { Graph } from '@antv/g6-lite';
+import { DagreLayout } from '@antv/layout';
 
 const CALLS: Array<[string, string, string]> = [
   ['gateway', '网关', 'auth'],
@@ -6423,7 +7077,7 @@ export async function run(container: string | HTMLElement) {
       },
     },
     edge: { style: { endArrow: true, stroke: '#99ADD1', lineWidth: 1.5 } },
-    layout: { type: 'dagre', rankdir: 'LR', nodesep: 24, ranksep: 64, nodeSize: [84, 34] },
+    layout: { type: DagreLayout, rankdir: 'LR', nodesep: 24, ranksep: 64, nodeSize: [84, 34] },
     behaviors: ['zoom-canvas', 'drag-canvas', 'highlight-node'],
   });
   await graph.render();
@@ -7636,8 +8290,8 @@ Illustrative profit shortfall analysis across 6 categories, with 20 nodes and 19
 /**
  * Demo: 鱼骨图 (Fishbone/Ishikawa Diagram) — 盈利未达预期分析
  */
-import { Graph, register, type GraphEdge, type GraphNode } from '@antv/g6-lite';
-import fishbone from '@antv/g6-lite/layouts/fishbone';
+import { Graph, type GraphEdge, type GraphNode } from '@antv/g6-lite';
+import { FishboneLayout } from '@antv/layout';
 import { attachLabelsCanvas, type GraphInstanceWithTools } from './tooling.ts';
 
 const CATEGORY_COLORS = ['#E8684A', '#5B8FF9', '#5AD8A6', '#F6BD16', '#6F5EF9', '#5D7092'];
@@ -7741,7 +8395,6 @@ function getEdgeColor(_source: GraphNode, _target: GraphNode, edge: GraphEdge) {
 }
 
 export async function run(container: string | HTMLElement) {
-  register('layout', 'fishbone', fishbone);
   const wrapper = typeof container === 'string' ? document.querySelector(container)! as HTMLElement : container;
   wrapper.style.position = 'relative';
 
@@ -7751,7 +8404,7 @@ export async function run(container: string | HTMLElement) {
     data,
     node: { type: 'rect', style: (n) => getNodeStyle(n) },
     edge: { type: 'polyline', style: { stroke: getEdgeColor, lineWidth: 1.5, router: 'fishbone', endArrow: false, startArrow: false } },
-    layout: { type: 'fishbone', direction: 'LR', categoryGap: 180, itemGap: 44, itemHStep: 50, categoryDistance: 200 },
+    layout: { type: FishboneLayout, direction: 'LR', categoryGap: 180, itemHStep: 50, categoryDistance: 200 },
     behaviors: ['zoom-canvas', 'drag-canvas'],
     theme: 'light',
   });
@@ -7815,6 +8468,7 @@ Decision nodes use dagre and polyline edges.
  */
 import { Graph } from '@antv/g6-lite';
 import { attachLabelsCanvas, attachEdgeLabelsCanvas, type GraphInstanceWithTools } from './tooling.ts';
+import { DagreLayout } from '@antv/layout';
 
 const COLORS: Record<string, string> = {
   start: '#5B8FF9',
@@ -7893,7 +8547,7 @@ export async function run(container: string | HTMLElement) {
         radius: 16,
       },
     },
-    layout: { type: 'dagre', rankdir: 'TB', nodesep: 40, ranksep: 60, nodeSize: [180, 32] },
+    layout: { type: DagreLayout, rankdir: 'TB', nodesep: 40, ranksep: 60, nodeSize: [180, 32] },
     behaviors: ['zoom-canvas', 'drag-canvas'],
     theme: 'light',
   });
@@ -8077,8 +8731,8 @@ Directory nodes are placed with the indented layout.
  *
  * 通过右上角菜单切换两种模式。
  */
-import { Graph, register } from '@antv/g6-lite';
-import indented from '@antv/g6-lite/layouts/indented';
+import { Graph } from '@antv/g6-lite';
+import { IndentedLayout } from '@antv/layout';
 import { createDemoPanel } from './demo-panel.ts';
 import { attachLabelsCanvas, type GraphInstanceWithTools } from './tooling.ts';
 
@@ -8134,7 +8788,7 @@ function measureTextWidth(text: string): number {
 }
 
 const layoutBase = {
-  type: 'indented' as const,
+  type: IndentedLayout,
   indent: 80,
   rowHeight: 52,
   direction: 'LR' as const,
@@ -8216,7 +8870,6 @@ function configMinimal() {
 }
 
 export async function run(container: string | HTMLElement) {
-  register('layout', 'indented', indented);
   const wrapper =
     typeof container === 'string'
       ? (document.querySelector(container)! as HTMLElement)
@@ -8508,6 +9161,7 @@ Nodes have icons and labels. Edge labels can be toggled.
  */
 import { Graph, type GraphEdge, type GraphNode, type LabelPlacement } from '@antv/g6-lite';
 import { createDemoPanel } from './demo-panel.ts';
+import { CircularLayout } from '@antv/layout';
 
 const DATA = {
   nodes: [
@@ -8545,7 +9199,7 @@ export async function run(container: string | HTMLElement) {
     autoFit: true,
     container: el,
     data: DATA,
-    layout: { type: 'circular', radius: 180 },
+    layout: { type: CircularLayout, radius: 180 },
     behaviors: ['zoom-canvas', 'drag-canvas', 'drag-node'],
     node: {
       style: {
@@ -8598,7 +9252,7 @@ export async function run(container: string | HTMLElement) {
     graph.updateOptions({ node: { style: { icon: iconsVisible ? iconForNode : false } } });
   });
   ui.addChoice('布局', ['circular', 'force'], 'circular', async (value) => {
-    graph.setLayout(value === 'circular' ? { type: 'circular', radius: 180 } : { type: 'd3-force' });
+    graph.setLayout(value === 'circular' ? { type: CircularLayout, radius: 180 } : { type: 'd3-force' });
     await graph.layout();
     graph.fitView();
   });
@@ -8811,28 +9465,23 @@ Use a fixed small network to compare six layout algorithms.
 
 ```ts
 // Local presentation helpers in this repository are used only for the example controls.
-import { Graph, register, type LayoutConfig } from '@antv/g6-lite';
-import mds from '@antv/g6-lite/layouts/mds';
-import radial from '@antv/g6-lite/layouts/radial';
-import random from '@antv/g6-lite/layouts/random';
+import { Graph, type LayoutConfig } from '@antv/g6-lite';
+import { ConcentricLayout, MDSLayout, RadialLayout, RandomLayout } from '@antv/layout';
 import { createDemoPanel } from './demo-panel.ts';
 
 const NODES = Array.from({ length: 18 }, (_, index) => ({ id: String(index), data: { label: String(index) } }));
 const EDGES = Array.from({ length: 17 }, (_, index) => ({ id: `e-${index}`, source: String(Math.floor(index / 2)), target: String(index + 1) }));
 
 const LAYOUTS: Array<{ label: string; config: LayoutConfig }> = [
-  { label: 'Radial', config: { type: 'radial', unitRadius: 68, linkDistance: 60 } },
-  { label: 'Concentric', config: { type: 'concentric', nodeSize: 28, minNodeSpacing: 18 } },
+  { label: 'Radial', config: { type: RadialLayout, unitRadius: 68, linkDistance: 60 } },
+  { label: 'Concentric', config: { type: ConcentricLayout, nodeSize: 28, minNodeSpacing: 18 } },
   { label: 'ForceAtlas2', config: { type: 'force-atlas2', maxIteration: 60, barnesHut: true, prune: false } },
   { label: 'Fruchterman', config: { type: 'fruchterman', maxIteration: 80, gravity: 8, speed: 5 } },
-  { label: 'MDS', config: { type: 'mds', linkDistance: 70 } },
-  { label: 'Random', config: { type: 'random' } },
+  { label: 'MDS', config: { type: MDSLayout, linkDistance: 70 } },
+  { label: 'Random', config: { type: RandomLayout } },
 ];
 
 export async function run(container: string | HTMLElement) {
-  register('layout', 'mds', mds);
-  register('layout', 'radial', radial);
-  register('layout', 'random', random);
   const graph = new Graph({
     autoFit: true,
     container,
@@ -8979,6 +9628,9 @@ Hierarchical relationship data with 10 nodes and 11 edges.
  */
 import { Graph } from '@antv/g6-lite';
 import { createDemoPanel } from './demo-panel.ts';
+import { CircularLayout } from '@antv/layout';
+import { GridLayout } from '@antv/layout';
+import { DagreLayout } from '@antv/layout';
 
 const data = {
   nodes: [
@@ -8994,10 +9646,10 @@ const data = {
 };
 
 const LAYOUTS = [
-  { type: 'circular', radius: 180 },
+  { type: CircularLayout, radius: 180 },
   { type: 'force', linkDistance: 80 },
-  { type: 'grid', rows: 2, cols: 5 },
-  { type: 'dagre', rankdir: 'TB', nodesep: 30, ranksep: 40 },
+  { type: GridLayout, rows: 2, cols: 5 },
+  { type: DagreLayout, rankdir: 'TB', nodesep: 30, ranksep: 40 },
 ] as const;
 
 export async function run(container: string | HTMLElement) {
@@ -9078,8 +9730,8 @@ Illustrative typhoon formation factors with 12 topic nodes and 11 branch edges.
 /**
  * Demo: 思维导图 (Mind Map) — 台风形成因素
  */
-import { Graph, register, type GraphEdge, type GraphNode } from '@antv/g6-lite';
-import mindmap from '@antv/g6-lite/layouts/mindmap';
+import { Graph, type GraphEdge, type GraphNode } from '@antv/g6-lite';
+import { MindmapLayout } from '@antv/layout';
 import { attachLabelsCanvas, type GraphInstanceWithTools } from './tooling.ts';
 
 const BRANCH_COLORS = ['#E8684A', '#5B8FF9', '#5AD8A6', '#F6BD16'];
@@ -9195,7 +9847,6 @@ function getEdgeColor(_source: GraphNode, _target: GraphNode, edge: GraphEdge) {
 }
 
 export async function run(container: string | HTMLElement) {
-  register('layout', 'mindmap', mindmap);
   const wrapper = typeof container === 'string' ? document.querySelector(container)! as HTMLElement : container;
   wrapper.style.position = 'relative';
 
@@ -9216,7 +9867,7 @@ export async function run(container: string | HTMLElement) {
       },
     },
     layout: {
-      type: 'mindmap',
+      type: MindmapLayout,
       direction: 'H',
       levelGap: 120,  // 缩短左右间距
       nodeGap: 12,
@@ -9292,11 +9943,10 @@ Seven nodes and seven edges form a hub with two branch levels for one-hop highli
 /**
  * Demo: hover a node to highlight its neighbors, or an edge to highlight its endpoints.
  */
-import { Graph, register } from '@antv/g6-lite';
-import radial from '@antv/g6-lite/layouts/radial';
+import { Graph } from '@antv/g6-lite';
+import { RadialLayout } from '@antv/layout';
 
 export async function run(container: string | HTMLElement) {
-  register('layout', 'radial', radial);
   const graph = new Graph({
     autoFit: true,
     container,
@@ -9321,7 +9971,7 @@ export async function run(container: string | HTMLElement) {
       },
     },
     edge: { style: { stroke: '#C5CEDB', lineWidth: 2 } },
-    layout: { type: 'radial', unitRadius: 120, linkDistance: 100 },
+    layout: { type: RadialLayout, unitRadius: 120, linkDistance: 100 },
     behaviors: ['zoom-canvas', 'drag-canvas', 'highlight-node', 'highlight-edge'],
   });
   await graph.render();
@@ -9542,6 +10192,7 @@ An illustrative technology company with 6 role or team nodes and 5 reporting edg
  */
 import { Graph } from '@antv/g6-lite';
 import { attachLabelsCanvas, type GraphInstanceWithTools } from './tooling.ts';
+import { DagreLayout } from '@antv/layout';
 
 const LEVEL_COLORS: Record<string, string> = {
   ceo: '#4A7DC0',
@@ -9599,7 +10250,7 @@ export async function run(container: string | HTMLElement) {
         startArrow: false,
       },
     },
-    layout: { type: 'dagre', rankdir: 'TB', nodesep: 50, ranksep: 80, nodeSize: [NODE_W, NODE_H] },
+    layout: { type: DagreLayout, rankdir: 'TB', nodesep: 50, ranksep: 80, nodeSize: [NODE_W, NODE_H] },
     behaviors: ['zoom-canvas', 'drag-canvas'],
     theme: 'light',
   });
@@ -9774,6 +10425,7 @@ Five rectangle nodes are connected by rounded orthogonal polylines.
  * Demo: orthogonal polyline edges with rounded corners.
  */
 import { Graph } from '@antv/g6-lite';
+import { DagreLayout } from '@antv/layout';
 
 export async function run(container: string | HTMLElement) {
   const graph = new Graph({
@@ -9817,7 +10469,7 @@ export async function run(container: string | HTMLElement) {
         router: 'orth',
       },
     },
-    layout: { type: 'dagre', rankdir: 'LR', nodesep: 28, ranksep: 72, nodeSize: [88, 36] },
+    layout: { type: DagreLayout, rankdir: 'LR', nodesep: 28, ranksep: 72, nodeSize: [88, 36] },
     behaviors: ['zoom-canvas', 'drag-canvas'],
   });
   await graph.render();
@@ -9990,8 +10642,8 @@ A 10-node topic tree is arranged around its root.
 /**
  * Demo: a topic tree laid out with the radial algorithm.
  */
-import { Graph, register } from '@antv/g6-lite';
-import radial from '@antv/g6-lite/layouts/radial';
+import { Graph } from '@antv/g6-lite';
+import { RadialLayout } from '@antv/layout';
 
 const TREE: Array<[string, string, string?]> = [
   ['root', '产品'],
@@ -10007,7 +10659,6 @@ const TREE: Array<[string, string, string?]> = [
 ];
 
 export async function run(container: string | HTMLElement) {
-  register('layout', 'radial', radial);
   const graph = new Graph({
     autoFit: { padding: 32 },
     container,
@@ -10024,7 +10675,7 @@ export async function run(container: string | HTMLElement) {
       },
     },
     edge: { style: { stroke: '#C5CEDB', lineWidth: 1.5 } },
-    layout: { type: 'radial', unitRadius: 110, linkDistance: 90, nodeSize: 28 },
+    layout: { type: RadialLayout, unitRadius: 110, linkDistance: 90, nodeSize: 28 },
     behaviors: ['zoom-canvas', 'drag-canvas'],
   });
   await graph.render();
@@ -10277,6 +10928,7 @@ Twelve named nodes are matched by a name fragment.
  */
 import { Graph } from '@antv/g6-lite';
 import { createDemoPanel } from './demo-panel.ts';
+import { CircularLayout } from '@antv/layout';
 
 const PEOPLE = [
   'Alice',
@@ -10318,7 +10970,7 @@ export async function run(container: string | HTMLElement) {
         labelPlacement: 'bottom',
       },
     },
-    layout: { type: 'circular', radius: 180 },
+    layout: { type: CircularLayout, radius: 180 },
     behaviors: ['zoom-canvas', 'drag-canvas'],
   });
   await graph.render();
@@ -10464,6 +11116,8 @@ The toolbar replaces the nodes and edges, then runs layout again.
  */
 import { Graph, type FitViewOptions } from '@antv/g6-lite';
 import { createDemoPanel } from './demo-panel.ts';
+import { CircularLayout } from '@antv/layout';
+import { GridLayout } from '@antv/layout';
 
 const DATA_A = {
   nodes: [
@@ -10517,7 +11171,7 @@ export async function run(container: string | HTMLElement) {
     autoFit: fit,
     container: el,
     data: DATA_A,
-    layout: { type: 'circular', radius: 120 },
+    layout: { type: CircularLayout, radius: 120 },
     behaviors: [
       'zoom-canvas',
       'drag-canvas',
@@ -10547,9 +11201,9 @@ export async function run(container: string | HTMLElement) {
 
   ui.addChoice('布局', ['circular', 'grid', 'force'], 'circular', async (value) => {
     log(`setLayout(${value}) + layout()`);
-    if (value === 'grid') graph.setLayout({ type: 'grid' });
+    if (value === 'grid') graph.setLayout({ type: GridLayout });
     else if (value === 'force') graph.setLayout({ type: 'd3-force' });
-    else graph.setLayout({ type: 'circular', radius: 150 });
+    else graph.setLayout({ type: CircularLayout, radius: 150 });
     await graph.layout();
     graph.fitView(fit);
     log(`${value} done`);
@@ -10614,6 +11268,7 @@ Two small graphs use circle and rectangle nodes.
  * Demo: 混合图形 — 矩形节点 + 弧线边 + 粗线边
  */
 import { Graph } from '@antv/g6-lite';
+import { CircularLayout } from '@antv/layout';
 
 export async function run(container: string | HTMLElement) {
   // --- Rect nodes with arc edges ---
@@ -10662,7 +11317,7 @@ export async function run(container: string | HTMLElement) {
         curvature: 0.25,
       },
     },
-    layout: { type: 'circular', radius: 48 },
+    layout: { type: CircularLayout, radius: 48 },
     behaviors: ['zoom-canvas', 'drag-canvas', 'highlight-node', 'highlight-edge'],
     theme: 'light',
   });
@@ -10704,7 +11359,7 @@ export async function run(container: string | HTMLElement) {
         lineWidth: 3,
       },
     },
-    layout: { type: 'circular', radius: 48 },
+    layout: { type: CircularLayout, radius: 48 },
     behaviors: ['zoom-canvas', 'drag-canvas', 'highlight-node', 'highlight-edge'],
     theme: 'light',
   });
@@ -11072,635 +11727,80 @@ export async function run(container: string | HTMLElement) {
 - [Viewport guide](/en/docs/guides/viewport)
 - [Viewport methods](/en/docs/api/graph#graph-viewport)
 
-# Quick start (/en/docs/getting-started/quick-start)
+# Performance comparison (/en/docs/metrics/performance)
 
 
 
+This page records first-draw timings and UMD file sizes for G6Lite, G6, Sigma.js, and the ECharts Graph series. Each renderer receives the same precomputed positions in the first-draw test. The G6Lite timing from November 13, 2026 uses a local development build whose version field was `0.1.0`.
 
+The original record did not retain a source commit or package integrity identifier for that development build, so these results apply only to that build. First-draw performance of the published package needs a separate measurement. See [UMD file sizes](#umd-size) for measurements of the layout-refactor build and published CDN files.
 
-Choose a package manager or CDN integration. The complete package-manager and ESM CDN examples below create the same team collaboration graph with 6 nodes and 7 edges.
+<span id="library-selection-comparison" style="{ display: 'block', scrollMarginTop: '8rem' }" />
 
-* [Package manager](#package-manager) works with projects that use a bundler such as Vite or Webpack. Install the package and import `Graph` from `@antv/g6-lite`.
-* [CDN](#cdn) works directly in HTML. Import `Graph` from an ES module, or load the [UMD script](#cdn-umd) and use `G6Lite.Graph`.
+<span id="selecting-a-graph-library" style="{ display: 'block', scrollMarginTop: '8rem' }" />
 
-## Package manager [#package-manager]
+<span id="current-public-measurement-scope" style="{ display: 'block', scrollMarginTop: '8rem' }" />
 
-### Install [#install]
+## First-draw timing [#render-time]
 
-For projects using a bundler such as Vite or Webpack, install G6Lite with one of the following package managers:
+The table shows the median time in milliseconds from graph creation through two animation frames after the render API completes. Headless Chromium uses the SwiftShader software renderer for WebGL in this run.
 
-<div className="quick-start-install">
-  ```bash
-  # npm
-  npm install @antv/g6-lite@0.1.0
-  ```
+| npm package                                 | Renderer  | 1,000 nodes / 3,000 edges (ms) | 5,000 nodes / 15,000 edges (ms) |
+| ------------------------------------------- | --------- | -----------------------------: | ------------------------------: |
+| `@antv/g6-lite` development build (`0.1.0`) | WebGL     |                          134.1 |                           146.1 |
+| `@antv/g6@5.1.1`                            | Canvas 2D |                          297.4 |                         1,502.2 |
+| `sigma@4.0.4` + `graphology@0.26.0`         | WebGL 2   |                          466.1 |                           748.4 |
+| `echarts@6.1.0`                             | Canvas 2D |                           56.6 |                           236.3 |
 
-  ```bash
-  # pnpm
-  pnpm add @antv/g6-lite@0.1.0
-  ```
+<span id="environment-requirements" style="{ display: 'block', scrollMarginTop: '8rem' }" />
 
-  ```bash
-  # Yarn
-  yarn add @antv/g6-lite@0.1.0
-  ```
-</div>
+<span id="how-to-compare-numbers" style="{ display: 'block', scrollMarginTop: '8rem' }" />
 
-### Create the graph [#create-the-graph]
+<span id="rules-for-numerical-comparisons" style="{ display: 'block', scrollMarginTop: '8rem' }" />
 
-After installation, add a container with an explicit size:
+### Test conditions [#benchmark-method]
 
-```html
-<div id="container" style="width: 100%; height: 360px"></div>
+* Apple M3 Pro, macOS (Darwin 25.2.0), headless Chromium 151.0.7922.34. The canvas is 900 × 600 CSS pixels at DPR 1. The WebGL renderer reports `ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)`.
+* Each library receives the same nodes, edges, and fixed positions. The graphs use circular nodes and straight edges, with labels and animation disabled and no layout run. For each size, each library warms up 3 times, then runs 20 interleaved samples. The instance is disposed after each sample.
+* Libraries are loaded before timing. Samples cover instance and internal model creation, the first render, and two animation frame callbacks. Sigma.js includes building the Graphology graph. Measure GPU execution, layout, and interactions separately. [Download raw samples](/benchmarks/graph-performance.json)
+
+These results apply only to the environment above and do not certify minimum supported browser versions. See [Minimum browser versions](/en/docs/compatibility/browser#minimum-browser-versions) for capability version references and the remaining acceptance scope.
+
+<span id="bundle-size" style="{ display: 'block', scrollMarginTop: '8rem' }" />
+
+## UMD file sizes [#umd-size]
+
+The homepage shows the [source build for the layout refactor in PR #75](https://github.com/antvis/G6Lite/commit/34bf8b6d8bdac3ee97f339e2f06314c279d7c865). On November 30, 2026, `npm run size` measured `dist/g6-lite.min.js` at &#x2A;*118,503 bytes (118.5 kB)** with the default Node.js gzip settings. The minified file before compression was 408.1 kB. This build includes four built-in force-directed layouts and the runtime dependencies. Import other layouts as needed from `@antv/layout`. [Built-in and external layouts](/en/docs/guides/layout-overview#builtin-and-external-layouts)
+
+The table below measures published CDN files with `gzip -9`. The G6Lite measurement uses the `@antv/g6-lite@0.1.0` npm package. The other libraries use their UMD files from unpkg. One kB is 1,000 bytes.
+
+| Library                             | UMD bundle                               | Minified (kB) | gzip -9 (kB) |
+| ----------------------------------- | ---------------------------------------- | ------------: | -----------: |
+| `@antv/g6-lite@0.1.0`               | `g6-lite.min.js`                         |         504.2 |        150.3 |
+| `@antv/g6@5.1.1`                    | `g6.min.js`                              |       1,383.3 |        390.6 |
+| `echarts@6.1.0`                     | `echarts.min.js`                         |       1,121.9 |        368.2 |
+| `sigma@4.0.4` + `graphology@0.26.0` | `sigma.min.js` + `graphology.umd.min.js` |         466.7 |        117.6 |
+
+### Reproduce UMD size measurements [#umd-measurement]
+
+Build G6Lite from the source commit you want to measure, then run the size check.
+
+```bash
+npm run build
+npm run size
 ```
 
-Then create a graph in your JavaScript or TypeScript entry after the container has mounted. Use `await` in an ES module or an `async` function.
+For published artifacts, download the UMD file for the version in the table and run `gzip -9 -c <file-path> | wc -c` to count bytes.
 
-```ts
-import { Graph } from '@antv/g6-lite';
+## Measuring your own graph [#performance-tuning]
 
-const data = {
-  nodes: [
-    { id: 'Alice', data: { color: '#5B8FF9', size: 40 } },
-    { id: 'Bob', data: { color: '#5B8FF9', size: 28 } },
-    { id: 'Carol', data: { color: '#5B8FF9', size: 28 } },
-    { id: 'David', data: { color: '#61DDAA', size: 40 } },
-    { id: 'Eva', data: { color: '#61DDAA', size: 28 } },
-    { id: 'Frank', data: { color: '#61DDAA', size: 28 } },
-  ],
-  edges: [
-    { source: 'Alice', target: 'Bob' },
-    { source: 'Alice', target: 'Carol' },
-    { source: 'David', target: 'Eva' },
-    { source: 'David', target: 'Frank' },
-    { source: 'Alice', target: 'David' },
-    { source: 'Bob', target: 'Eva' },
-    { source: 'Carol', target: 'Frank' },
-  ],
-};
+Use production data and target devices to measure layout, first draw, and interactions separately. For a slow startup, isolate layout from drawing before assessing Worker execution. For slow updates, reuse the graph and update data or states incrementally. For frame drops during zoom, compare labels, decorations, and viewport size one at a time. Check disposal and listener cleanup after repeated mounts. [Worker layouts](/en/docs/guides/layout-worker) · [Data mutations](/en/docs/api/graph#graph-data-mutations) · [Label policy](/en/docs/api/options#options-label)
 
-const graph = new Graph({
-  container: '#container',
-  data,
-  node: {
-    style: {
-      size: (node) => Number(node.data?.size ?? 26),
-      fill: (node) => String(node.data?.color ?? '#5B8FF9'),
-      stroke: '#fff',
-      strokeWidth: 2,
-      label: (node) => node.id,
-      labelPlacement: 'bottom',
-      labelColor: '#334155',
-    },
-  },
-  edge: { style: { stroke: '#CBD5E1', lineWidth: 1.5 } },
-  layout: {
-    type: 'd3-force',
-    linkDistance: 100,
-    nodeStrength: -400,
-    collide: { radius: 32 },
-  },
-  behaviors: ['zoom-canvas', 'drag-canvas', 'drag-node', 'hover-highlight'],
-});
+**Related runnable examples**
 
-try {
-  await graph.render();
-  graph.fitView({ padding: 48 });
-} catch (error) {
-  graph.destroy();
-  throw error;
-}
-```
-
-TypeScript declarations are included in the package.
-
-Call `graph.destroy()` before removing the container or unmounting the component.
-
-## CDN [#cdn]
-
-The ESM CDN imports `Graph` through a module script and loads the selected layout. For a regular `<script>` tag, use the [UMD integration](#cdn-umd) below.
-
-```js
-import { Graph } from 'https://esm.sh/@antv/g6-lite@0.1.0?bundle';
-```
-
-### Create the graph [#create-the-graph-1]
-
-Save the HTML below as `index.html` and open it in your browser.
-
-```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>G6Lite team collaboration network</title>
-  </head>
-  <body>
-    <div id="container" style="height: 360px"></div>
-    <script type="module">
-      import { Graph } from 'https://esm.sh/@antv/g6-lite@0.1.0?bundle';
-
-      const data = {
-        nodes: [
-          { id: 'Alice', data: { color: '#5B8FF9', size: 40 } },
-          { id: 'Bob', data: { color: '#5B8FF9', size: 28 } },
-          { id: 'Carol', data: { color: '#5B8FF9', size: 28 } },
-          { id: 'David', data: { color: '#61DDAA', size: 40 } },
-          { id: 'Eva', data: { color: '#61DDAA', size: 28 } },
-          { id: 'Frank', data: { color: '#61DDAA', size: 28 } },
-        ],
-        edges: [
-          { source: 'Alice', target: 'Bob' },
-          { source: 'Alice', target: 'Carol' },
-          { source: 'David', target: 'Eva' },
-          { source: 'David', target: 'Frank' },
-          { source: 'Alice', target: 'David' },
-          { source: 'Bob', target: 'Eva' },
-          { source: 'Carol', target: 'Frank' },
-        ],
-      };
-
-      const graph = new Graph({
-        container: '#container',
-        data,
-        node: {
-          style: {
-            size: (node) => Number(node.data?.size ?? 26),
-            fill: (node) => String(node.data?.color ?? '#5B8FF9'),
-            stroke: '#fff',
-            strokeWidth: 2,
-            label: (node) => node.id,
-            labelPlacement: 'bottom',
-            labelColor: '#334155',
-          },
-        },
-        edge: { style: { stroke: '#CBD5E1', lineWidth: 1.5 } },
-        layout: {
-          type: 'd3-force',
-          linkDistance: 100,
-          nodeStrength: -400,
-          collide: { radius: 32 },
-        },
-        behaviors: ['zoom-canvas', 'drag-canvas', 'drag-node', 'hover-highlight'],
-      });
-
-      graph.render().then(() => {
-        graph.fitView({ padding: 48 });
-      }).catch((error) => {
-        graph.destroy();
-        console.error(error);
-      });
-      window.addEventListener('pagehide', () => graph.destroy(), { once: true });
-    </script>
-  </body>
-</html>
-```
-
-### Use the UMD script [#cdn-umd]
-
-The UMD script includes runtime dependencies and built-in layouts. Once loaded, create a graph with `G6Lite.Graph`. This minimal example draws two nodes and one edge:
-
-```html
-<div id="container" style="width: 100%; height: 360px"></div>
-<script src="https://cdn.jsdelivr.net/npm/@antv/g6-lite@0.1.0/dist/g6-lite.min.js"></script>
-<script>
-  const graph = new G6Lite.Graph({
-    container: '#container',
-    data: {
-      nodes: [{ id: 'Alice' }, { id: 'Bob' }],
-      edges: [{ source: 'Alice', target: 'Bob' }],
-    },
-    layout: { type: 'circular', radius: 80 },
-    node: { style: { label: (node) => node.id } },
-    behaviors: ['zoom-canvas', 'drag-canvas', 'drag-node'],
-  });
-  graph.render().catch((error) => {
-    graph.destroy();
-    console.error(error);
-  });
-  window.addEventListener('pagehide', () => graph.destroy(), { once: true });
-</script>
-```
-
-ESM integrations support on-demand layout loading through a bundler; the UMD script bundles built-in layouts. Both integrations require [importing and registering optional layouts](/en/docs/guides/layout-overview#optional-layouts) before use. See the [Worker guide](/en/docs/guides/layout-worker) for Worker deployment requirements.
-
-The standalone HTML examples above destroy their instances on `pagehide`. Recreate them if the browser restores the page from its back/forward cache.
-
-<span id="verify-and-clean-up" style="{ scrollMarginTop: '8rem' }" />
-
-## Result [#result]
-
-The complete package-manager and ESM CDN examples render the team collaboration graph below, with 6 labeled nodes and 7 edges. Drag the background to pan the canvas.
-
-<QuickStartExample locale="en" variant="network" />
-
-For a blank graph, check the container dimensions, WebGL support, and browser console.
-
-## Use in frontend frameworks [#use-in-frontend-frameworks]
-
-In React and Vue, obtain the DOM element through a ref, create the graph after client-side mount, and call `graph.destroy()` on unmount.
-
-<Cards>
-  <Card title="Use with React" href="/en/docs/getting-started/react#use-with-react">
-    Mount a graph in an effect, update its data, and clean up on unmount.
-  </Card>
-
-  <Card title="Use with Vue" href="/en/docs/getting-started/vue">
-    Manage a graph with template refs and lifecycle hooks.
-  </Card>
-</Cards>
-
-
-# React integration (/en/docs/getting-started/react)
-
-
-
-
-
-## Use with React [#use-with-react]
-
-Import `GraphView` into your page.
-
-```tsx
-import GraphView from './GraphView';
-
-export default function App() {
-  return <GraphView />;
-}
-```
-
-<span id="prepare-two-datasets" style="{ display: 'block', scrollMarginTop: '8rem' }" />
-
-<span id="react-respond-to-data-dependency-changes" style="{ display: 'block', scrollMarginTop: '8rem' }" />
-
-### Define GraphView [#define-graphview]
-
-Save the following as `GraphView.tsx`. The component creates a graph on mount, calls `setData()` when you switch datasets, and destroys the instance on unmount.
-
-```tsx
-'use client';
-
-import { useEffect, useRef, useState } from 'react';
-import { Graph, type GraphData } from '@antv/g6-lite';
-
-const basicData: GraphData = {
-  nodes: [{ id: 'Alice' }, { id: 'Bob' }, { id: 'Carol' }],
-  edges: [
-    { source: 'Alice', target: 'Bob' },
-    { source: 'Alice', target: 'Carol' },
-  ],
-};
-
-const expandedData: GraphData = {
-  nodes: [...basicData.nodes, { id: 'David' }],
-  edges: [...basicData.edges, { source: 'Bob', target: 'David' }],
-};
-
-const fitView = { padding: 32 };
-
-export default function GraphView() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const graphRef = useRef<Graph | null>(null);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    if (!containerRef.current) return;
-
-    const graph = new Graph({
-      container: containerRef.current,
-      data: basicData,
-      layout: { type: 'circular', radius: 120 },
-      node: { style: { size: 24, label: (node) => node.id, labelPlacement: 'bottom' } },
-      edge: { style: { endArrow: true } },
-      autoFit: fitView,
-      behaviors: ['zoom-canvas', 'drag-canvas', 'drag-node', 'hover-highlight'],
-    });
-
-    graph.render().then(() => {
-      if (graph.destroyed) return;
-      graphRef.current = graph;
-      setReady(true);
-    }).catch((error) => {
-      if (!graph.destroyed) {
-        graph.destroy();
-        console.error(error);
-      }
-    });
-
-    return () => {
-      graphRef.current = null;
-      graph.destroy();
-    };
-  }, []);
-
-  async function changeData(data: GraphData) {
-    const graph = graphRef.current;
-    if (!graph) return;
-    try {
-      await graph.setData(data, { fitView });
-    } catch (error) {
-      if (!graph.destroyed) console.error(error);
-    }
-  }
-
-  return (
-    <div>
-      <select
-        aria-label="Graph data"
-        defaultValue="basic"
-        disabled={!ready}
-        onChange={(event) => void changeData(event.target.value === 'expanded' ? expandedData : basicData)}
-      >
-        <option value="basic">Basic network</option>
-        <option value="expanded">Extended network</option>
-      </select>
-      <div ref={containerRef} style={{ width: '100%', height: 360 }} />
-    </div>
-  );
-}
-```
-
-## Result [#update-the-graph-when-data-changes]
-
-Select “Extended network” to add David and the Bob → David edge. Select “Basic network” to restore the original graph.
-
-<QuickStartExample locale="en" variant="framework-data" />
-
-<span id="use-with-vue" style="{ display: 'block', scrollMarginTop: '8rem' }" />
-
-<span id="vue-synchronize-data-with-watch" style="{ display: 'block', scrollMarginTop: '8rem' }" />
-
-
-# Vue integration (/en/docs/getting-started/vue)
-
-
-
-
-
-## Use with Vue [#use-with-vue]
-
-Import `GraphView` into your page.
-
-```vue
-<script setup lang="ts">
-import GraphView from './GraphView.vue';
-</script>
-
-<template>
-  <GraphView />
-</template>
-```
-
-<span id="prepare-two-datasets" style="{ display: 'block', scrollMarginTop: '8rem' }" />
-
-<span id="vue-synchronize-data-with-watch" style="{ display: 'block', scrollMarginTop: '8rem' }" />
-
-### Define GraphView [#define-graphview]
-
-Save the following as `GraphView.vue`. The component creates a graph on mount, calls `setData()` when you switch datasets, and destroys the instance on unmount.
-
-```vue
-<script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue';
-import { Graph, type GraphData } from '@antv/g6-lite';
-
-const basicData: GraphData = {
-  nodes: [{ id: 'Alice' }, { id: 'Bob' }, { id: 'Carol' }],
-  edges: [
-    { source: 'Alice', target: 'Bob' },
-    { source: 'Alice', target: 'Carol' },
-  ],
-};
-
-const expandedData: GraphData = {
-  nodes: [...basicData.nodes, { id: 'David' }],
-  edges: [...basicData.edges, { source: 'Bob', target: 'David' }],
-};
-
-const fitView = { padding: 32 };
-const containerRef = ref<HTMLDivElement | null>(null);
-const ready = ref(false);
-let graph: Graph | undefined;
-
-onMounted(async () => {
-  if (!containerRef.value) return;
-
-  const instance = new Graph({
-    container: containerRef.value,
-    data: basicData,
-    layout: { type: 'circular', radius: 120 },
-    node: { style: { size: 24, label: (node) => node.id, labelPlacement: 'bottom' } },
-    edge: { style: { endArrow: true } },
-    autoFit: fitView,
-    behaviors: ['zoom-canvas', 'drag-canvas', 'drag-node', 'hover-highlight'],
-  });
-  graph = instance;
-
-  try {
-    await instance.render();
-    if (!instance.destroyed) ready.value = true;
-  } catch (error) {
-    if (!instance.destroyed) {
-      instance.destroy();
-      console.error(error);
-    }
-  }
-});
-
-onBeforeUnmount(() => graph?.destroy());
-
-async function changeData(event: Event) {
-  const instance = graph;
-  if (!ready.value || !instance || instance.destroyed) return;
-
-  const { value } = event.target as HTMLSelectElement;
-  const data = value === 'expanded' ? expandedData : basicData;
-  try {
-    await instance.setData(data, { fitView });
-  } catch (error) {
-    if (!instance.destroyed) console.error(error);
-  }
-}
-</script>
-
-<template>
-  <div>
-    <select aria-label="Graph data" :disabled="!ready" @change="changeData">
-      <option value="basic">Basic network</option>
-      <option value="expanded">Extended network</option>
-    </select>
-    <div ref="containerRef" style="width: 100%; height: 360px" />
-  </div>
-</template>
-```
-
-## Result [#update-the-graph-when-data-changes]
-
-Select “Extended network” to add David and the Bob → David edge. Select “Basic network” to restore the original graph.
-
-<QuickStartExample locale="en" variant="framework-data" />
-
-
-# Graph overview (/en/docs/graph/overview)
-
-
-
-
-
-## What is a Graph? [#what-is-a-graph]
-
-A graph describes objects as nodes and relationships as edges. A G6Lite `Graph` instance draws that data in a container and provides methods to query elements, adjust the viewport, and listen for interactions.
-
-A graph instance typically goes through four steps.
-
-1. **Create.** Call `new Graph(options)` to bind the container and initialize rendering resources.
-2. **Render.** Await `graph.render()` to complete the initial layout and draw the graph.
-3. **Update.** Reuse the instance. Call `setData()` to replace graph data and `updateOptions()` to change supported options.
-4. **Destroy.** Call `graph.destroy()` when leaving the page or unmounting the component to release the canvas and listeners.
-
-<span id="working-with-a-graph" />
-
-## Use G6Lite Graph [#use-g6lite-graph]
-
-Follow the [quick start](/en/docs/getting-started/quick-start) to install `@antv/g6-lite`. Mount a container with nonzero width and height, then create and render the graph.
-
-```html
-<div id="container" style="width: 100%; height: 320px"></div>
-```
-
-```ts
-import { Graph } from '@antv/g6-lite';
-
-const graph = new Graph({
-  container: '#container',
-  data: {
-    nodes: [
-      { id: 'browser', x: 0, y: 0 },
-      { id: 'api', x: 120, y: 0 },
-    ],
-    edges: [{ source: 'browser', target: 'api' }],
-  },
-});
-
-await graph.render();
-```
-
-After the first render, you can focus a node or update the data. For method timing and cleanup, see the [Graph lifecycle API](/en/docs/api/graph#graph-lifecycle).
-
-<span id="container-and-options" />
-
-## Graph options [#graph-options]
-
-`GraphOptions` is the configuration object passed to the constructor. See the [GraphOptions API](/en/docs/api/options#graphoptions) for the full type definitions and details.
-
-| Option       | Type                                  | Default              | Purpose                                                                                |
-| ------------ | ------------------------------------- | -------------------- | -------------------------------------------------------------------------------------- |
-| `container`  | `string \| HTMLElement`               | Required             | Mounts the graph. String values are CSS selectors.                                     |
-| `data`       | `GraphData`                           | Required             | Supplies nodes, edges, and optional Combo groups.                                      |
-| `autoFit`    | `boolean \| number \| FitViewOptions` | `false`              | Controls refitting on container resize. The first render fits the graph automatically. |
-| `node`       | `NodeConfig`                          | Circle nodes         | Sets node shapes, styles, and states.                                                  |
-| `edge`       | `EdgeConfig`                          | Straight edges       | Sets edge shapes, arrowheads, and states.                                              |
-| `combo`      | `ComboConfig`                         | Built-in styles      | Sets group appearance, labels, and collapsed shapes.                                   |
-| `label`      | `LabelOptions`                        | Built-in policy      | Controls label scaling and visibility.                                                 |
-| `layout`     | `LayoutConfig`                        | Input coordinates    | Chooses the algorithm and options for positioning nodes.                               |
-| `behaviors`  | `BehaviorOption[]`                    | Canvas zoom and drag | Configures interactions such as zooming, dragging, and selection.                      |
-| `theme`      | `ThemeOption`                         | `'light'`            | Sets default styles for the canvas and elements.                                       |
-| `transforms` | `TransformOption[]`                   | None                 | Processes input data in order before layout.                                           |
-| `plugins`    | `PluginOption[]`                      | None                 | Mounts registered plugins.                                                             |
-
-The container sets the initial canvas dimensions. See [Viewport and coordinates](/en/docs/guides/viewport) for fitting and resizing.
-
-## Graph properties [#graph-properties]
-
-| Property                                                          | Type      | Description                                                                                                       |
-| ----------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------- |
-| [`graph.destroyed`](/en/docs/api/graph#graph-lifecycle-destroyed) | `boolean` | Read-only. Becomes `true` when destruction begins. Check it before using the graph after an asynchronous request. |
-
-Use `await graph.render()` to wait for the initial render.
-
-## Example [#example]
-
-### Complete creation and configuration example [#complete-creation-and-configuration-example]
-
-The example uses Dagre to lay out the dependencies from left to right and groups Cache and Database in a Combo. Click a node to see its selected style, or drag and zoom the canvas.
-
-
-
-```ts
-import { Graph } from '@antv/g6-lite';
-
-export async function run(container: HTMLElement) {
-  const graph = new Graph({
-    container,
-    data: {
-      nodes: [
-        { id: 'web', name: 'Browser' },
-        { id: 'api', name: 'API' },
-        { id: 'cache', name: 'Cache', comboId: 'storage' },
-        { id: 'db', name: 'Database', comboId: 'storage' },
-      ],
-      edges: [
-        { source: 'web', target: 'api', data: { protocol: 'HTTPS' } },
-        { source: 'api', target: 'cache', data: { protocol: 'GET' } },
-        { source: 'api', target: 'db', data: { protocol: 'SQL' } },
-      ],
-      combos: [{ id: 'storage' }],
-    },
-    // #region element-options
-    node: {
-      type: 'rect',
-      style: {
-        width: 96,
-        height: 38,
-        borderRadius: 8,
-        fill: '#eef2ff',
-        stroke: '#6366f1',
-        strokeWidth: 1,
-        label: (node) => node.name ?? node.id,
-        labelPlacement: 'center',
-        labelColor: '#1e293b',
-      },
-      stateStyles: { selected: { stroke: '#4338ca', strokeWidth: 3 } },
-    },
-    edge: {
-      style: {
-        stroke: '#64748b',
-        endArrow: true,
-        label: (_source, _target, edge) => String(edge.data?.protocol ?? ''),
-        labelColor: '#334155',
-        labelBackground: '#fff',
-        labelBackgroundPadding: 4,
-      },
-    },
-    combo: {
-      style: {
-        label: 'Storage',
-        labelPlacement: 'top',
-        labelColor: '#065f46',
-        padding: 20,
-        borderRadius: 12,
-        fill: 'rgba(16,185,129,0.08)',
-        stroke: '#6ee7b7',
-      },
-    },
-    // #endregion element-options
-    layout: { type: 'dagre', rankdir: 'LR', ranksep: 84, nodesep: 16, nodeSize: 96 },
-    label: { hideOnLowZoom: false, scaleWithZoom: false },
-    behaviors: ['click-select', 'drag-canvas', 'zoom-canvas'],
-    autoFit: { padding: 36 },
-  });
-  try {
-    await graph.render();
-    return graph;
-  } catch (error) {
-    graph.destroy();
-    throw error;
-  }
-}
-```
-
-
+* [200 nodes](/en/docs/examples/large)
+* [5000 nodes with labels](/en/docs/examples/large-labeled)
+* [AI Papers large relationship graph](/en/docs/examples/real-dataset)
 
 
 # Brush select (/en/docs/guides/behavior-brush-select)
@@ -15226,6 +15326,7 @@ register('label', 'demo-multiline', multilineRenderer);
  * The multiline behavior lives entirely in this demo, not in G6Lite core.
  */
 import { Graph, register, type LabelRenderer } from '@antv/g6-lite';
+import { DagreLayout } from '@antv/layout';
 
 interface MultilineLayoutData {
   lines: string[];
@@ -15285,7 +15386,7 @@ export async function run(container: string | HTMLElement) {
         { source: 'gateway', target: 'target', data: { label: 'RPC\nresponse' } },
       ],
     },
-    layout: { type: 'dagre', rankdir: 'LR', nodeSize: 32, ranksep: 180 },
+    layout: { type: DagreLayout, rankdir: 'LR', nodeSize: 32, ranksep: 180 },
     behaviors: ['zoom-canvas', 'drag-canvas', 'drag-node'],
     // #region node-label
     node: {
@@ -15360,6 +15461,8 @@ See the complete [custom label example](/en/docs/examples/custom-label-renderer)
 
 Use a `LayoutExtension` to calculate node positions from graph data. This example arranges nodes in a row with equal spacing. See the [Layout overview](/en/docs/guides/layout-overview) for built-in layouts.
 
+Existing layout classes imported from `@antv/layout` can be passed directly as `layout.type` without registration. Only a custom `LayoutExtension` needs to be registered with `register`.
+
 ## Implement and execute [#implement-and-execute]
 
 Read current data and runtime.options, retain node IDs/business fields, and return finite x/y. Reading options from runtime also supports standalone execution without init.
@@ -15392,6 +15495,7 @@ register('layout', 'docs-column', () => createColumnLayout());
 ```ts
 import { Graph, register, type ExtensionContext, type LayoutExtension } from '@antv/g6-lite';
 import GUI from 'lil-gui';
+import { GridLayout } from '@antv/layout';
 
 interface ColumnOptions extends Record<string, unknown> { gap?: number; delay?: number }
 function pause(signal: AbortSignal | undefined, delay: number) {
@@ -15441,7 +15545,7 @@ export async function run(container: HTMLElement) {
     const request = ++revision;
     status.textContent = mode === 'slow' ? 'Running slow layout…' : 'Running…';
     if (mode === 'grid') graph.cancelLayout();
-    graph.setLayout(mode === 'grid' ? { type: 'grid' } : { type: 'docs-column', gap: 100, delay: mode === 'slow' ? 180 : 0 });
+    graph.setLayout(mode === 'grid' ? { type: GridLayout } : { type: 'docs-column', gap: 100, delay: mode === 'slow' ? 180 : 0 });
     await graph.layout();
     if (graph.destroyed || request !== revision) return;
     graph.fitView({ padding: 56 });
@@ -16471,11 +16575,12 @@ If the endpoint returns a complete dataset, render an empty graph first, then lo
 
 ```ts
 import { Graph, type GraphData } from '@antv/g6-lite';
+import { GridLayout } from '@antv/layout';
 
 const graph = new Graph({
   container: '#container',
   data: { nodes: [], edges: [] },
-  layout: { type: 'grid' },
+  layout: { type: GridLayout },
 });
 await graph.render();
 
@@ -17474,7 +17579,7 @@ Orthogonal edges use horizontal and vertical segments. Set **Radius** to `0` for
 
 ```ts
 const layout = {
-  type: 'dagre', rankdir: 'LR',
+  type: DagreLayout, rankdir: 'LR',
   nodesep: 40, ranksep: 96, nodeSize: [84, 32],
 } satisfies LayoutConfig;
 const edge: EdgeConfig = {
@@ -17488,11 +17593,12 @@ const edge: EdgeConfig = {
 ```ts
 import { Graph, type EdgeConfig, type LayoutConfig } from '@antv/g6-lite';
 import GUI from 'lil-gui';
+import { DagreLayout } from '@antv/layout';
 
 export async function run(container: HTMLElement) {
   // #region routing
   const layout = {
-    type: 'dagre', rankdir: 'LR',
+    type: DagreLayout, rankdir: 'LR',
     nodesep: 40, ranksep: 96, nodeSize: [84, 32],
   } satisfies LayoutConfig;
   const edge: EdgeConfig = {
@@ -17618,7 +17724,7 @@ Pair the `indented` layout and router to connect children to a parent trunk. The
 
 
 ```ts
-layout: { type: 'indented', direction: 'LR', indent: 160, rowHeight: 70 },
+layout: { type: IndentedLayout, direction: 'LR', indent: 160, rowHeight: 70 },
 edge: {
   type: 'polyline',
   style: { router: 'indented', indentTarget: 'left', radius: 10, lineWidth: 2, hitAreaWidth: 12 },
@@ -17629,11 +17735,10 @@ edge: {
 **Complete runnable code**
 
 ```ts
-import { Graph, register } from '@antv/g6-lite';
-import indented from '@antv/g6-lite/layouts/indented';
+import { Graph } from '@antv/g6-lite';
+import { IndentedLayout } from '@antv/layout';
 
 export async function run(container: HTMLElement) {
-  register('layout', 'indented', indented);
   const graph = new Graph({
     container,
     data: {
@@ -17649,7 +17754,7 @@ export async function run(container: HTMLElement) {
       style: { width: 80, height: 28, borderRadius: 5, label: (node) => node.id, labelPlacement: 'center', labelColor: '#fff' },
     },
     // #region routing
-    layout: { type: 'indented', direction: 'LR', indent: 160, rowHeight: 70 },
+    layout: { type: IndentedLayout, direction: 'LR', indent: 160, rowHeight: 70 },
     edge: {
       type: 'polyline',
       style: { router: 'indented', indentTarget: 'left', radius: 10, lineWidth: 2, hitAreaWidth: 12 },
@@ -17693,7 +17798,9 @@ For text-only child nodes, use `right` to extend the line to the end of the text
 Polylines follow the layout direction. For Dagre, `rankdir: 'LR'` goes left to right and `rankdir: 'TB'` goes top to bottom. Use **Direction** in the [orthogonal connections example](#orthogonal-connections-and-rounding) to compare them.
 
 ```ts
-graph.setLayout({ type: 'dagre', rankdir: 'TB', nodeSize: [84, 32] });
+import { DagreLayout } from '@antv/layout';
+
+graph.setLayout({ type: DagreLayout, rankdir: 'TB', nodeSize: [84, 32] });
 await graph.render();
 ```
 
@@ -17820,6 +17927,7 @@ edge: {
  * The multiline behavior lives entirely in this demo, not in G6Lite core.
  */
 import { Graph, register, type LabelRenderer } from '@antv/g6-lite';
+import { DagreLayout } from '@antv/layout';
 
 interface MultilineLayoutData {
   lines: string[];
@@ -17879,7 +17987,7 @@ export async function run(container: string | HTMLElement) {
         { source: 'gateway', target: 'target', data: { label: 'RPC\nresponse' } },
       ],
     },
-    layout: { type: 'dagre', rankdir: 'LR', nodeSize: 32, ranksep: 180 },
+    layout: { type: DagreLayout, rankdir: 'LR', nodeSize: 32, ranksep: 180 },
     behaviors: ['zoom-canvas', 'drag-canvas', 'drag-node'],
     // #region node-label
     node: {
@@ -18893,11 +19001,19 @@ Use labelColor; labelFill is not supported. Edge stroke, text-icon iconColor, an
 
 ## Choose a layout [#choose-a-layout]
 
-| Type                                          | Description                                   | Example configuration                |
-| --------------------------------------------- | --------------------------------------------- | ------------------------------------ |
-| [`grid`](/en/docs/guides/layout-grid)         | Arrange nodes in two rows and three columns.  | `{ type: 'grid', rows: 2, cols: 3 }` |
-| [`circular`](/en/docs/guides/layout-circular) | Arrange nodes in a ring with radius 100.      | `{ type: 'circular', radius: 100 }`  |
-| [`dagre`](/en/docs/guides/layout-dagre)       | Arrange dependency layers from left to right. | `{ type: 'dagre', rankdir: 'LR' }`   |
+| Type                                          | Description                                   | Example configuration                    |
+| --------------------------------------------- | --------------------------------------------- | ---------------------------------------- |
+| [`grid`](/en/docs/guides/layout-grid)         | Arrange nodes in two rows and three columns.  | `{ type: GridLayout, rows: 2, cols: 3 }` |
+| [`circular`](/en/docs/guides/layout-circular) | Arrange nodes in a ring with radius 100.      | `{ type: CircularLayout, radius: 100 }`  |
+| [`dagre`](/en/docs/guides/layout-dagre)       | Arrange dependency layers from left to right. | `{ type: DagreLayout, rankdir: 'LR' }`   |
+
+Import the layout classes used by the example configurations:
+
+```ts
+import { GridLayout } from '@antv/layout';
+import { CircularLayout } from '@antv/layout';
+import { DagreLayout } from '@antv/layout';
+```
 
 ## Compare layouts [#compare-layouts]
 
@@ -18907,9 +19023,9 @@ Use **Layout** to switch between `grid`, `circular`, and `dagre` on the same gra
 
 ```ts
 const layouts: Record<string, LayoutConfig> = {
-  grid: { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 },
-  circular: { type: 'circular', radius: 100 },
-  dagre: { type: 'dagre', rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
+  grid: { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 },
+  circular: { type: CircularLayout, radius: 100 },
+  dagre: { type: DagreLayout, rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
 };
 ```
 
@@ -18918,6 +19034,9 @@ const layouts: Record<string, LayoutConfig> = {
 ```ts
 import { Graph, type FitViewOptions, type LayoutConfig } from '@antv/g6-lite';
 import GUI from 'lil-gui';
+import { GridLayout } from '@antv/layout';
+import { CircularLayout } from '@antv/layout';
+import { DagreLayout } from '@antv/layout';
 
 export function getFitOptions(): FitViewOptions {
   return { padding: [56, 48, 76, 48] };
@@ -18926,9 +19045,9 @@ export function getFitOptions(): FitViewOptions {
 export async function run(container: HTMLElement) {
   // #region layout-options
   const layouts: Record<string, LayoutConfig> = {
-    grid: { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 },
-    circular: { type: 'circular', radius: 100 },
-    dagre: { type: 'dagre', rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
+    grid: { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 },
+    circular: { type: CircularLayout, radius: 100 },
+    dagre: { type: DagreLayout, rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
   };
   // #endregion layout-options
   const graph = new Graph({
@@ -19064,10 +19183,12 @@ Use a circle for networks without a hierarchy, or a spiral for ordered nodes.
 Set the layout type with `layout.type`.
 
 ```ts
+import { CircularLayout } from '@antv/layout';
+
 const graph = new Graph({
   container,
   data,
-  layout: { type: 'circular' },
+  layout: { type: CircularLayout },
 });
 ```
 
@@ -19089,7 +19210,9 @@ Eight nodes sit on a circle with a radius of 100.
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+
+import { CircularLayout } from '@antv/layout';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -19144,8 +19267,8 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 }
 
 export function run(container: HTMLElement) {
-  const layout: LayoutConfig = { type: 'circular', radius: 100 };
-  return render(container, layout, arrangement(layout.type));
+  const layout: LayoutConfig = { type: CircularLayout, radius: 100 };
+  return render(container, layout, arrangement('circular'));
 }
 ```
 
@@ -19156,7 +19279,9 @@ export function run(container: HTMLElement) {
 Set `startRadius` and `endRadius` to different values and omit `radius`.
 
 ```ts
-const layout = { type: 'circular', startRadius: 30, endRadius: 140 };
+import { CircularLayout } from '@antv/layout';
+
+const layout = { type: CircularLayout, startRadius: 30, endRadius: 140 };
 ```
 
 [Compare Grid, Circular, and Dagre](/en/docs/guides/layout-arrangements)
@@ -19181,10 +19306,12 @@ Use it to emphasize hubs by their number of connections.
 Set the layout type with `layout.type`.
 
 ```ts
+import { ConcentricLayout } from '@antv/layout';
+
 const graph = new Graph({
   container,
   data,
-  layout: { type: 'concentric' },
+  layout: { type: ConcentricLayout },
 });
 ```
 
@@ -19206,7 +19333,9 @@ Nodes are grouped by degree. The purple hub has five connections and sits at the
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+
+import { ConcentricLayout } from '@antv/layout';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -19252,7 +19381,7 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 
 export function run(container: HTMLElement) {
   const layout: LayoutConfig = {
-    type: 'concentric',
+    type: ConcentricLayout,
     sortBy: 'degree',
     maxLevelDiff: 1,
     preventOverlap: true,
@@ -19312,7 +19441,7 @@ The target link distance is 100, and negative `nodeStrength` repels nodes.
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -19376,7 +19505,7 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 
 export function run(container: HTMLElement) {
   const layout: LayoutConfig = { type: 'd3-force', linkDistance: 100, nodeStrength: -120, preventOverlap: true, nodeSize: 24 };
-  return render(container, layout, network(layout.type));
+  return render(container, layout, network('d3-force'));
 }
 ```
 
@@ -19404,10 +19533,12 @@ Use it for workflows, call chains, and dependency graphs.
 Set the layout type with `layout.type`.
 
 ```ts
+import { DagreLayout } from '@antv/layout';
+
 const graph = new Graph({
   container,
   data,
-  layout: { type: 'dagre' },
+  layout: { type: DagreLayout },
 });
 ```
 
@@ -19429,7 +19560,9 @@ The workflow runs left to right, with Review and Check on the same layer.
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+
+import { DagreLayout } from '@antv/layout';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -19484,8 +19617,8 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 }
 
 export function run(container: HTMLElement) {
-  const layout: LayoutConfig = { type: 'dagre', rankdir: 'LR', nodesep: 32, ranksep: 80, nodeSize: [80, 32] };
-  return render(container, layout, arrangement(layout.type));
+  const layout: LayoutConfig = { type: DagreLayout, rankdir: 'LR', nodesep: 32, ranksep: 80, nodeSize: [80, 32] };
+  return render(container, layout, arrangement('dagre'));
 }
 ```
 
@@ -19510,18 +19643,16 @@ Use it for three-level structures such as a problem, cause categories, and speci
 
 ## Basic usage [#basic-usage]
 
-This layout is optional. Import and register it before setting `layout.type`. For CDN usage, see [Optional layouts](/en/docs/guides/layout-overview#optional-layouts).
+This is an external layout. Import its class from `@antv/layout` and pass it as `layout.type`; no registration is required. See [Built-in and external layouts](/en/docs/guides/layout-overview#builtin-and-external-layouts).
 
 ```ts
-import { Graph, register } from '@antv/g6-lite';
-import fishbone from '@antv/g6-lite/layouts/fishbone';
-
-register('layout', 'fishbone', fishbone);
+import { Graph } from '@antv/g6-lite';
+import { FishboneLayout } from '@antv/layout';
 
 const graph = new Graph({
   container,
   data,
-  layout: { type: 'fishbone' },
+  layout: { type: FishboneLayout },
   edge: { type: 'polyline', style: { router: 'fishbone', endArrow: false } },
 });
 ```
@@ -19547,9 +19678,9 @@ This diagram breaks down a late release into four categories. People, Tools, Pro
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
 
-import fishboneLayout from '@antv/g6-lite/layouts/fishbone';
+import { FishboneLayout } from '@antv/layout';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -19608,9 +19739,8 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 }
 
 export function run(container: HTMLElement) {
-  register('layout', 'fishbone', fishboneLayout);
   const layout: LayoutConfig = {
-    type: 'fishbone',
+    type: FishboneLayout,
     direction: 'LR',
     categoryGap: 200,
     categoryDistance: 138,
@@ -19672,7 +19802,7 @@ The example fixes the initial positions, increases repulsion, weakens gravity, a
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -19744,7 +19874,7 @@ export function run(container: HTMLElement) {
     nodeSize: 24,
     maxIteration: 200,
   };
-  return render(container, layout, network(layout.type));
+  return render(container, layout, network('force-atlas2'));
 }
 ```
 
@@ -19797,7 +19927,7 @@ The example sets the target distance between connected nodes to 100.
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -19861,7 +19991,7 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 
 export function run(container: HTMLElement) {
   const layout: LayoutConfig = { type: 'force', linkDistance: 100 };
-  return render(container, layout, network(layout.type));
+  return render(container, layout, network('force'));
 }
 ```
 
@@ -19914,7 +20044,7 @@ The example fixes the initial positions, sets gravity to 4, and lowers the movem
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -19986,7 +20116,7 @@ export function run(container: HTMLElement) {
     maxIteration: 250,
     minMovement: 0.05,
   };
-  return render(container, layout, network(layout.type));
+  return render(container, layout, network('fruchterman'));
 }
 ```
 
@@ -20014,10 +20144,12 @@ Use it for device panels or resource lists that need aligned nodes.
 Set the layout type with `layout.type`.
 
 ```ts
+import { GridLayout } from '@antv/layout';
+
 const graph = new Graph({
   container,
   data,
-  layout: { type: 'grid' },
+  layout: { type: GridLayout },
 });
 ```
 
@@ -20039,7 +20171,9 @@ Six nodes form two rows of three.
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+
+import { GridLayout } from '@antv/layout';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -20094,8 +20228,8 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 }
 
 export function run(container: HTMLElement) {
-  const layout: LayoutConfig = { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 };
-  return render(container, layout, arrangement(layout.type));
+  const layout: LayoutConfig = { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 };
+  return render(container, layout, arrangement('grid'));
 }
 ```
 
@@ -20120,18 +20254,16 @@ Use it for file directories, navigation menus, and taxonomies.
 
 ## Basic usage [#basic-usage]
 
-This layout is optional. Import and register it before setting `layout.type`. For CDN usage, see [Optional layouts](/en/docs/guides/layout-overview#optional-layouts).
+This is an external layout. Import its class from `@antv/layout` and pass it as `layout.type`; no registration is required. See [Built-in and external layouts](/en/docs/guides/layout-overview#builtin-and-external-layouts).
 
 ```ts
-import { Graph, register } from '@antv/g6-lite';
-import indented from '@antv/g6-lite/layouts/indented';
-
-register('layout', 'indented', indented);
+import { Graph } from '@antv/g6-lite';
+import { IndentedLayout } from '@antv/layout';
 
 const graph = new Graph({
   container,
   data,
-  layout: { type: 'indented' },
+  layout: { type: IndentedLayout },
 });
 ```
 
@@ -20155,9 +20287,9 @@ Each level indents by 72. The `indented` router draws the directory-style connec
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
 
-import indented from '@antv/g6-lite/layouts/indented';
+import { IndentedLayout } from '@antv/layout';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -20203,9 +20335,8 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 }
 
 export function run(container: HTMLElement) {
-  register('layout', 'indented', indented);
-  const layout: LayoutConfig = { type: 'indented', direction: 'LR', indent: 72, rowHeight: 30 };
-  return render(container, layout, tree(layout.type));
+  const layout: LayoutConfig = { type: IndentedLayout, direction: 'LR', indent: 72, rowHeight: 30 };
+  return render(container, layout, tree('indented'));
 }
 ```
 
@@ -20230,18 +20361,16 @@ Use it to examine how close or far apart nodes are in a network.
 
 ## Basic usage [#basic-usage]
 
-This layout is optional. Import and register it before setting `layout.type`. For CDN usage, see [Optional layouts](/en/docs/guides/layout-overview#optional-layouts).
+This is an external layout. Import its class from `@antv/layout` and pass it as `layout.type`; no registration is required. See [Built-in and external layouts](/en/docs/guides/layout-overview#builtin-and-external-layouts).
 
 ```ts
-import { Graph, register } from '@antv/g6-lite';
-import mds from '@antv/g6-lite/layouts/mds';
-
-register('layout', 'mds', mds);
+import { Graph } from '@antv/g6-lite';
+import { MDSLayout } from '@antv/layout';
 
 const graph = new Graph({
   container,
   data,
-  layout: { type: 'mds' },
+  layout: { type: MDSLayout },
 });
 ```
 
@@ -20261,9 +20390,9 @@ The example uses a scale of 80. Nodes farther apart in the network generally app
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
 
-import mds from '@antv/g6-lite/layouts/mds';
+import { MDSLayout } from '@antv/layout';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -20326,9 +20455,8 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 }
 
 export function run(container: HTMLElement) {
-  register('layout', 'mds', mds);
-  const layout: LayoutConfig = { type: 'mds', linkDistance: 80 };
-  return render(container, layout, network(layout.type));
+  const layout: LayoutConfig = { type: MDSLayout, linkDistance: 80 };
+  return render(container, layout, network('mds'));
 }
 ```
 
@@ -20353,18 +20481,16 @@ Use it to organize ideas, knowledge, and categories.
 
 ## Basic usage [#basic-usage]
 
-This layout is optional. Import and register it before setting `layout.type`. For CDN usage, see [Optional layouts](/en/docs/guides/layout-overview#optional-layouts).
+This is an external layout. Import its class from `@antv/layout` and pass it as `layout.type`; no registration is required. See [Built-in and external layouts](/en/docs/guides/layout-overview#builtin-and-external-layouts).
 
 ```ts
-import { Graph, register } from '@antv/g6-lite';
-import mindmap from '@antv/g6-lite/layouts/mindmap';
-
-register('layout', 'mindmap', mindmap);
+import { Graph } from '@antv/g6-lite';
+import { MindmapLayout } from '@antv/layout';
 
 const graph = new Graph({
   container,
   data,
-  layout: { type: 'mindmap' },
+  layout: { type: MindmapLayout },
 });
 ```
 
@@ -20388,9 +20514,9 @@ Define parent-child relationships as edges. Use the parent ID as `source` and th
 
 
 ```ts
-import { Graph, register, type GraphNode, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphNode, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
 
-import mindmap from '@antv/g6-lite/layouts/mindmap';
+import { MindmapLayout } from '@antv/layout';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -20436,9 +20562,8 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 }
 
 export function run(container: HTMLElement) {
-  register('layout', 'mindmap', mindmap);
   const layout: LayoutConfig = {
-    type: 'mindmap',
+    type: MindmapLayout,
     direction: 'H',
     levelGap: 100,
     nodeGap: 24,
@@ -20446,7 +20571,7 @@ export function run(container: HTMLElement) {
     getHeight: (node: GraphNode) => node.id.length === 1 ? 64 : 16,
     getSide: (node: GraphNode) => /^[AC]/.test(node.id) ? 'left' : 'right',
   };
-  return render(container, layout, tree(layout.type));
+  return render(container, layout, tree('mindmap'));
 }
 ```
 
@@ -20474,14 +20599,14 @@ export function run(container: HTMLElement) {
 
 The example starts with a radial layout. Set `focusNode` to `0` to choose its center and `unitRadius` to 68 to space the rings. Use **Layout** to compare all seven layouts on the same network.
 
-Register Radial and MDS before using them. [Optional layouts](/en/docs/guides/layout-overview#optional-layouts)
+Import `RadialLayout` and `MDSLayout` from `@antv/layout` and pass the class as `layout.type`. [Built-in and external layouts](/en/docs/guides/layout-overview#builtin-and-external-layouts)
 
 
 
 ```ts
 const layouts: Record<string, LayoutConfig> = {
-  radial: { type: 'radial', focusNode: '0', unitRadius: 68 },
-  concentric: { type: 'concentric', sortBy: 'degree', nodeSize: 24 },
+  radial: { type: RadialLayout, focusNode: '0', unitRadius: 68 },
+  concentric: { type: ConcentricLayout, sortBy: 'degree', nodeSize: 24 },
   force: { type: 'force', linkDistance: 100 },
   'd3-force': { type: 'd3-force', linkDistance: 100 },
   'force-atlas2': { type: 'force-atlas2', kr: 12, kg: 0.5, preventOverlap: true, nodeSize: 24, maxIteration: 200 },
@@ -20494,25 +20619,22 @@ const layouts: Record<string, LayoutConfig> = {
     maxIteration: 250,
     minMovement: 0.05,
   },
-  mds: { type: 'mds', linkDistance: 80 },
+  mds: { type: MDSLayout, linkDistance: 80 },
 };
 ```
 
 **Complete runnable code**
 
 ```ts
-import { Graph, register, type LayoutConfig } from '@antv/g6-lite';
-import mds from '@antv/g6-lite/layouts/mds';
-import radial from '@antv/g6-lite/layouts/radial';
+import { Graph, type LayoutConfig } from '@antv/g6-lite';
+import { ConcentricLayout, MDSLayout, RadialLayout } from '@antv/layout';
 import GUI from 'lil-gui';
 
 export async function run(container: HTMLElement) {
-  register('layout', 'mds', mds);
-  register('layout', 'radial', radial);
   // #region network-options
   const layouts: Record<string, LayoutConfig> = {
-    radial: { type: 'radial', focusNode: '0', unitRadius: 68 },
-    concentric: { type: 'concentric', sortBy: 'degree', nodeSize: 24 },
+    radial: { type: RadialLayout, focusNode: '0', unitRadius: 68 },
+    concentric: { type: ConcentricLayout, sortBy: 'degree', nodeSize: 24 },
     force: { type: 'force', linkDistance: 100 },
     'd3-force': { type: 'd3-force', linkDistance: 100 },
     'force-atlas2': { type: 'force-atlas2', kr: 12, kg: 0.5, preventOverlap: true, nodeSize: 24, maxIteration: 200 },
@@ -20525,7 +20647,7 @@ export async function run(container: HTMLElement) {
       maxIteration: 250,
       minMovement: 0.05,
     },
-    mds: { type: 'mds', linkDistance: 80 },
+    mds: { type: MDSLayout, linkDistance: 80 },
   };
   // #endregion network-options
   const connections = [
@@ -20665,49 +20787,61 @@ A layout determines where nodes go. A workflow can run left to right, while a fo
 
 ## Choose a layout [#choose-a-layout]
 
-| Type                                                  | Description                                                               | Example configuration                                             |
-| ----------------------------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| [`grid`](/en/docs/guides/layout-grid)                 | Arrange nodes in rows and columns.                                        | `{ type: 'grid', cols: 3 }`                                       |
-| [`circular`](/en/docs/guides/layout-circular)         | Arrange nodes along a circle.                                             | `{ type: 'circular', radius: 100 }`                               |
-| [`dagre`](/en/docs/guides/layout-dagre)               | Arrange steps or dependencies in layers.                                  | `{ type: 'dagre', rankdir: 'LR', ranksep: 80 }`                   |
-| [`force`](/en/docs/guides/layout-force)               | Bring linked nodes closer while spacing nodes apart.                      | `{ type: 'force', linkDistance: 100 }`                            |
-| [`d3-force`](/en/docs/guides/layout-d3-force)         | Arrange a network with D3 force simulation.                               | `{ type: 'd3-force', linkDistance: 100 }`                         |
-| [`force-atlas2`](/en/docs/guides/layout-force-atlas2) | Use force simulation to reveal network clusters.                          | `{ type: 'force-atlas2', kr: 12, kg: 0.5 }`                       |
-| [`fruchterman`](/en/docs/guides/layout-fruchterman)   | Spread nodes using attraction and repulsion.                              | `{ type: 'fruchterman', gravity: 4 }`                             |
-| [`radial`](/en/docs/guides/layout-radial)             | **Optional.** Arrange nodes in rings by graph distance from a focal node. | `{ type: 'radial', focusNode: '0', unitRadius: 68 }`              |
-| [`concentric`](/en/docs/guides/layout-concentric)     | Arrange nodes in concentric rings by degree.                              | `{ type: 'concentric', sortBy: 'degree' }`                        |
-| [`mds`](/en/docs/guides/layout-mds)                   | **Optional.** Approximate graph distances in two dimensions.              | `{ type: 'mds', linkDistance: 80 }`                               |
-| [`indented`](/en/docs/guides/layout-indented)         | **Optional.** Arrange a tree as an indented list.                         | `{ type: 'indented', indent: 80, rowHeight: 40 }`                 |
-| [`mindmap`](/en/docs/guides/layout-mindmap)           | **Optional.** Arrange a tree as mind map branches.                        | `{ type: 'mindmap', levelGap: 120, nodeGap: 30 }`                 |
-| [`fishbone`](/en/docs/guides/layout-fishbone)         | **Optional.** Arrange categories and items along a fishbone spine.        | `{ type: 'fishbone', categoryGap: 180 }`                          |
-| [`random`](/en/docs/guides/layout-random)             | **Optional.** Scatter nodes randomly within an area.                      | `{ type: 'random', width: 800, height: 600, center: [400, 300] }` |
+| Type                                                  | Description                                                               | Example configuration                                                 |
+| ----------------------------------------------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| [`force`](/en/docs/guides/layout-force)               | Bring linked nodes closer while spacing nodes apart.                      | `{ type: 'force', linkDistance: 100 }`                                |
+| [`d3-force`](/en/docs/guides/layout-d3-force)         | Arrange a network with D3 force simulation.                               | `{ type: 'd3-force', linkDistance: 100 }`                             |
+| [`force-atlas2`](/en/docs/guides/layout-force-atlas2) | Use force simulation to reveal network clusters.                          | `{ type: 'force-atlas2', kr: 12, kg: 0.5 }`                           |
+| [`fruchterman`](/en/docs/guides/layout-fruchterman)   | Spread nodes using attraction and repulsion.                              | `{ type: 'fruchterman', gravity: 4 }`                                 |
+| [`grid`](/en/docs/guides/layout-grid)                 | **External.** Arrange nodes in rows and columns.                          | `{ type: GridLayout, cols: 3 }`                                       |
+| [`circular`](/en/docs/guides/layout-circular)         | **External.** Arrange nodes along a circle.                               | `{ type: CircularLayout, radius: 100 }`                               |
+| [`dagre`](/en/docs/guides/layout-dagre)               | **External.** Arrange steps or dependencies in layers.                    | `{ type: DagreLayout, rankdir: 'LR', ranksep: 80 }`                   |
+| [`concentric`](/en/docs/guides/layout-concentric)     | **External.** Arrange nodes in concentric rings by degree.                | `{ type: ConcentricLayout, sortBy: 'degree' }`                        |
+| [`radial`](/en/docs/guides/layout-radial)             | **External.** Arrange nodes in rings by graph distance from a focal node. | `{ type: RadialLayout, focusNode: '0', unitRadius: 68 }`              |
+| [`mds`](/en/docs/guides/layout-mds)                   | **External.** Approximate graph distances in two dimensions.              | `{ type: MDSLayout, linkDistance: 80 }`                               |
+| [`indented`](/en/docs/guides/layout-indented)         | **External.** Arrange a tree as an indented list.                         | `{ type: IndentedLayout, indent: 80, rowHeight: 40 }`                 |
+| [`mindmap`](/en/docs/guides/layout-mindmap)           | **External.** Arrange a tree as mind map branches.                        | `{ type: MindmapLayout, levelGap: 120, nodeGap: 30 }`                 |
+| [`fishbone`](/en/docs/guides/layout-fishbone)         | **External.** Arrange categories and items along a fishbone spine.        | `{ type: FishboneLayout, categoryGap: 180 }`                          |
+| [`random`](/en/docs/guides/layout-random)             | **External.** Scatter nodes randomly within an area.                      | `{ type: RandomLayout, width: 800, height: 600, center: [400, 300] }` |
 
 Pass these configuration objects to `layout`. See [Common layout options](/en/docs/guides/layout) for more parameters and previews.
 
-## Optional layouts [#optional-layouts]
+## Built-in and external layouts [#builtin-and-external-layouts]
 
-Indented, Mindmap, Fishbone, Radial, MDS, and Random require registration. With npm, import the layout from its own subpath, register it, and set `layout.type`.
+The external layout class examples on this page require a G6Lite build that includes the layout refactor. The published `0.1.0` uses built-in string names such as `type: 'dagre'`. Optional layouts such as mind maps are imported from `@antv/g6-lite/layouts/*` and registered before use.
+
+G6Lite bundles only four force-directed layouts for large-scale graph analysis: `force`, `force-atlas2`, `d3-force`, and `fruchterman`. Use their string names directly.
+
+With a G6Lite build that accepts layout classes, install `@antv/layout` directly in your app. Import the layout class and pass it as `layout.type`.
+
+```bash
+npm install @antv/layout@^2.1.0
+```
 
 ```ts
-import { register } from '@antv/g6-lite';
-import radial from '@antv/g6-lite/layouts/radial';
+import { Graph } from '@antv/g6-lite';
+import { DagreLayout } from '@antv/layout';
 
-register('layout', 'radial', radial);
-
-const layout = { type: 'radial', focusNode: '0', unitRadius: 68 };
+const graph = new Graph({
+  container: '#container',
+  data,
+  layout: { type: DagreLayout, rankdir: 'LR', ranksep: 80 },
+});
 ```
 
-When using UMD from a CDN, load the same version of `dist/g6-lite-layouts.min.js` after the main script. The layout extensions are available on `G6LiteLayouts`.
+You can also pass the class directly without an options object: `layout: DagreLayout`.
 
-```html
-<script src="https://cdn.jsdelivr.net/npm/@antv/g6-lite@0.1.0/dist/g6-lite.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@antv/g6-lite@0.1.0/dist/g6-lite-layouts.min.js"></script>
-<script>
-  G6Lite.register('layout', 'radial', G6LiteLayouts.radial);
-</script>
+External layout classes manage their own execution. `layout.worker` controls the G6Lite Worker for string-named built-in layouts.
+
+## Other layouts [#optional-layouts]
+
+Indented, Mindmap, Fishbone, Radial, MDS, and Random are also external layouts. Import their classes directly from `@antv/layout`; no registration is required. This example uses Radial:
+
+```ts
+import { RadialLayout } from '@antv/layout';
+
+const layout = { type: RadialLayout, focusNode: '0', unitRadius: 68 };
 ```
-
-Registered layouts run on the main thread.
 
 ## Configuration and example [#configuration-and-example]
 
@@ -20715,6 +20849,7 @@ Set the algorithm with `layout.type`. This example uses Dagre to arrange three s
 
 ```ts
 import { Graph } from '@antv/g6-lite';
+import { DagreLayout } from '@antv/layout';
 
 const graph = new Graph({
   container: '#container',
@@ -20725,7 +20860,7 @@ const graph = new Graph({
       { source: 'Review', target: 'Publish' },
     ],
   },
-  layout: { type: 'dagre', rankdir: 'LR', ranksep: 80 },
+  layout: { type: DagreLayout, rankdir: 'LR', ranksep: 80 },
   node: { style: { label: (node) => node.id } },
 });
 
@@ -20738,9 +20873,9 @@ Use **Layout** below to compare Grid, Circular, and Dagre on the same data. See 
 
 ```ts
 const layouts: Record<string, LayoutConfig> = {
-  grid: { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 },
-  circular: { type: 'circular', radius: 100 },
-  dagre: { type: 'dagre', rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
+  grid: { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 },
+  circular: { type: CircularLayout, radius: 100 },
+  dagre: { type: DagreLayout, rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
 };
 ```
 
@@ -20749,6 +20884,9 @@ const layouts: Record<string, LayoutConfig> = {
 ```ts
 import { Graph, type FitViewOptions, type LayoutConfig } from '@antv/g6-lite';
 import GUI from 'lil-gui';
+import { GridLayout } from '@antv/layout';
+import { CircularLayout } from '@antv/layout';
+import { DagreLayout } from '@antv/layout';
 
 export function getFitOptions(): FitViewOptions {
   return { padding: [56, 48, 76, 48] };
@@ -20757,9 +20895,9 @@ export function getFitOptions(): FitViewOptions {
 export async function run(container: HTMLElement) {
   // #region layout-options
   const layouts: Record<string, LayoutConfig> = {
-    grid: { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 },
-    circular: { type: 'circular', radius: 100 },
-    dagre: { type: 'dagre', rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
+    grid: { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 },
+    circular: { type: CircularLayout, radius: 100 },
+    dagre: { type: DagreLayout, rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
   };
   // #endregion layout-options
   const graph = new Graph({
@@ -20888,18 +21026,16 @@ Use it to see the direct and indirect relationships of an account, service, or d
 
 ## Basic usage [#basic-usage]
 
-This layout is optional. Import and register it before setting `layout.type`. For CDN usage, see [Optional layouts](/en/docs/guides/layout-overview#optional-layouts).
+This is an external layout. Import its class from `@antv/layout` and pass it as `layout.type`; no registration is required. See [Built-in and external layouts](/en/docs/guides/layout-overview#builtin-and-external-layouts).
 
 ```ts
-import { Graph, register } from '@antv/g6-lite';
-import radial from '@antv/g6-lite/layouts/radial';
-
-register('layout', 'radial', radial);
+import { Graph } from '@antv/g6-lite';
+import { RadialLayout } from '@antv/layout';
 
 const graph = new Graph({
   container,
   data,
-  layout: { type: 'radial' },
+  layout: { type: RadialLayout },
 });
 ```
 
@@ -20921,9 +21057,9 @@ The purple node `0` sits at the center, with 68 units between rings.
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
 
-import radial from '@antv/g6-lite/layouts/radial';
+import { RadialLayout } from '@antv/layout';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -20986,9 +21122,8 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 }
 
 export function run(container: HTMLElement) {
-  register('layout', 'radial', radial);
-  const layout: LayoutConfig = { type: 'radial', focusNode: '0', unitRadius: 68 };
-  return render(container, layout, network(layout.type));
+  const layout: LayoutConfig = { type: RadialLayout, focusNode: '0', unitRadius: 68 };
+  return render(container, layout, network('radial'));
 }
 ```
 
@@ -21013,18 +21148,16 @@ Use it for a quick preview of graph data. Each run samples new positions.
 
 ## Basic usage [#basic-usage]
 
-This layout is optional. Import and register it before setting `layout.type`. For CDN usage, see [Optional layouts](/en/docs/guides/layout-overview#optional-layouts).
+This is an external layout. Import its class from `@antv/layout` and pass it as `layout.type`; no registration is required. See [Built-in and external layouts](/en/docs/guides/layout-overview#builtin-and-external-layouts).
 
 ```ts
-import { Graph, register } from '@antv/g6-lite';
-import random from '@antv/g6-lite/layouts/random';
-
-register('layout', 'random', random);
+import { Graph } from '@antv/g6-lite';
+import { RandomLayout } from '@antv/layout';
 
 const graph = new Graph({
   container,
   data,
-  layout: { type: 'random' },
+  layout: { type: RandomLayout },
 });
 ```
 
@@ -21045,9 +21178,9 @@ Nodes are scattered around `[200, 120]`. Reset the example to sample new positio
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
 
-import random from '@antv/g6-lite/layouts/random';
+import { RandomLayout } from '@antv/layout';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -21102,9 +21235,8 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 }
 
 export function run(container: HTMLElement) {
-  register('layout', 'random', random);
-  const layout: LayoutConfig = { type: 'random', width: 400, height: 240, center: [200, 120] };
-  return render(container, layout, arrangement(layout.type));
+  const layout: LayoutConfig = { type: RandomLayout, width: 400, height: 240, center: [200, 120] };
+  return render(container, layout, arrangement('random'));
 }
 ```
 
@@ -21133,7 +21265,7 @@ Express parent-child relationships as edges with the parent as `source` and the 
 
 Use **Tree layout** to compare the three arrangements. The example also changes the edge routing. Indented trees use elbow connectors, while the fishbone layout uses angled branches.
 
-Register each tree layout before using it. [Optional layouts](/en/docs/guides/layout-overview#optional-layouts)
+Import each tree layout class from `@antv/layout` and pass it as `layout.type`; no registration is required. See [Built-in and external layouts](/en/docs/guides/layout-overview#builtin-and-external-layouts).
 
 
 
@@ -21141,7 +21273,7 @@ Register each tree layout before using it. [Optional layouts](/en/docs/guides/la
 const layouts = {
   mindmap: {
     layout: {
-      type: 'mindmap',
+      type: MindmapLayout,
       direction: 'H',
       levelGap: 100,
       nodeGap: 24,
@@ -21152,12 +21284,12 @@ const layouts = {
     edge: { type: 'line', style: { endArrow: false } },
   },
   indented: {
-    layout: { type: 'indented', direction: 'LR', indent: 72, rowHeight: 30 },
+    layout: { type: IndentedLayout, direction: 'LR', indent: 72, rowHeight: 30 },
     edge: { type: 'polyline', style: { router: 'indented', endArrow: false } },
   },
   fishbone: {
     layout: {
-      type: 'fishbone',
+      type: FishboneLayout,
       direction: 'LR',
       categoryGap: 156,
       categoryDistance: 130,
@@ -21172,23 +21304,18 @@ const layouts = {
 **Complete runnable code**
 
 ```ts
-import { Graph, register, type EdgeConfig, type GraphNode, type LayoutConfig } from '@antv/g6-lite';
-import indented from '@antv/g6-lite/layouts/indented';
-import mindmap from '@antv/g6-lite/layouts/mindmap';
-import fishbone from '@antv/g6-lite/layouts/fishbone';
+import { Graph, type EdgeConfig, type GraphNode, type LayoutConfig } from '@antv/g6-lite';
+import { FishboneLayout, IndentedLayout, MindmapLayout } from '@antv/layout';
 import GUI from 'lil-gui';
 
 export async function run(container: HTMLElement) {
-  register('layout', 'indented', indented);
-  register('layout', 'mindmap', mindmap);
-  register('layout', 'fishbone', fishbone);
   const nodeSize = 16;
   const leftBranches = new Set(['A', 'C']);
   // #region tree-layouts
   const layouts = {
     mindmap: {
       layout: {
-        type: 'mindmap',
+        type: MindmapLayout,
         direction: 'H',
         levelGap: 100,
         nodeGap: 24,
@@ -21199,12 +21326,12 @@ export async function run(container: HTMLElement) {
       edge: { type: 'line', style: { endArrow: false } },
     },
     indented: {
-      layout: { type: 'indented', direction: 'LR', indent: 72, rowHeight: 30 },
+      layout: { type: IndentedLayout, direction: 'LR', indent: 72, rowHeight: 30 },
       edge: { type: 'polyline', style: { router: 'indented', endArrow: false } },
     },
     fishbone: {
       layout: {
-        type: 'fishbone',
+        type: FishboneLayout,
         direction: 'LR',
         categoryGap: 156,
         categoryDistance: 130,
@@ -21357,13 +21484,13 @@ A Worker moves layout computation off the main thread so the canvas can stay res
 layout: { type: 'force-atlas2', worker: true, maxIteration: 100 },
 ```
 
-| layout.worker | Graph behavior                                                                                                                        |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Omitted       | Attempts a Worker at ≥ 1000 nodes; main thread below that threshold                                                                   |
-| true          | Attempts a Worker for built-in library layouts; registered extensions, including all six optional layouts, execute on the main thread |
-| false         | Explicitly disables Workers, including for large graphs                                                                               |
+| layout.worker | Graph behavior                                                                    |
+| ------------- | --------------------------------------------------------------------------------- |
+| Omitted       | Attempts a G6Lite Worker at 1,000 nodes or more for string-named built-in layouts |
+| true          | Attempts a G6Lite Worker for string-named built-in layouts                        |
+| false         | Disables the G6Lite Worker at any graph size                                      |
 
-Standalone runLayout has no node-count-based automatic switch. Worker failures fall back to the same main-thread algorithm. See the [layout reference](/en/docs/guides/layout#worker) for execution order and iteration defaults.
+A registered extension with a matching name takes precedence. Registered extensions and imported layout classes manage their own execution. Standalone `runLayout` uses a G6Lite Worker when explicitly requested. Worker failures fall back to the same main-thread algorithm. See the [layout reference](/en/docs/guides/layout#worker) for execution order and iteration defaults.
 
 ## Code and rendered result [#code-and-rendered-result]
 
@@ -21374,9 +21501,10 @@ The initial grid has 160 nodes. Run Worker requests ForceAtlas2; Grid restores t
 ```ts
 import { Graph, type LayoutConfig } from '@antv/g6-lite';
 import GUI from 'lil-gui';
+import { GridLayout } from '@antv/layout';
 
 export async function run(container: HTMLElement) {
-  const grid: LayoutConfig = { type: 'grid', rows: 10, cols: 16, width: 400, height: 200, worker: false };
+  const grid: LayoutConfig = { type: GridLayout, rows: 10, cols: 16, width: 400, height: 200, worker: false };
   const graph = new Graph({
     container,
     data: {
@@ -21516,7 +21644,7 @@ Creation, asset loading, postMessage cloning, or computation failures can trigge
 
 ## Cancellation and cleanup [#cancellation-and-cleanup]
 
-After rendering, graph.cancelLayout() can terminate that instance's active Worker and discard results. It neither rolls back completed layouts nor affects another Graph's Worker. To continue, setLayout again and await layout.
+After rendering, `graph.cancelLayout()` can terminate the instance's G6Lite Worker and discard the pending layout result. Custom layouts manage their own background tasks and resources. To continue, call `setLayout()` and await `layout()`.
 
 The example's generation check also protects application-side completion messages and fitView from stale calls. Call graph.destroy() on unmount, and clean up your own controls, timers, and subscriptions.
 
@@ -21586,12 +21714,12 @@ Configure the layout in `new Graph()` through `layout`. See the [Layout overview
 
 ## LayoutConfig [#choose-a-layout]
 
-| Field             | Purpose                                             |
-| ----------------- | --------------------------------------------------- |
-| `type`            | Algorithm name, such as `dagre`                     |
-| `width`, `height` | Computation bounds, defaulting to canvas dimensions |
-| `center`          | Layout center for algorithms that use it            |
-| `worker`          | Whether to try computing in a Worker                |
+| Field             | Purpose                                                                                                                      |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `type`            | Algorithm name for built-in layouts (such as `force`) or a layout class imported from `@antv/layout` (such as `DagreLayout`) |
+| `width`, `height` | Computation bounds, defaulting to canvas dimensions                                                                          |
+| `center`          | Layout center for algorithms that use it                                                                                     |
+| `worker`          | Whether to try computing in a Worker                                                                                         |
 
 Direction and spacing depend on the algorithm. See the [layout reference](/en/docs/api/options#options-layout) for defaults and types.
 
@@ -21601,29 +21729,29 @@ Direction and spacing depend on the algorithm. See the [layout reference](/en/do
 
 The thumbnails show 11 layouts on the same data. Try them in the [layout gallery](/en/docs/examples/layout-gallery) or see the [AntV Layout documentation](https://layout.antv.vision/) for more options.
 
-Layouts marked **Optional** must be imported and registered. See [Optional layouts](/en/docs/guides/layout-overview#optional-layouts).
+Layouts marked **External** must be imported from `@antv/layout` and passed as classes through `layout.type`; no registration is required. See [Built-in and external layouts](/en/docs/guides/layout-overview#builtin-and-external-layouts).
 
 <div className="effect-table">
   | type                                                  | Preview                                                                                  | Purpose                                      | Common algorithm options                                                       |
   | ----------------------------------------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------ |
-  | [`circular`](/en/docs/guides/layout-circular)         |   <img alt="Nodes are evenly spaced on a circle" src="__img0" />                         | Circle or spiral                             | radius, startRadius, endRadius, startAngle, endAngle, clockwise                |
-  | [`concentric`](/en/docs/guides/layout-concentric)     |   <img alt="Nodes are arranged in rings by degree" src="__img1" />                       | Rings by importance                          | sortBy, maxLevelDiff, nodeSize, nodeSpacing, preventOverlap                    |
-  | [`grid`](/en/docs/guides/layout-grid)                 |   <img alt="Nodes align in rows and columns" src="__img2" />                             | Rows and columns                             | rows, cols, begin, sortBy, nodeSize, nodeSpacing, preventOverlap               |
-  | [`random`](/en/docs/guides/layout-random)             |   <img alt="Nodes are scattered across the canvas" src="__img3" />                       | **Optional.** Random positions               | width, height, center                                                          |
-  | [`dagre`](/en/docs/guides/layout-dagre)               |   <img alt="The directed graph is layered from left to right" src="__img4" />            | Directed layers                              | rankdir: TB/BT/LR/RL, nodesep, ranksep, edgesep, nodeSize, ranker              |
+  | [`circular`](/en/docs/guides/layout-circular)         |   <img alt="Nodes are evenly spaced on a circle" src="__img0" />                         | **External.** Circle or spiral               | radius, startRadius, endRadius, startAngle, endAngle, clockwise                |
+  | [`concentric`](/en/docs/guides/layout-concentric)     |   <img alt="Nodes are arranged in rings by degree" src="__img1" />                       | **External.** Rings by importance            | sortBy, maxLevelDiff, nodeSize, nodeSpacing, preventOverlap                    |
+  | [`grid`](/en/docs/guides/layout-grid)                 |   <img alt="Nodes align in rows and columns" src="__img2" />                             | **External.** Rows and columns               | rows, cols, begin, sortBy, nodeSize, nodeSpacing, preventOverlap               |
+  | [`random`](/en/docs/guides/layout-random)             |   <img alt="Nodes are scattered across the canvas" src="__img3" />                       | **External.** Random positions               | width, height, center                                                          |
+  | [`dagre`](/en/docs/guides/layout-dagre)               |   <img alt="The directed graph is layered from left to right" src="__img4" />            | **External.** Directed layers                | rankdir: TB/BT/LR/RL, nodesep, ranksep, edgesep, nodeSize, ranker              |
   | [`force`](/en/docs/guides/layout-force)               |   <img alt="Connected nodes are drawn together by the force simulation" src="__img5" />  | Force-directed network                       | linkDistance, nodeStrength, edgeStrength, maxIteration, minMovement            |
   | [`d3-force`](/en/docs/guides/layout-d3-force)         |   <img alt="Node positions from the D3 force simulation" src="__img6" />                 | D3 simulation                                | linkDistance, nodeStrength, alphaDecay, alphaMin; use nodeStrength, not charge |
   | [`force-atlas2`](/en/docs/guides/layout-force-atlas2) |   <img alt="Node positions from ForceAtlas2" src="__img7" />                             | ForceAtlas2 network                          | kr, kg, barnesHut, prune, maxIteration                                         |
   | [`fruchterman`](/en/docs/guides/layout-fruchterman)   |   <img alt="Node positions from Fruchterman" src="__img8" />                             | Fruchterman network                          | gravity, speed, maxIteration, minMovement                                      |
-  | [`radial`](/en/docs/guides/layout-radial)             |   <img alt="Nodes form rings by graph distance from the focus" src="__img9" />           | **Optional.** Rings around a focus           | focusNode, unitRadius, linkDistance, preventOverlap                            |
-  | [`mds`](/en/docs/guides/layout-mds)                   |   <img alt="Graph distances determine node positions in two dimensions" src="__img10" /> | **Optional.** Positions from graph distances | linkDistance, center                                                           |
+  | [`radial`](/en/docs/guides/layout-radial)             |   <img alt="Nodes form rings by graph distance from the focus" src="__img9" />           | **External.** Rings around a focus           | focusNode, unitRadius, linkDistance, preventOverlap                            |
+  | [`mds`](/en/docs/guides/layout-mds)                   |   <img alt="Graph distances determine node positions in two dimensions" src="__img10" /> | **External.** Positions from graph distances | linkDistance, center                                                           |
 </div>
 
 Rendered node sizes are not automatically passed to algorithms. For overlap avoidance, also set the algorithm's nodeSize/nodeSpacing or equivalent options; preventOverlap alone does not ensure agreement with drawn sizes.
 
 ### Computation defaults [#computation-defaults]
 
-G6Lite injects or rewrites the following options; explicit values win. These rules apply to library layouts, not the three functional tree layouts.
+G6Lite injects or rewrites the following options; explicit values win. These rules apply to the library layouts above, including tree layout classes imported from `@antv/layout`.
 
 | Algorithm / option                         | Default or rule                                                                                                                    |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -21647,9 +21775,9 @@ Use **Layout** to compare Grid, Circular, and Dagre on the same data. The code s
 
 ```ts
 const layouts: Record<string, LayoutConfig> = {
-  grid: { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 },
-  circular: { type: 'circular', radius: 100 },
-  dagre: { type: 'dagre', rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
+  grid: { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 },
+  circular: { type: CircularLayout, radius: 100 },
+  dagre: { type: DagreLayout, rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
 };
 ```
 
@@ -21658,6 +21786,9 @@ const layouts: Record<string, LayoutConfig> = {
 ```ts
 import { Graph, type FitViewOptions, type LayoutConfig } from '@antv/g6-lite';
 import GUI from 'lil-gui';
+import { GridLayout } from '@antv/layout';
+import { CircularLayout } from '@antv/layout';
+import { DagreLayout } from '@antv/layout';
 
 export function getFitOptions(): FitViewOptions {
   return { padding: [56, 48, 76, 48] };
@@ -21666,9 +21797,9 @@ export function getFitOptions(): FitViewOptions {
 export async function run(container: HTMLElement) {
   // #region layout-options
   const layouts: Record<string, LayoutConfig> = {
-    grid: { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 },
-    circular: { type: 'circular', radius: 100 },
-    dagre: { type: 'dagre', rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
+    grid: { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 },
+    circular: { type: CircularLayout, radius: 100 },
+    dagre: { type: DagreLayout, rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
   };
   // #endregion layout-options
   const graph = new Graph({
@@ -21782,16 +21913,16 @@ export function createDemoPanel(container: string | HTMLElement, description = '
 
 Set parent-child relationships in `edges`, with the parent as `source` and the child as `target`. Compare mind map, indented, and fishbone layouts in the [tree layout example](/en/docs/guides/layout-trees#configuration-and-example).
 
-### Functional tree layouts [#functional-tree-layouts]
+### Tree layouts [#functional-tree-layouts]
 
 Use a connected tree with one root and no cycles.
 
 <div className="effect-table">
   | type                                          | Preview                                                                                                        | Purpose                                                |
   | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-  | [`mindmap`](/en/docs/guides/layout-mindmap)   |   <img alt="Branches fan out on both sides of the root" src="__img11" />                                       | **Optional.** Organize a hierarchy into branches       |
-  | [`indented`](/en/docs/guides/layout-indented) |   <img alt="Nodes are listed in rows and indented by depth" src="__img12" />                                   | **Optional.** Show a tree as a list                    |
-  | [`fishbone`](/en/docs/guides/layout-fishbone) |   <img alt="Categories alternate along a horizontal spine, with items branching off the ribs" src="__img13" /> | **Optional.** Group categories and items along a spine |
+  | [`mindmap`](/en/docs/guides/layout-mindmap)   |   <img alt="Branches fan out on both sides of the root" src="__img11" />                                       | **External.** Organize a hierarchy into branches       |
+  | [`indented`](/en/docs/guides/layout-indented) |   <img alt="Nodes are listed in rows and indented by depth" src="__img12" />                                   | **External.** Show a tree as a list                    |
+  | [`fishbone`](/en/docs/guides/layout-fishbone) |   <img alt="Categories alternate along a horizontal spine, with items branching off the ribs" src="__img13" /> | **External.** Group categories and items along a spine |
 </div>
 
 #### mindmap [#mindmap]
@@ -21804,7 +21935,7 @@ Use a connected tree with one root and no cycles.
 | `branchColors` | `string[]`                                                                              | Built-in 10 colors; writes data.\_branchColor, which needs an explicit style function to affect colors |
 | `getWidth`     | `(node: GraphNode) => number`                                                           | Returns 100                                                                                            |
 | `getHeight`    | `(node: GraphNode) => number`                                                           | Returns 40                                                                                             |
-| `getSide`      | `(node: GraphNode, index: number, parentSide?: 'left' \| 'right') => 'left' \| 'right'` | Returns right; node contains only id and data                                                          |
+| `getSide`      | `(node: GraphNode, index: number, parentSide?: 'left' \| 'right') => 'left' \| 'right'` | Defaults to right. To access application data, look up the original node by ID.                        |
 
 The first parentless input node becomes root; otherwise the first node does. Root position is (0, 0). Use levelGap/nodeGap; legacy hGap/vGap names are not supported.
 
@@ -21842,7 +21973,9 @@ For root → category → item structures. Deeper nodes do not receive a complet
 For a graph that has completed render: setLayout replaces the entire configuration. Fit the graph after layout only when needed:
 
 ```ts
-graph.setLayout({ type: 'dagre', rankdir: 'LR', nodesep: 32, ranksep: 64 });
+import { DagreLayout } from '@antv/layout';
+
+graph.setLayout({ type: DagreLayout, rankdir: 'LR', nodesep: 32, ranksep: 64 });
 await graph.layout();
 graph.fitView({ padding: 48, maxZoom: 1 });
 ```
@@ -21855,7 +21988,7 @@ Layout may change existing x/y. Graph's fx/fy override the corresponding final a
 
 ## Worker [#worker]
 
-Graph supplies worker: true when node count ≥ 1000 and worker is omitted, without filtering by algorithm name. Standalone runLayout has no automatic switch. Execution order is registered extension → built-in tree → Worker → main-thread library. Worker creation, cloning, or execution failures fall back to the same main-thread algorithm, which may block again.
+Graph attempts a G6Lite Worker for string-named built-in layouts when `worker` is omitted and the graph has 1,000 nodes or more. Registered extensions take precedence, and they manage their own execution, as do imported layout classes. Standalone `runLayout` requires an explicit Worker request. Worker creation, cloning, or execution failures fall back to the same main-thread algorithm.
 
 Prefer explicit worker: false for function-valued options. See [layout methods](/en/docs/api/graph#layout) for cancellation. Successful configuration does not prove a Worker actually ran.
 
@@ -22458,6 +22591,7 @@ node: {
  * The multiline behavior lives entirely in this demo, not in G6Lite core.
  */
 import { Graph, register, type LabelRenderer } from '@antv/g6-lite';
+import { DagreLayout } from '@antv/layout';
 
 interface MultilineLayoutData {
   lines: string[];
@@ -22517,7 +22651,7 @@ export async function run(container: string | HTMLElement) {
         { source: 'gateway', target: 'target', data: { label: 'RPC\nresponse' } },
       ],
     },
-    layout: { type: 'dagre', rankdir: 'LR', nodeSize: 32, ranksep: 180 },
+    layout: { type: DagreLayout, rankdir: 'LR', nodeSize: 32, ranksep: 180 },
     behaviors: ['zoom-canvas', 'drag-canvas', 'drag-node'],
     // #region node-label
     node: {
@@ -24881,78 +25015,6 @@ Continue with [viewport methods](/en/docs/api/graph#graph-viewport), [autoFit](/
 * [Zoom range and sensitivity](/en/docs/examples/zoom-options)
 
 
-# Performance comparison (/en/docs/metrics/performance)
-
-
-
-This comparison covers G6Lite, G6, Sigma.js, and the ECharts Graph series. All renderers receive the same precomputed positions, and all bundles use the same build settings. The 2026-11-13 comparison used a local G6Lite development build whose version field was `0.1.0`, rather than the package later published to npm.
-
-The original record did not retain a source commit or package integrity identifier for that development build, so these results apply only to that build. First-draw performance of the published package needs a separate measurement. The [CDN file sizes](#umd-size) below have been measured again using the published npm package.
-
-<span id="library-selection-comparison" style="{ display: 'block', scrollMarginTop: '8rem' }" />
-
-<span id="selecting-a-graph-library" style="{ display: 'block', scrollMarginTop: '8rem' }" />
-
-<span id="current-public-measurement-scope" style="{ display: 'block', scrollMarginTop: '8rem' }" />
-
-## First-draw timing [#render-time]
-
-The table shows the median time in milliseconds from graph creation through two animation frames after the render API completes. Headless Chromium uses the SwiftShader software renderer for WebGL in this run.
-
-| npm package                                 | Renderer  | 1,000 nodes / 3,000 edges (ms) | 5,000 nodes / 15,000 edges (ms) |
-| ------------------------------------------- | --------- | -----------------------------: | ------------------------------: |
-| `@antv/g6-lite` development build (`0.1.0`) | WebGL     |                          134.1 |                           146.1 |
-| `@antv/g6@5.1.1`                            | Canvas 2D |                          297.4 |                         1,502.2 |
-| `sigma@4.0.4` + `graphology@0.26.0`         | WebGL 2   |                          466.1 |                           748.4 |
-| `echarts@6.1.0`                             | Canvas 2D |                           56.6 |                           236.3 |
-
-<span id="environment-requirements" style="{ display: 'block', scrollMarginTop: '8rem' }" />
-
-<span id="how-to-compare-numbers" style="{ display: 'block', scrollMarginTop: '8rem' }" />
-
-<span id="rules-for-numerical-comparisons" style="{ display: 'block', scrollMarginTop: '8rem' }" />
-
-### Test conditions [#benchmark-method]
-
-* Apple M3 Pro, macOS (Darwin 25.2.0), headless Chromium 151.0.7922.34. The canvas is 900 × 600 CSS pixels at DPR 1. The WebGL renderer reports `ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)`.
-* Each library receives the same nodes, edges, and fixed positions. The graphs use circular nodes and straight edges, with labels and animation disabled and no layout run. For each size, each library warms up 3 times, then runs 20 interleaved samples. The instance is disposed after each sample.
-* Libraries are loaded before timing. Samples cover instance and internal model creation, the first render, and two animation frame callbacks. Sigma.js includes building the Graphology graph. Measure GPU execution, layout, and interactions separately. [Download raw samples](/benchmarks/graph-performance.json)
-
-These results apply only to the environment above and do not certify minimum supported browser versions. See [Minimum browser versions](/en/docs/compatibility/browser#minimum-browser-versions) for capability version references and the remaining acceptance scope.
-
-## Browser bundle size [#bundle-size]
-
-esbuild 0.21.5 bundles each npm entry and its dependencies into a single minified browser script. The G6Lite measurement uses the default entry, with optional layouts imported separately as needed. ECharts imports GraphChart and CanvasRenderer only. Sigma.js includes Graphology. Sizes are in KiB and exclude source maps.
-
-| npm package                                 | Minified (KiB) | gzip -9 (KiB) |
-| ------------------------------------------- | -------------: | ------------: |
-| `@antv/g6-lite` development build (`0.1.0`) |          511.3 |         159.5 |
-| `@antv/g6@5.1.1`                            |        1,435.3 |         413.4 |
-| `sigma@4.0.4` + `graphology@0.26.0`         |          438.4 |         110.7 |
-| `echarts@6.1.0`                             |          386.3 |         130.2 |
-
-### G6Lite CDN file sizes [#umd-size]
-
-These files come from the published npm package `@antv/g6-lite@0.1.0`, downloaded again and measured with `gzip -9` on 2026-11-24. One kB is 1,000 bytes. The homepage uses the default script's measurement from the same run. These are the distributed UMD files, measured separately from the esbuild bundles above.
-
-| Published file           | Contents                                                          | gzip -9 (kB) |
-| ------------------------ | ----------------------------------------------------------------- | -----------: |
-| `g6-lite.min.js`         | Default script with rendering, interactions, and built-in layouts |        150.3 |
-| `g6-lite-layouts.min.js` | Six optional layouts, loaded when needed                          |         29.1 |
-
-Load the optional script before registering the layout you want to use. [Optional layouts](/en/docs/guides/layout-overview#optional-layouts)
-
-## Measuring your own graph [#performance-tuning]
-
-Use production data and target devices to measure layout, first draw, and interactions separately. For a slow startup, isolate layout from drawing before assessing Worker execution. For slow updates, reuse the graph and update data or states incrementally. For frame drops during zoom, compare labels, decorations, and viewport size one at a time. Check disposal and listener cleanup after repeated mounts. [Worker layouts](/en/docs/guides/layout-worker) · [Data mutations](/en/docs/api/graph#graph-data-mutations) · [Label policy](/en/docs/api/options#options-label)
-
-**Related runnable examples**
-
-* [200 nodes](/en/docs/examples/large)
-* [5000 nodes with labels](/en/docs/examples/large-labeled)
-* [AI Papers large relationship graph](/en/docs/examples/real-dataset)
-
-
 # Events (/en/docs/api/graph/events)
 
 
@@ -25286,6 +25348,7 @@ for (const event of events) watch(event); // Before render: capture initial even
 ```ts
 import { Graph, type FitViewOptions, type GraphData, type GraphEventMap } from '@antv/g6-lite';
 import GUI from 'lil-gui';
+import { GridLayout } from '@antv/layout';
 
 export async function run(container: HTMLElement) {
   const initialData = (): GraphData => ({
@@ -25299,7 +25362,7 @@ export async function run(container: HTMLElement) {
   const graph = new Graph({
     container,
     data: initialData(),
-    layout: { type: 'grid', rows: 1, width: 320, height: 80 },
+    layout: { type: GridLayout, rows: 1, width: 320, height: 80 },
     node: { style: { size: 30, label: (node) => `${node.id}: ${node.data?.edits ?? 0}`, labelOffsetY: 8 } },
     behaviors: [],
     autoFit: fit,

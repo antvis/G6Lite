@@ -17,10 +17,12 @@
 布局类型通过 `layout.type` 指定。
 
 ```ts
+import { ConcentricLayout } from '@antv/layout';
+
 const graph = new Graph({
   container,
   data,
-  layout: { type: 'concentric' },
+  layout: { type: ConcentricLayout },
 });
 ```
 
@@ -42,7 +44,9 @@ const graph = new Graph({
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+
+import { ConcentricLayout } from '@antv/layout';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -88,7 +92,7 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 
 export function run(container: HTMLElement) {
   const layout: LayoutConfig = {
-    type: 'concentric',
+    type: ConcentricLayout,
     sortBy: 'degree',
     maxLevelDiff: 1,
     preventOverlap: true,

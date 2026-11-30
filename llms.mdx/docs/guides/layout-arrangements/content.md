@@ -6,11 +6,19 @@
 
 ## 选择布局 [#选择布局]
 
-| 类型                                         | 描述              | 配置示例                                 |
-| ------------------------------------------ | --------------- | ------------------------------------ |
-| [`grid`](/docs/guides/layout-grid)         | 将节点排成两行三列。      | `{ type: 'grid', rows: 2, cols: 3 }` |
-| [`circular`](/docs/guides/layout-circular) | 沿半径为 100 的圆周排列。 | `{ type: 'circular', radius: 100 }`  |
-| [`dagre`](/docs/guides/layout-dagre)       | 按依赖关系从左到右分层。    | `{ type: 'dagre', rankdir: 'LR' }`   |
+| 类型                                         | 描述              | 配置示例                                     |
+| ------------------------------------------ | --------------- | ---------------------------------------- |
+| [`grid`](/docs/guides/layout-grid)         | 将节点排成两行三列。      | `{ type: GridLayout, rows: 2, cols: 3 }` |
+| [`circular`](/docs/guides/layout-circular) | 沿半径为 100 的圆周排列。 | `{ type: CircularLayout, radius: 100 }`  |
+| [`dagre`](/docs/guides/layout-dagre)       | 按依赖关系从左到右分层。    | `{ type: DagreLayout, rankdir: 'LR' }`   |
+
+上述配置示例需要导入对应的布局类：
+
+```ts
+import { GridLayout } from '@antv/layout';
+import { CircularLayout } from '@antv/layout';
+import { DagreLayout } from '@antv/layout';
+```
 
 ## 布局对比 [#布局对比]
 
@@ -20,9 +28,9 @@
 
 ```ts
 const layouts: Record<string, LayoutConfig> = {
-  grid: { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 },
-  circular: { type: 'circular', radius: 100 },
-  dagre: { type: 'dagre', rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
+  grid: { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 },
+  circular: { type: CircularLayout, radius: 100 },
+  dagre: { type: DagreLayout, rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
 };
 ```
 
@@ -31,6 +39,9 @@ const layouts: Record<string, LayoutConfig> = {
 ```ts
 import { Graph, type FitViewOptions, type LayoutConfig } from '@antv/g6-lite';
 import GUI from 'lil-gui';
+import { GridLayout } from '@antv/layout';
+import { CircularLayout } from '@antv/layout';
+import { DagreLayout } from '@antv/layout';
 
 export function getFitOptions(): FitViewOptions {
   return { padding: [56, 48, 76, 48] };
@@ -39,9 +50,9 @@ export function getFitOptions(): FitViewOptions {
 export async function run(container: HTMLElement) {
   // #region layout-options
   const layouts: Record<string, LayoutConfig> = {
-    grid: { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 },
-    circular: { type: 'circular', radius: 100 },
-    dagre: { type: 'dagre', rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
+    grid: { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 },
+    circular: { type: CircularLayout, radius: 100 },
+    dagre: { type: DagreLayout, rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
   };
   // #endregion layout-options
   const graph = new Graph({

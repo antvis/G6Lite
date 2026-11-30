@@ -38,12 +38,12 @@
 
 ## LayoutConfig [#layoutconfig]
 
-| 字段               | 用途                          |
-| ---------------- | --------------------------- |
-| `type`           | 指定布局算法，例如 `dagre`           |
-| `width`、`height` | 设置计算范围，默认取画布宽高              |
-| `center`         | 设置布局中心，默认取计算范围的中心，由算法决定是否使用 |
-| `worker`         | 设置是否尝试在 Worker 中计算          |
+| 字段               | 用途                                                                |
+| ---------------- | ----------------------------------------------------------------- |
+| `type`           | 指定布局算法：内置布局名称（如 `force`）或从 `@antv/layout` 导入的布局类（如 `DagreLayout`） |
+| `width`、`height` | 设置计算范围，默认取画布宽高                                                    |
+| `center`         | 设置布局中心，默认取计算范围的中心，由算法决定是否使用                                       |
+| `worker`         | 设置是否尝试在 Worker 中计算                                                |
 
 方向、间距等参数按布局类型设置。完整类型与默认值见[布局配置参考](/docs/api/options#options-layout)。
 
@@ -51,29 +51,29 @@
 
 下表的 11 种布局用同一份数据生成缩略图。想试用其中一种，可以打开[布局示例合集](/docs/examples/layout-gallery)。完整算法参数见 [AntV Layout 文档](https://layout.antv.vision/)。
 
-标为「可选」的布局需先导入并注册，见[可选布局](/docs/guides/layout-overview#optional-layouts)。
+标为「外部」的布局都需从 `@antv/layout` 导入布局类并作为 `layout.type` 传入，无需注册，见[内置与外部布局](/docs/guides/layout-overview#builtin-and-external-layouts)。
 
 <div className="effect-table">
   | type                                               | 效果                                               | 用途                | 常用算法参数                                                                  |
   | -------------------------------------------------- | ------------------------------------------------ | ----------------- | ----------------------------------------------------------------------- |
-  | [`circular`](/docs/guides/layout-circular)         |   <img alt="节点沿圆周均匀排列" src="__img0" />           | 圆周或螺旋排列           | radius、startRadius、endRadius、startAngle、endAngle、clockwise              |
-  | [`concentric`](/docs/guides/layout-concentric)     |   <img alt="节点按度数从中心向外分圈" src="__img1" />        | 按重要程度分圈           | sortBy、maxLevelDiff、nodeSize、nodeSpacing、preventOverlap                 |
-  | [`grid`](/docs/guides/layout-grid)                 |   <img alt="节点对齐到规则行列" src="__img2" />           | 规则行列              | rows、cols、begin、sortBy、nodeSize、nodeSpacing、preventOverlap              |
-  | [`random`](/docs/guides/layout-random)             |   <img alt="节点散布在画布上" src="__img3" />            | **可选。** 随机位置      | width、height、center                                                     |
-  | [`dagre`](/docs/guides/layout-dagre)               |   <img alt="有向图从左到右分层排列" src="__img4" />         | 有向分层              | rankdir: TB/BT/LR/RL，nodesep、ranksep、edgesep、nodeSize、ranker            |
+  | [`circular`](/docs/guides/layout-circular)         |   <img alt="节点沿圆周均匀排列" src="__img0" />           | **外部。** 圆周或螺旋排列   | radius、startRadius、endRadius、startAngle、endAngle、clockwise              |
+  | [`concentric`](/docs/guides/layout-concentric)     |   <img alt="节点按度数从中心向外分圈" src="__img1" />        | **外部。** 按重要程度分圈   | sortBy、maxLevelDiff、nodeSize、nodeSpacing、preventOverlap                 |
+  | [`grid`](/docs/guides/layout-grid)                 |   <img alt="节点对齐到规则行列" src="__img2" />           | **外部。** 规则行列      | rows、cols、begin、sortBy、nodeSize、nodeSpacing、preventOverlap              |
+  | [`random`](/docs/guides/layout-random)             |   <img alt="节点散布在画布上" src="__img3" />            | **外部。** 随机位置      | width、height、center                                                     |
+  | [`dagre`](/docs/guides/layout-dagre)               |   <img alt="有向图从左到右分层排列" src="__img4" />         | **外部。** 有向分层      | rankdir: TB/BT/LR/RL，nodesep、ranksep、edgesep、nodeSize、ranker            |
   | [`force`](/docs/guides/layout-force)               |   <img alt="相连节点在力模拟中聚拢" src="__img5" />         | 力导向网络             | linkDistance、nodeStrength、edgeStrength、maxIteration、minMovement         |
   | [`d3-force`](/docs/guides/layout-d3-force)         |   <img alt="D3 力模拟生成的节点排布" src="__img6" />       | D3 力模拟            | linkDistance、nodeStrength、alphaDecay、alphaMin；使用 nodeStrength，不是 charge |
   | [`force-atlas2`](/docs/guides/layout-force-atlas2) |   <img alt="ForceAtlas2 生成的节点排布" src="__img7" /> | ForceAtlas2 网络    | kr、kg、barnesHut、prune、maxIteration                                      |
   | [`fruchterman`](/docs/guides/layout-fruchterman)   |   <img alt="Fruchterman 生成的节点排布" src="__img8" /> | Fruchterman 网络    | gravity、speed、maxIteration、minMovement                                  |
-  | [`radial`](/docs/guides/layout-radial)             |   <img alt="节点按到焦点的距离向外分层" src="__img9" />       | **可选。** 围绕焦点的同心层  | focusNode、unitRadius、linkDistance、preventOverlap                        |
-  | [`mds`](/docs/guides/layout-mds)                   |   <img alt="节点按图距离映射到二维平面" src="__img10" />      | **可选。** 按图距离求二维位置 | linkDistance、center                                                     |
+  | [`radial`](/docs/guides/layout-radial)             |   <img alt="节点按到焦点的距离向外分层" src="__img9" />       | **外部。** 围绕焦点的同心层  | focusNode、unitRadius、linkDistance、preventOverlap                        |
+  | [`mds`](/docs/guides/layout-mds)                   |   <img alt="节点按图距离映射到二维平面" src="__img10" />      | **外部。** 按图距离求二维位置 | linkDistance、center                                                     |
 </div>
 
 节点间距取决于布局计算使用的尺寸。需要避免重叠时，把节点实际尺寸传给算法支持的 `nodeSize` 等参数，再调整 `nodeSpacing`。
 
 ### 计算默认值 [#计算默认值]
 
-以下由 G6Lite 注入或改写，用户显式值优先；仅适用于上面的库布局，不用于三个函数式树布局。
+以下由 G6Lite 注入或改写，用户显式值优先；适用于上面的库布局，包括从 `@antv/layout` 导入的树布局类。
 
 | 算法 / 选项                           | 默认或规则                                                                          |
 | --------------------------------- | ------------------------------------------------------------------------------ |
@@ -97,9 +97,9 @@
 
 ```ts
 const layouts: Record<string, LayoutConfig> = {
-  grid: { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 },
-  circular: { type: 'circular', radius: 100 },
-  dagre: { type: 'dagre', rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
+  grid: { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 },
+  circular: { type: CircularLayout, radius: 100 },
+  dagre: { type: DagreLayout, rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
 };
 ```
 
@@ -108,6 +108,9 @@ const layouts: Record<string, LayoutConfig> = {
 ```ts
 import { Graph, type FitViewOptions, type LayoutConfig } from '@antv/g6-lite';
 import GUI from 'lil-gui';
+import { GridLayout } from '@antv/layout';
+import { CircularLayout } from '@antv/layout';
+import { DagreLayout } from '@antv/layout';
 
 export function getFitOptions(): FitViewOptions {
   return { padding: [56, 48, 76, 48] };
@@ -116,9 +119,9 @@ export function getFitOptions(): FitViewOptions {
 export async function run(container: HTMLElement) {
   // #region layout-options
   const layouts: Record<string, LayoutConfig> = {
-    grid: { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 },
-    circular: { type: 'circular', radius: 100 },
-    dagre: { type: 'dagre', rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
+    grid: { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 },
+    circular: { type: CircularLayout, radius: 100 },
+    dagre: { type: DagreLayout, rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
   };
   // #endregion layout-options
   const graph = new Graph({
@@ -239,9 +242,9 @@ export function createDemoPanel(container: string | HTMLElement, description = '
 <div className="effect-table">
   | type                                       | 效果                                                 | 用途                 |
   | ------------------------------------------ | -------------------------------------------------- | ------------------ |
-  | [`mindmap`](/docs/guides/layout-mindmap)   |   <img alt="子树分布在根节点两侧" src="__img11" />           | **可选。** 按左右分支组织层级  |
-  | [`indented`](/docs/guides/layout-indented) |   <img alt="子节点按深度缩进并逐行排列" src="__img12" />        | **可选。** 逐行展示树形列表   |
-  | [`fishbone`](/docs/guides/layout-fishbone) |   <img alt="分类沿水平主干交替分布，条目挂在斜支线上" src="__img13" /> | **可选。** 沿主干展示分类和条目 |
+  | [`mindmap`](/docs/guides/layout-mindmap)   |   <img alt="子树分布在根节点两侧" src="__img11" />           | **外部。** 按左右分支组织层级  |
+  | [`indented`](/docs/guides/layout-indented) |   <img alt="子节点按深度缩进并逐行排列" src="__img12" />        | **外部。** 逐行展示树形列表   |
+  | [`fishbone`](/docs/guides/layout-fishbone) |   <img alt="分类沿水平主干交替分布，条目挂在斜支线上" src="__img13" /> | **外部。** 沿主干展示分类和条目 |
 </div>
 
 #### mindmap [#mindmap]
@@ -254,7 +257,7 @@ export function createDemoPanel(container: string | HTMLElement, description = '
 | `branchColors` | `string[]`                                                                              | 内置 10 色；结果写入节点 data.\_branchColor，需样式函数读取才会着色 |
 | `getWidth`     | `(node: GraphNode) => number`                                                           | 返回 100                                        |
 | `getHeight`    | `(node: GraphNode) => number`                                                           | 返回 40                                         |
-| `getSide`      | `(node: GraphNode, index: number, parentSide?: 'left' \| 'right') => 'left' \| 'right'` | 返回 right；node 仅包含 id 和 data                   |
+| `getSide`      | `(node: GraphNode, index: number, parentSide?: 'left' \| 'right') => 'left' \| 'right'` | 默认返回 right。需要原始业务数据时，用节点 ID 查找输入数据。           |
 
 根取输入中第一个无父节点；没有时取第一个节点，根坐标 (0, 0)。不支持旧写法 hGap/vGap，使用 levelGap/nodeGap。
 
@@ -292,7 +295,9 @@ export function createDemoPanel(container: string | HTMLElement, description = '
 首次渲染后，布局配置通过 `setLayout()` 替换，节点位置在 `layout()` 完成后更新。需要让整张图重新进入视野时，再调用 `fitView()`。
 
 ```ts
-graph.setLayout({ type: 'dagre', rankdir: 'LR', nodesep: 32, ranksep: 64 });
+import { DagreLayout } from '@antv/layout';
+
+graph.setLayout({ type: DagreLayout, rankdir: 'LR', nodesep: 32, ranksep: 64 });
 await graph.layout();
 graph.fitView({ padding: 48, maxZoom: 1 });
 ```
@@ -303,7 +308,7 @@ graph.fitView({ padding: 48, maxZoom: 1 });
 
 ## Worker [#worker]
 
-库布局可通过 `worker: true` 尝试在后台线程计算。图达到 1000 个节点时默认尝试启用。算法参数包含函数时，可设置 `worker: false` 在主线程计算。启用、回退和取消示例见 [Worker 布局指南](/docs/guides/layout-worker)。
+字符串形式的内置布局可通过 `worker: true` 尝试使用 G6Lite Worker。省略该选项时，达到 1000 个节点的内置布局会默认尝试启用。注册扩展和导入的布局类自行管理计算。内置算法参数包含函数时，可设置 `worker: false` 在主线程计算。启用、回退和取消示例见 [Worker 布局指南](/docs/guides/layout-worker)。
 
 ## 常见问题 [#常见问题]
 

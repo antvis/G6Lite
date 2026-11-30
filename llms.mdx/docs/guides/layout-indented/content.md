@@ -14,18 +14,16 @@
 
 ## 基本用法 [#基本用法]
 
-这是可选布局。先导入并注册，再设置 `layout.type`。CDN 接入见[可选布局](/docs/guides/layout-overview#optional-layouts)。
+这是外部布局。从 `@antv/layout` 导入布局类并作为 `layout.type` 传入，无需注册。详见[内置与外部布局](/docs/guides/layout-overview#builtin-and-external-layouts)。
 
 ```ts
-import { Graph, register } from '@antv/g6-lite';
-import indented from '@antv/g6-lite/layouts/indented';
-
-register('layout', 'indented', indented);
+import { Graph } from '@antv/g6-lite';
+import { IndentedLayout } from '@antv/layout';
 
 const graph = new Graph({
   container,
   data,
-  layout: { type: 'indented' },
+  layout: { type: IndentedLayout },
 });
 ```
 
@@ -49,9 +47,9 @@ const graph = new Graph({
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
 
-import indented from '@antv/g6-lite/layouts/indented';
+import { IndentedLayout } from '@antv/layout';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -97,9 +95,8 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 }
 
 export function run(container: HTMLElement) {
-  register('layout', 'indented', indented);
-  const layout: LayoutConfig = { type: 'indented', direction: 'LR', indent: 72, rowHeight: 30 };
-  return render(container, layout, tree(layout.type));
+  const layout: LayoutConfig = { type: IndentedLayout, direction: 'LR', indent: 72, rowHeight: 30 };
+  return render(container, layout, tree('indented'));
 }
 ```
 

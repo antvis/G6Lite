@@ -18,7 +18,7 @@ Express parent-child relationships as edges with the parent as `source` and the 
 
 Use **Tree layout** to compare the three arrangements. The example also changes the edge routing. Indented trees use elbow connectors, while the fishbone layout uses angled branches.
 
-Register each tree layout before using it. [Optional layouts](/en/docs/guides/layout-overview#optional-layouts)
+Import each tree layout class from `@antv/layout` and pass it as `layout.type`; no registration is required. See [Built-in and external layouts](/en/docs/guides/layout-overview#builtin-and-external-layouts).
 
 
 
@@ -26,7 +26,7 @@ Register each tree layout before using it. [Optional layouts](/en/docs/guides/la
 const layouts = {
   mindmap: {
     layout: {
-      type: 'mindmap',
+      type: MindmapLayout,
       direction: 'H',
       levelGap: 100,
       nodeGap: 24,
@@ -37,12 +37,12 @@ const layouts = {
     edge: { type: 'line', style: { endArrow: false } },
   },
   indented: {
-    layout: { type: 'indented', direction: 'LR', indent: 72, rowHeight: 30 },
+    layout: { type: IndentedLayout, direction: 'LR', indent: 72, rowHeight: 30 },
     edge: { type: 'polyline', style: { router: 'indented', endArrow: false } },
   },
   fishbone: {
     layout: {
-      type: 'fishbone',
+      type: FishboneLayout,
       direction: 'LR',
       categoryGap: 156,
       categoryDistance: 130,
@@ -57,23 +57,18 @@ const layouts = {
 **Complete runnable code**
 
 ```ts
-import { Graph, register, type EdgeConfig, type GraphNode, type LayoutConfig } from '@antv/g6-lite';
-import indented from '@antv/g6-lite/layouts/indented';
-import mindmap from '@antv/g6-lite/layouts/mindmap';
-import fishbone from '@antv/g6-lite/layouts/fishbone';
+import { Graph, type EdgeConfig, type GraphNode, type LayoutConfig } from '@antv/g6-lite';
+import { FishboneLayout, IndentedLayout, MindmapLayout } from '@antv/layout';
 import GUI from 'lil-gui';
 
 export async function run(container: HTMLElement) {
-  register('layout', 'indented', indented);
-  register('layout', 'mindmap', mindmap);
-  register('layout', 'fishbone', fishbone);
   const nodeSize = 16;
   const leftBranches = new Set(['A', 'C']);
   // #region tree-layouts
   const layouts = {
     mindmap: {
       layout: {
-        type: 'mindmap',
+        type: MindmapLayout,
         direction: 'H',
         levelGap: 100,
         nodeGap: 24,
@@ -84,12 +79,12 @@ export async function run(container: HTMLElement) {
       edge: { type: 'line', style: { endArrow: false } },
     },
     indented: {
-      layout: { type: 'indented', direction: 'LR', indent: 72, rowHeight: 30 },
+      layout: { type: IndentedLayout, direction: 'LR', indent: 72, rowHeight: 30 },
       edge: { type: 'polyline', style: { router: 'indented', endArrow: false } },
     },
     fishbone: {
       layout: {
-        type: 'fishbone',
+        type: FishboneLayout,
         direction: 'LR',
         categoryGap: 156,
         categoryDistance: 130,

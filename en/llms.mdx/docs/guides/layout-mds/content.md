@@ -14,18 +14,16 @@ Use it to examine how close or far apart nodes are in a network.
 
 ## Basic usage [#basic-usage]
 
-This layout is optional. Import and register it before setting `layout.type`. For CDN usage, see [Optional layouts](/en/docs/guides/layout-overview#optional-layouts).
+This is an external layout. Import its class from `@antv/layout` and pass it as `layout.type`; no registration is required. See [Built-in and external layouts](/en/docs/guides/layout-overview#builtin-and-external-layouts).
 
 ```ts
-import { Graph, register } from '@antv/g6-lite';
-import mds from '@antv/g6-lite/layouts/mds';
-
-register('layout', 'mds', mds);
+import { Graph } from '@antv/g6-lite';
+import { MDSLayout } from '@antv/layout';
 
 const graph = new Graph({
   container,
   data,
-  layout: { type: 'mds' },
+  layout: { type: MDSLayout },
 });
 ```
 
@@ -45,9 +43,9 @@ The example uses a scale of 80. Nodes farther apart in the network generally app
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
 
-import mds from '@antv/g6-lite/layouts/mds';
+import { MDSLayout } from '@antv/layout';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -110,9 +108,8 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 }
 
 export function run(container: HTMLElement) {
-  register('layout', 'mds', mds);
-  const layout: LayoutConfig = { type: 'mds', linkDistance: 80 };
-  return render(container, layout, network(layout.type));
+  const layout: LayoutConfig = { type: MDSLayout, linkDistance: 80 };
+  return render(container, layout, network('mds'));
 }
 ```
 

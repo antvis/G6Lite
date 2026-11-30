@@ -36,12 +36,12 @@ Configure the layout in `new Graph()` through `layout`. See the [Layout overview
 
 ## LayoutConfig [#choose-a-layout]
 
-| Field             | Purpose                                             |
-| ----------------- | --------------------------------------------------- |
-| `type`            | Algorithm name, such as `dagre`                     |
-| `width`, `height` | Computation bounds, defaulting to canvas dimensions |
-| `center`          | Layout center for algorithms that use it            |
-| `worker`          | Whether to try computing in a Worker                |
+| Field             | Purpose                                                                                                                      |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `type`            | Algorithm name for built-in layouts (such as `force`) or a layout class imported from `@antv/layout` (such as `DagreLayout`) |
+| `width`, `height` | Computation bounds, defaulting to canvas dimensions                                                                          |
+| `center`          | Layout center for algorithms that use it                                                                                     |
+| `worker`          | Whether to try computing in a Worker                                                                                         |
 
 Direction and spacing depend on the algorithm. See the [layout reference](/en/docs/api/options#options-layout) for defaults and types.
 
@@ -51,29 +51,29 @@ Direction and spacing depend on the algorithm. See the [layout reference](/en/do
 
 The thumbnails show 11 layouts on the same data. Try them in the [layout gallery](/en/docs/examples/layout-gallery) or see the [AntV Layout documentation](https://layout.antv.vision/) for more options.
 
-Layouts marked **Optional** must be imported and registered. See [Optional layouts](/en/docs/guides/layout-overview#optional-layouts).
+Layouts marked **External** must be imported from `@antv/layout` and passed as classes through `layout.type`; no registration is required. See [Built-in and external layouts](/en/docs/guides/layout-overview#builtin-and-external-layouts).
 
 <div className="effect-table">
   | type                                                  | Preview                                                                                  | Purpose                                      | Common algorithm options                                                       |
   | ----------------------------------------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------ |
-  | [`circular`](/en/docs/guides/layout-circular)         |   <img alt="Nodes are evenly spaced on a circle" src="__img0" />                         | Circle or spiral                             | radius, startRadius, endRadius, startAngle, endAngle, clockwise                |
-  | [`concentric`](/en/docs/guides/layout-concentric)     |   <img alt="Nodes are arranged in rings by degree" src="__img1" />                       | Rings by importance                          | sortBy, maxLevelDiff, nodeSize, nodeSpacing, preventOverlap                    |
-  | [`grid`](/en/docs/guides/layout-grid)                 |   <img alt="Nodes align in rows and columns" src="__img2" />                             | Rows and columns                             | rows, cols, begin, sortBy, nodeSize, nodeSpacing, preventOverlap               |
-  | [`random`](/en/docs/guides/layout-random)             |   <img alt="Nodes are scattered across the canvas" src="__img3" />                       | **Optional.** Random positions               | width, height, center                                                          |
-  | [`dagre`](/en/docs/guides/layout-dagre)               |   <img alt="The directed graph is layered from left to right" src="__img4" />            | Directed layers                              | rankdir: TB/BT/LR/RL, nodesep, ranksep, edgesep, nodeSize, ranker              |
+  | [`circular`](/en/docs/guides/layout-circular)         |   <img alt="Nodes are evenly spaced on a circle" src="__img0" />                         | **External.** Circle or spiral               | radius, startRadius, endRadius, startAngle, endAngle, clockwise                |
+  | [`concentric`](/en/docs/guides/layout-concentric)     |   <img alt="Nodes are arranged in rings by degree" src="__img1" />                       | **External.** Rings by importance            | sortBy, maxLevelDiff, nodeSize, nodeSpacing, preventOverlap                    |
+  | [`grid`](/en/docs/guides/layout-grid)                 |   <img alt="Nodes align in rows and columns" src="__img2" />                             | **External.** Rows and columns               | rows, cols, begin, sortBy, nodeSize, nodeSpacing, preventOverlap               |
+  | [`random`](/en/docs/guides/layout-random)             |   <img alt="Nodes are scattered across the canvas" src="__img3" />                       | **External.** Random positions               | width, height, center                                                          |
+  | [`dagre`](/en/docs/guides/layout-dagre)               |   <img alt="The directed graph is layered from left to right" src="__img4" />            | **External.** Directed layers                | rankdir: TB/BT/LR/RL, nodesep, ranksep, edgesep, nodeSize, ranker              |
   | [`force`](/en/docs/guides/layout-force)               |   <img alt="Connected nodes are drawn together by the force simulation" src="__img5" />  | Force-directed network                       | linkDistance, nodeStrength, edgeStrength, maxIteration, minMovement            |
   | [`d3-force`](/en/docs/guides/layout-d3-force)         |   <img alt="Node positions from the D3 force simulation" src="__img6" />                 | D3 simulation                                | linkDistance, nodeStrength, alphaDecay, alphaMin; use nodeStrength, not charge |
   | [`force-atlas2`](/en/docs/guides/layout-force-atlas2) |   <img alt="Node positions from ForceAtlas2" src="__img7" />                             | ForceAtlas2 network                          | kr, kg, barnesHut, prune, maxIteration                                         |
   | [`fruchterman`](/en/docs/guides/layout-fruchterman)   |   <img alt="Node positions from Fruchterman" src="__img8" />                             | Fruchterman network                          | gravity, speed, maxIteration, minMovement                                      |
-  | [`radial`](/en/docs/guides/layout-radial)             |   <img alt="Nodes form rings by graph distance from the focus" src="__img9" />           | **Optional.** Rings around a focus           | focusNode, unitRadius, linkDistance, preventOverlap                            |
-  | [`mds`](/en/docs/guides/layout-mds)                   |   <img alt="Graph distances determine node positions in two dimensions" src="__img10" /> | **Optional.** Positions from graph distances | linkDistance, center                                                           |
+  | [`radial`](/en/docs/guides/layout-radial)             |   <img alt="Nodes form rings by graph distance from the focus" src="__img9" />           | **External.** Rings around a focus           | focusNode, unitRadius, linkDistance, preventOverlap                            |
+  | [`mds`](/en/docs/guides/layout-mds)                   |   <img alt="Graph distances determine node positions in two dimensions" src="__img10" /> | **External.** Positions from graph distances | linkDistance, center                                                           |
 </div>
 
 Rendered node sizes are not automatically passed to algorithms. For overlap avoidance, also set the algorithm's nodeSize/nodeSpacing or equivalent options; preventOverlap alone does not ensure agreement with drawn sizes.
 
 ### Computation defaults [#computation-defaults]
 
-G6Lite injects or rewrites the following options; explicit values win. These rules apply to library layouts, not the three functional tree layouts.
+G6Lite injects or rewrites the following options; explicit values win. These rules apply to the library layouts above, including tree layout classes imported from `@antv/layout`.
 
 | Algorithm / option                         | Default or rule                                                                                                                    |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -97,9 +97,9 @@ Use **Layout** to compare Grid, Circular, and Dagre on the same data. The code s
 
 ```ts
 const layouts: Record<string, LayoutConfig> = {
-  grid: { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 },
-  circular: { type: 'circular', radius: 100 },
-  dagre: { type: 'dagre', rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
+  grid: { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 },
+  circular: { type: CircularLayout, radius: 100 },
+  dagre: { type: DagreLayout, rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
 };
 ```
 
@@ -108,6 +108,9 @@ const layouts: Record<string, LayoutConfig> = {
 ```ts
 import { Graph, type FitViewOptions, type LayoutConfig } from '@antv/g6-lite';
 import GUI from 'lil-gui';
+import { GridLayout } from '@antv/layout';
+import { CircularLayout } from '@antv/layout';
+import { DagreLayout } from '@antv/layout';
 
 export function getFitOptions(): FitViewOptions {
   return { padding: [56, 48, 76, 48] };
@@ -116,9 +119,9 @@ export function getFitOptions(): FitViewOptions {
 export async function run(container: HTMLElement) {
   // #region layout-options
   const layouts: Record<string, LayoutConfig> = {
-    grid: { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 },
-    circular: { type: 'circular', radius: 100 },
-    dagre: { type: 'dagre', rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
+    grid: { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 },
+    circular: { type: CircularLayout, radius: 100 },
+    dagre: { type: DagreLayout, rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
   };
   // #endregion layout-options
   const graph = new Graph({
@@ -232,16 +235,16 @@ export function createDemoPanel(container: string | HTMLElement, description = '
 
 Set parent-child relationships in `edges`, with the parent as `source` and the child as `target`. Compare mind map, indented, and fishbone layouts in the [tree layout example](/en/docs/guides/layout-trees#configuration-and-example).
 
-### Functional tree layouts [#functional-tree-layouts]
+### Tree layouts [#functional-tree-layouts]
 
 Use a connected tree with one root and no cycles.
 
 <div className="effect-table">
   | type                                          | Preview                                                                                                        | Purpose                                                |
   | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-  | [`mindmap`](/en/docs/guides/layout-mindmap)   |   <img alt="Branches fan out on both sides of the root" src="__img11" />                                       | **Optional.** Organize a hierarchy into branches       |
-  | [`indented`](/en/docs/guides/layout-indented) |   <img alt="Nodes are listed in rows and indented by depth" src="__img12" />                                   | **Optional.** Show a tree as a list                    |
-  | [`fishbone`](/en/docs/guides/layout-fishbone) |   <img alt="Categories alternate along a horizontal spine, with items branching off the ribs" src="__img13" /> | **Optional.** Group categories and items along a spine |
+  | [`mindmap`](/en/docs/guides/layout-mindmap)   |   <img alt="Branches fan out on both sides of the root" src="__img11" />                                       | **External.** Organize a hierarchy into branches       |
+  | [`indented`](/en/docs/guides/layout-indented) |   <img alt="Nodes are listed in rows and indented by depth" src="__img12" />                                   | **External.** Show a tree as a list                    |
+  | [`fishbone`](/en/docs/guides/layout-fishbone) |   <img alt="Categories alternate along a horizontal spine, with items branching off the ribs" src="__img13" /> | **External.** Group categories and items along a spine |
 </div>
 
 #### mindmap [#mindmap]
@@ -254,7 +257,7 @@ Use a connected tree with one root and no cycles.
 | `branchColors` | `string[]`                                                                              | Built-in 10 colors; writes data.\_branchColor, which needs an explicit style function to affect colors |
 | `getWidth`     | `(node: GraphNode) => number`                                                           | Returns 100                                                                                            |
 | `getHeight`    | `(node: GraphNode) => number`                                                           | Returns 40                                                                                             |
-| `getSide`      | `(node: GraphNode, index: number, parentSide?: 'left' \| 'right') => 'left' \| 'right'` | Returns right; node contains only id and data                                                          |
+| `getSide`      | `(node: GraphNode, index: number, parentSide?: 'left' \| 'right') => 'left' \| 'right'` | Defaults to right. To access application data, look up the original node by ID.                        |
 
 The first parentless input node becomes root; otherwise the first node does. Root position is (0, 0). Use levelGap/nodeGap; legacy hGap/vGap names are not supported.
 
@@ -292,7 +295,9 @@ For root → category → item structures. Deeper nodes do not receive a complet
 For a graph that has completed render: setLayout replaces the entire configuration. Fit the graph after layout only when needed:
 
 ```ts
-graph.setLayout({ type: 'dagre', rankdir: 'LR', nodesep: 32, ranksep: 64 });
+import { DagreLayout } from '@antv/layout';
+
+graph.setLayout({ type: DagreLayout, rankdir: 'LR', nodesep: 32, ranksep: 64 });
 await graph.layout();
 graph.fitView({ padding: 48, maxZoom: 1 });
 ```
@@ -305,7 +310,7 @@ Layout may change existing x/y. Graph's fx/fy override the corresponding final a
 
 ## Worker [#worker]
 
-Graph supplies worker: true when node count ≥ 1000 and worker is omitted, without filtering by algorithm name. Standalone runLayout has no automatic switch. Execution order is registered extension → built-in tree → Worker → main-thread library. Worker creation, cloning, or execution failures fall back to the same main-thread algorithm, which may block again.
+Graph attempts a G6Lite Worker for string-named built-in layouts when `worker` is omitted and the graph has 1,000 nodes or more. Registered extensions take precedence, and they manage their own execution, as do imported layout classes. Standalone `runLayout` requires an explicit Worker request. Worker creation, cloning, or execution failures fall back to the same main-thread algorithm.
 
 Prefer explicit worker: false for function-valued options. See [layout methods](/en/docs/api/graph#layout) for cancellation. Successful configuration does not prove a Worker actually ran.
 

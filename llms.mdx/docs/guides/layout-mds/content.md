@@ -14,18 +14,16 @@
 
 ## 基本用法 [#基本用法]
 
-这是可选布局。先导入并注册，再设置 `layout.type`。CDN 接入见[可选布局](/docs/guides/layout-overview#optional-layouts)。
+这是外部布局。从 `@antv/layout` 导入布局类并作为 `layout.type` 传入，无需注册。详见[内置与外部布局](/docs/guides/layout-overview#builtin-and-external-layouts)。
 
 ```ts
-import { Graph, register } from '@antv/g6-lite';
-import mds from '@antv/g6-lite/layouts/mds';
-
-register('layout', 'mds', mds);
+import { Graph } from '@antv/g6-lite';
+import { MDSLayout } from '@antv/layout';
 
 const graph = new Graph({
   container,
   data,
-  layout: { type: 'mds' },
+  layout: { type: MDSLayout },
 });
 ```
 
@@ -45,9 +43,9 @@ const graph = new Graph({
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
 
-import mds from '@antv/g6-lite/layouts/mds';
+import { MDSLayout } from '@antv/layout';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -110,9 +108,8 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 }
 
 export function run(container: HTMLElement) {
-  register('layout', 'mds', mds);
-  const layout: LayoutConfig = { type: 'mds', linkDistance: 80 };
-  return render(container, layout, network(layout.type));
+  const layout: LayoutConfig = { type: MDSLayout, linkDistance: 80 };
+  return render(container, layout, network('mds'));
 }
 ```
 

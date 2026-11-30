@@ -6,11 +6,19 @@
 
 ## Choose a layout [#choose-a-layout]
 
-| Type                                          | Description                                   | Example configuration                |
-| --------------------------------------------- | --------------------------------------------- | ------------------------------------ |
-| [`grid`](/en/docs/guides/layout-grid)         | Arrange nodes in two rows and three columns.  | `{ type: 'grid', rows: 2, cols: 3 }` |
-| [`circular`](/en/docs/guides/layout-circular) | Arrange nodes in a ring with radius 100.      | `{ type: 'circular', radius: 100 }`  |
-| [`dagre`](/en/docs/guides/layout-dagre)       | Arrange dependency layers from left to right. | `{ type: 'dagre', rankdir: 'LR' }`   |
+| Type                                          | Description                                   | Example configuration                    |
+| --------------------------------------------- | --------------------------------------------- | ---------------------------------------- |
+| [`grid`](/en/docs/guides/layout-grid)         | Arrange nodes in two rows and three columns.  | `{ type: GridLayout, rows: 2, cols: 3 }` |
+| [`circular`](/en/docs/guides/layout-circular) | Arrange nodes in a ring with radius 100.      | `{ type: CircularLayout, radius: 100 }`  |
+| [`dagre`](/en/docs/guides/layout-dagre)       | Arrange dependency layers from left to right. | `{ type: DagreLayout, rankdir: 'LR' }`   |
+
+Import the layout classes used by the example configurations:
+
+```ts
+import { GridLayout } from '@antv/layout';
+import { CircularLayout } from '@antv/layout';
+import { DagreLayout } from '@antv/layout';
+```
 
 ## Compare layouts [#compare-layouts]
 
@@ -20,9 +28,9 @@ Use **Layout** to switch between `grid`, `circular`, and `dagre` on the same gra
 
 ```ts
 const layouts: Record<string, LayoutConfig> = {
-  grid: { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 },
-  circular: { type: 'circular', radius: 100 },
-  dagre: { type: 'dagre', rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
+  grid: { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 },
+  circular: { type: CircularLayout, radius: 100 },
+  dagre: { type: DagreLayout, rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
 };
 ```
 
@@ -31,6 +39,9 @@ const layouts: Record<string, LayoutConfig> = {
 ```ts
 import { Graph, type FitViewOptions, type LayoutConfig } from '@antv/g6-lite';
 import GUI from 'lil-gui';
+import { GridLayout } from '@antv/layout';
+import { CircularLayout } from '@antv/layout';
+import { DagreLayout } from '@antv/layout';
 
 export function getFitOptions(): FitViewOptions {
   return { padding: [56, 48, 76, 48] };
@@ -39,9 +50,9 @@ export function getFitOptions(): FitViewOptions {
 export async function run(container: HTMLElement) {
   // #region layout-options
   const layouts: Record<string, LayoutConfig> = {
-    grid: { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 },
-    circular: { type: 'circular', radius: 100 },
-    dagre: { type: 'dagre', rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
+    grid: { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 },
+    circular: { type: CircularLayout, radius: 100 },
+    dagre: { type: DagreLayout, rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
   };
   // #endregion layout-options
   const graph = new Graph({

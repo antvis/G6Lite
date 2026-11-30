@@ -17,10 +17,12 @@ Use it for device panels or resource lists that need aligned nodes.
 Set the layout type with `layout.type`.
 
 ```ts
+import { GridLayout } from '@antv/layout';
+
 const graph = new Graph({
   container,
   data,
-  layout: { type: 'grid' },
+  layout: { type: GridLayout },
 });
 ```
 
@@ -42,7 +44,9 @@ Six nodes form two rows of three.
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+
+import { GridLayout } from '@antv/layout';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -97,8 +101,8 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 }
 
 export function run(container: HTMLElement) {
-  const layout: LayoutConfig = { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 };
-  return render(container, layout, arrangement(layout.type));
+  const layout: LayoutConfig = { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 };
+  return render(container, layout, arrangement('grid'));
 }
 ```
 

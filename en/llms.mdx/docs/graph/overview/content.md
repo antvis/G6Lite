@@ -59,7 +59,7 @@ After the first render, you can focus a node or update the data. For method timi
 | `edge`       | `EdgeConfig`                          | Straight edges       | Sets edge shapes, arrowheads, and states.                                              |
 | `combo`      | `ComboConfig`                         | Built-in styles      | Sets group appearance, labels, and collapsed shapes.                                   |
 | `label`      | `LabelOptions`                        | Built-in policy      | Controls label scaling and visibility.                                                 |
-| `layout`     | `LayoutConfig`                        | Input coordinates    | Chooses the algorithm and options for positioning nodes.                               |
+| `layout`     | `LayoutConfig` or `LayoutConstructor` | Input coordinates    | Configures an algorithm and its options, or accepts a layout class directly.           |
 | `behaviors`  | `BehaviorOption[]`                    | Canvas zoom and drag | Configures interactions such as zooming, dragging, and selection.                      |
 | `theme`      | `ThemeOption`                         | `'light'`            | Sets default styles for the canvas and elements.                                       |
 | `transforms` | `TransformOption[]`                   | None                 | Processes input data in order before layout.                                           |
@@ -85,6 +85,7 @@ The example uses Dagre to lay out the dependencies from left to right and groups
 
 ```ts
 import { Graph } from '@antv/g6-lite';
+import { DagreLayout } from '@antv/layout';
 
 export async function run(container: HTMLElement) {
   const graph = new Graph({
@@ -141,7 +142,7 @@ export async function run(container: HTMLElement) {
       },
     },
     // #endregion element-options
-    layout: { type: 'dagre', rankdir: 'LR', ranksep: 84, nodesep: 16, nodeSize: 96 },
+    layout: { type: DagreLayout, rankdir: 'LR', ranksep: 84, nodesep: 16, nodeSize: 96 },
     label: { hideOnLowZoom: false, scaleWithZoom: false },
     behaviors: ['click-select', 'drag-canvas', 'zoom-canvas'],
     autoFit: { padding: 36 },

@@ -18,7 +18,7 @@
 
 用 **Tree layout** 切换三种布局。示例同时调整边的画法，缩进树用折线连接，鱼骨图用斜线展示条目。
 
-这三种树布局都需要先注册。 [可选布局](/docs/guides/layout-overview#optional-layouts)
+这三种树布局均从 `@antv/layout` 导入对应布局类并作为 `layout.type` 传入，无需注册。见[内置与外部布局](/docs/guides/layout-overview#builtin-and-external-layouts)。
 
 
 
@@ -26,7 +26,7 @@
 const layouts = {
   mindmap: {
     layout: {
-      type: 'mindmap',
+      type: MindmapLayout,
       direction: 'H',
       levelGap: 100,
       nodeGap: 24,
@@ -37,12 +37,12 @@ const layouts = {
     edge: { type: 'line', style: { endArrow: false } },
   },
   indented: {
-    layout: { type: 'indented', direction: 'LR', indent: 72, rowHeight: 30 },
+    layout: { type: IndentedLayout, direction: 'LR', indent: 72, rowHeight: 30 },
     edge: { type: 'polyline', style: { router: 'indented', endArrow: false } },
   },
   fishbone: {
     layout: {
-      type: 'fishbone',
+      type: FishboneLayout,
       direction: 'LR',
       categoryGap: 156,
       categoryDistance: 130,
@@ -57,23 +57,18 @@ const layouts = {
 **完整运行代码**
 
 ```ts
-import { Graph, register, type EdgeConfig, type GraphNode, type LayoutConfig } from '@antv/g6-lite';
-import indented from '@antv/g6-lite/layouts/indented';
-import mindmap from '@antv/g6-lite/layouts/mindmap';
-import fishbone from '@antv/g6-lite/layouts/fishbone';
+import { Graph, type EdgeConfig, type GraphNode, type LayoutConfig } from '@antv/g6-lite';
+import { FishboneLayout, IndentedLayout, MindmapLayout } from '@antv/layout';
 import GUI from 'lil-gui';
 
 export async function run(container: HTMLElement) {
-  register('layout', 'indented', indented);
-  register('layout', 'mindmap', mindmap);
-  register('layout', 'fishbone', fishbone);
   const nodeSize = 16;
   const leftBranches = new Set(['A', 'C']);
   // #region tree-layouts
   const layouts = {
     mindmap: {
       layout: {
-        type: 'mindmap',
+        type: MindmapLayout,
         direction: 'H',
         levelGap: 100,
         nodeGap: 24,
@@ -84,12 +79,12 @@ export async function run(container: HTMLElement) {
       edge: { type: 'line', style: { endArrow: false } },
     },
     indented: {
-      layout: { type: 'indented', direction: 'LR', indent: 72, rowHeight: 30 },
+      layout: { type: IndentedLayout, direction: 'LR', indent: 72, rowHeight: 30 },
       edge: { type: 'polyline', style: { router: 'indented', endArrow: false } },
     },
     fishbone: {
       layout: {
-        type: 'fishbone',
+        type: FishboneLayout,
         direction: 'LR',
         categoryGap: 156,
         categoryDistance: 130,

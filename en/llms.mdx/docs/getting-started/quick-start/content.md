@@ -185,7 +185,7 @@ Save the HTML below as `index.html` and open it in your browser.
 
 ### Use the UMD script [#cdn-umd]
 
-The UMD script includes runtime dependencies and built-in layouts. Once loaded, create a graph with `G6Lite.Graph`. This minimal example draws two nodes and one edge:
+The UMD script includes runtime dependencies and built-in layouts. This `0.1.0` example uses the built-in `force` layout to draw two nodes and one edge with `G6Lite.Graph`:
 
 ```html
 <div id="container" style="width: 100%; height: 360px"></div>
@@ -197,7 +197,7 @@ The UMD script includes runtime dependencies and built-in layouts. Once loaded, 
       nodes: [{ id: 'Alice' }, { id: 'Bob' }],
       edges: [{ source: 'Alice', target: 'Bob' }],
     },
-    layout: { type: 'circular', radius: 80 },
+    layout: { type: 'force', linkDistance: 80 },
     node: { style: { label: (node) => node.id } },
     behaviors: ['zoom-canvas', 'drag-canvas', 'drag-node'],
   });
@@ -209,7 +209,7 @@ The UMD script includes runtime dependencies and built-in layouts. Once loaded, 
 </script>
 ```
 
-ESM integrations support on-demand layout loading through a bundler; the UMD script bundles built-in layouts. Both integrations require [importing and registering optional layouts](/en/docs/guides/layout-overview#optional-layouts) before use. See the [Worker guide](/en/docs/guides/layout-worker) for Worker deployment requirements.
+ESM integrations support on-demand layout loading through a bundler. The UMD script bundles built-in layouts. See the [layout overview](/en/docs/guides/layout-overview#builtin-and-external-layouts) for the layout options available in each version and the [Worker guide](/en/docs/guides/layout-worker) for Worker deployment requirements.
 
 The standalone HTML examples above destroy their instances on `pagehide`. Recreate them if the browser restores the page from its back/forward cache.
 

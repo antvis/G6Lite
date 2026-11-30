@@ -898,7 +898,7 @@ Orthogonal edges use horizontal and vertical segments. Set **Radius** to `0` for
 
 ```ts
 const layout = {
-  type: 'dagre', rankdir: 'LR',
+  type: DagreLayout, rankdir: 'LR',
   nodesep: 40, ranksep: 96, nodeSize: [84, 32],
 } satisfies LayoutConfig;
 const edge: EdgeConfig = {
@@ -912,11 +912,12 @@ const edge: EdgeConfig = {
 ```ts
 import { Graph, type EdgeConfig, type LayoutConfig } from '@antv/g6-lite';
 import GUI from 'lil-gui';
+import { DagreLayout } from '@antv/layout';
 
 export async function run(container: HTMLElement) {
   // #region routing
   const layout = {
-    type: 'dagre', rankdir: 'LR',
+    type: DagreLayout, rankdir: 'LR',
     nodesep: 40, ranksep: 96, nodeSize: [84, 32],
   } satisfies LayoutConfig;
   const edge: EdgeConfig = {
@@ -1042,7 +1043,7 @@ Pair the `indented` layout and router to connect children to a parent trunk. The
 
 
 ```ts
-layout: { type: 'indented', direction: 'LR', indent: 160, rowHeight: 70 },
+layout: { type: IndentedLayout, direction: 'LR', indent: 160, rowHeight: 70 },
 edge: {
   type: 'polyline',
   style: { router: 'indented', indentTarget: 'left', radius: 10, lineWidth: 2, hitAreaWidth: 12 },
@@ -1053,11 +1054,10 @@ edge: {
 **Complete runnable code**
 
 ```ts
-import { Graph, register } from '@antv/g6-lite';
-import indented from '@antv/g6-lite/layouts/indented';
+import { Graph } from '@antv/g6-lite';
+import { IndentedLayout } from '@antv/layout';
 
 export async function run(container: HTMLElement) {
-  register('layout', 'indented', indented);
   const graph = new Graph({
     container,
     data: {
@@ -1073,7 +1073,7 @@ export async function run(container: HTMLElement) {
       style: { width: 80, height: 28, borderRadius: 5, label: (node) => node.id, labelPlacement: 'center', labelColor: '#fff' },
     },
     // #region routing
-    layout: { type: 'indented', direction: 'LR', indent: 160, rowHeight: 70 },
+    layout: { type: IndentedLayout, direction: 'LR', indent: 160, rowHeight: 70 },
     edge: {
       type: 'polyline',
       style: { router: 'indented', indentTarget: 'left', radius: 10, lineWidth: 2, hitAreaWidth: 12 },
@@ -1117,7 +1117,9 @@ For text-only child nodes, use `right` to extend the line to the end of the text
 Polylines follow the layout direction. For Dagre, `rankdir: 'LR'` goes left to right and `rankdir: 'TB'` goes top to bottom. Use **Direction** in the [orthogonal connections example](#orthogonal-connections-and-rounding) to compare them.
 
 ```ts
-graph.setLayout({ type: 'dagre', rankdir: 'TB', nodeSize: [84, 32] });
+import { DagreLayout } from '@antv/layout';
+
+graph.setLayout({ type: DagreLayout, rankdir: 'TB', nodeSize: [84, 32] });
 await graph.render();
 ```
 
@@ -1244,6 +1246,7 @@ edge: {
  * The multiline behavior lives entirely in this demo, not in G6Lite core.
  */
 import { Graph, register, type LabelRenderer } from '@antv/g6-lite';
+import { DagreLayout } from '@antv/layout';
 
 interface MultilineLayoutData {
   lines: string[];
@@ -1303,7 +1306,7 @@ export async function run(container: string | HTMLElement) {
         { source: 'gateway', target: 'target', data: { label: 'RPC\nresponse' } },
       ],
     },
-    layout: { type: 'dagre', rankdir: 'LR', nodeSize: 32, ranksep: 180 },
+    layout: { type: DagreLayout, rankdir: 'LR', nodeSize: 32, ranksep: 180 },
     behaviors: ['zoom-canvas', 'drag-canvas', 'drag-node'],
     // #region node-label
     node: {

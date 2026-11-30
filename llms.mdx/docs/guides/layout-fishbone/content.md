@@ -14,18 +14,16 @@
 
 ## 基本用法 [#基本用法]
 
-这是可选布局。先导入并注册，再设置 `layout.type`。CDN 接入见[可选布局](/docs/guides/layout-overview#optional-layouts)。
+这是外部布局。从 `@antv/layout` 导入布局类并作为 `layout.type` 传入，无需注册。详见[内置与外部布局](/docs/guides/layout-overview#builtin-and-external-layouts)。
 
 ```ts
-import { Graph, register } from '@antv/g6-lite';
-import fishbone from '@antv/g6-lite/layouts/fishbone';
-
-register('layout', 'fishbone', fishbone);
+import { Graph } from '@antv/g6-lite';
+import { FishboneLayout } from '@antv/layout';
 
 const graph = new Graph({
   container,
   data,
-  layout: { type: 'fishbone' },
+  layout: { type: FishboneLayout },
   edge: { type: 'polyline', style: { router: 'fishbone', endArrow: false } },
 });
 ```
@@ -51,9 +49,9 @@ const graph = new Graph({
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
 
-import fishboneLayout from '@antv/g6-lite/layouts/fishbone';
+import { FishboneLayout } from '@antv/layout';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -112,9 +110,8 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 }
 
 export function run(container: HTMLElement) {
-  register('layout', 'fishbone', fishboneLayout);
   const layout: LayoutConfig = {
-    type: 'fishbone',
+    type: FishboneLayout,
     direction: 'LR',
     categoryGap: 200,
     categoryDistance: 138,

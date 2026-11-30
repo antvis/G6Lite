@@ -14,18 +14,16 @@ Use it for file directories, navigation menus, and taxonomies.
 
 ## Basic usage [#basic-usage]
 
-This layout is optional. Import and register it before setting `layout.type`. For CDN usage, see [Optional layouts](/en/docs/guides/layout-overview#optional-layouts).
+This is an external layout. Import its class from `@antv/layout` and pass it as `layout.type`; no registration is required. See [Built-in and external layouts](/en/docs/guides/layout-overview#builtin-and-external-layouts).
 
 ```ts
-import { Graph, register } from '@antv/g6-lite';
-import indented from '@antv/g6-lite/layouts/indented';
-
-register('layout', 'indented', indented);
+import { Graph } from '@antv/g6-lite';
+import { IndentedLayout } from '@antv/layout';
 
 const graph = new Graph({
   container,
   data,
-  layout: { type: 'indented' },
+  layout: { type: IndentedLayout },
 });
 ```
 
@@ -49,9 +47,9 @@ Each level indents by 72. The `indented` router draws the directory-style connec
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
 
-import indented from '@antv/g6-lite/layouts/indented';
+import { IndentedLayout } from '@antv/layout';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -97,9 +95,8 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 }
 
 export function run(container: HTMLElement) {
-  register('layout', 'indented', indented);
-  const layout: LayoutConfig = { type: 'indented', direction: 'LR', indent: 72, rowHeight: 30 };
-  return render(container, layout, tree(layout.type));
+  const layout: LayoutConfig = { type: IndentedLayout, direction: 'LR', indent: 72, rowHeight: 30 };
+  return render(container, layout, tree('indented'));
 }
 ```
 

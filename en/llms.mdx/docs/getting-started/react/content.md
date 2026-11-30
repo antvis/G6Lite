@@ -56,7 +56,7 @@ export default function GraphView() {
     const graph = new Graph({
       container: containerRef.current,
       data: basicData,
-      layout: { type: 'circular', radius: 120 },
+      layout: { type: 'force', linkDistance: 120 },
       node: { style: { size: 24, label: (node) => node.id, labelPlacement: 'bottom' } },
       edge: { style: { endArrow: true } },
       autoFit: fitView,

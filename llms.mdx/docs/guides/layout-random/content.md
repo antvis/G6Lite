@@ -14,18 +14,16 @@
 
 ## 基本用法 [#基本用法]
 
-这是可选布局。先导入并注册，再设置 `layout.type`。CDN 接入见[可选布局](/docs/guides/layout-overview#optional-layouts)。
+这是外部布局。从 `@antv/layout` 导入布局类并作为 `layout.type` 传入，无需注册。详见[内置与外部布局](/docs/guides/layout-overview#builtin-and-external-layouts)。
 
 ```ts
-import { Graph, register } from '@antv/g6-lite';
-import random from '@antv/g6-lite/layouts/random';
-
-register('layout', 'random', random);
+import { Graph } from '@antv/g6-lite';
+import { RandomLayout } from '@antv/layout';
 
 const graph = new Graph({
   container,
   data,
-  layout: { type: 'random' },
+  layout: { type: RandomLayout },
 });
 ```
 
@@ -46,9 +44,9 @@ const graph = new Graph({
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
 
-import random from '@antv/g6-lite/layouts/random';
+import { RandomLayout } from '@antv/layout';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -103,9 +101,8 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 }
 
 export function run(container: HTMLElement) {
-  register('layout', 'random', random);
-  const layout: LayoutConfig = { type: 'random', width: 400, height: 240, center: [200, 120] };
-  return render(container, layout, arrangement(layout.type));
+  const layout: LayoutConfig = { type: RandomLayout, width: 400, height: 240, center: [200, 120] };
+  return render(container, layout, arrangement('random'));
 }
 ```
 

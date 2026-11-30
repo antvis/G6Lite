@@ -47,7 +47,7 @@
 | `node`                                                                                      | 设置节点形状、外观、状态样式、标签和装饰。                                                  | [`NodeConfig`](#options-node)                                                    | `circle`，使用主题和内置样式               |
 | `edge`                                                                                      | 设置边的形状、线条、箭头、标签和状态样式。                                                  | [`EdgeConfig`](#options-edge)                                                    | `line`，使用主题和内置样式                 |
 | `combo`                                                                                     | 设置所有 Combo 的外观、标签和折叠形态。分组关系由 `data.combos` 和节点的 `comboId` 声明。          | [`ComboConfig`](#options-combo)                                                  | 使用默认分组样式                         |
-| `layout`                                                                                    | 指定布局算法及其参数，用于计算节点位置。                                                   | [`LayoutConfig`](#options-layout)                                                | 使用已有 `x`、`y`，缺省轴为 `0`            |
+| `layout`                                                                                    | 指定布局算法及其参数。可直接传入布局类以使用其默认参数。                                           | [`LayoutConfig`](#options-layout) 或 `LayoutConstructor`                          | 使用已有 `x`、`y`，缺省轴为 `0`            |
 | `behaviors`                                                                                 | 配置缩放、拖拽、选择等交互。显式数组替换默认行为，`[]` 禁用全部行为。                                  | [`BehaviorOption[]`](#options-behaviors)                                         | `['zoom-canvas', 'drag-canvas']` |
 | `transforms`                                                                                | 启用自定义数据处理或平行边分离。                                                       | [`TransformOption[]`](#transforms)                                               | —                                |
 | `plugins`                                                                                   | 配置要在图容器中挂载的已注册插件。                                                      | [`PluginOption[]`](#plugins)                                                     | 无插件                              |
@@ -71,6 +71,7 @@
 
 ```ts
 import { Graph } from '@antv/g6-lite';
+import { DagreLayout } from '@antv/layout';
 
 export async function run(container: HTMLElement) {
   const graph = new Graph({
@@ -127,7 +128,7 @@ export async function run(container: HTMLElement) {
       },
     },
     // #endregion element-options
-    layout: { type: 'dagre', rankdir: 'LR', ranksep: 84, nodesep: 16, nodeSize: 96 },
+    layout: { type: DagreLayout, rankdir: 'LR', ranksep: 84, nodesep: 16, nodeSize: 96 },
     label: { hideOnLowZoom: false, scaleWithZoom: false },
     behaviors: ['click-select', 'drag-canvas', 'zoom-canvas'],
     autoFit: { padding: 36 },
@@ -279,6 +280,7 @@ export async function run(container: HTMLElement) {
 
 ```ts
 import { Graph, type GraphNode } from '@antv/g6-lite';
+import { CircularLayout } from '@antv/layout';
 
 // 省略 layout 时，节点按 x、y 定位。
 const nodes: GraphNode[] = [
@@ -293,7 +295,7 @@ const graph = new Graph({
 await graph.render();
 
 // 启用圆形布局，通过 setData() 传入 fx 固定 A 的横坐标。
-graph.setLayout({ type: 'circular' });
+graph.setLayout({ type: CircularLayout });
 await graph.setData({
   nodes: [{ id: 'A', fx: 100 }, { id: 'B' }],
   edges: [],
@@ -1176,20 +1178,22 @@ export function createDemoPanel(container: string | HTMLElement, description = '
 
 ### 通用配置 [#config-layout-common]
 
-| 属性              | 描述                                                                                         | 类型                 | 默认值                       |
-| --------------- | ------------------------------------------------------------------------------------------ | ------------------ | ------------------------- |
-| `type`          | 必填。内置布局名称或已注册的布局名，例如 `'dagre'`、`'grid'`。未知名称采用随机坐标。可选布局需先注册。                               | `string`           | —                         |
-| `worker`        | 设为 `false` 可关闭。执行顺序与回退见[布局指南](/docs/guides/layout#worker)。                                 | `boolean`          | Graph 中节点数 ≥ 1000 时默认尝试启用 |
-| `width`         | 布局计算使用的宽度。                                                                                 | `number`           | 当前画布宽度                    |
-| `height`        | 布局计算使用的高度。                                                                                 | `number`           | 当前画布高度                    |
-| `center`        | 布局中心，是否使用由算法决定。                                                                            | `[number, number]` | `[width / 2, height / 2]` |
-| `[key: string]` | 算法专用参数，例如 `dagre` 的 `rankdir`、`nodesep`、`ranksep`。见[支持的布局类型](/docs/guides/layout#支持的布局类型)。 | `unknown`          | 按算法决定                     |
+| 属性              | 描述                                                                                                                                 | 类型                            | 默认值                                |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ---------------------------------- |
+| `type`          | 必填。内置布局名称（`'force'`、`'force-atlas2'`、`'d3-force'`、`'fruchterman'`）、已注册的布局名，或直接从 `@antv/layout` 导入的布局类（如 `DagreLayout`）。未知名称采用随机坐标。 | `string \| LayoutConstructor` | —                                  |
+| `worker`        | 控制字符串形式的内置布局是否尝试使用 G6Lite Worker。执行顺序与回退见[布局指南](/docs/guides/layout#worker)。                                                       | `boolean`                     | Graph 中节点数 ≥ 1000 且为字符串内置布局时默认尝试启用 |
+| `width`         | 布局计算使用的宽度。                                                                                                                         | `number`                      | 当前画布宽度                             |
+| `height`        | 布局计算使用的高度。                                                                                                                         | `number`                      | 当前画布高度                             |
+| `center`        | 布局中心，是否使用由算法决定。                                                                                                                    | `[number, number]`            | `[width / 2, height / 2]`          |
+| `[key: string]` | 算法专用参数，例如 `dagre` 的 `rankdir`、`nodesep`、`ranksep`。见[支持的布局类型](/docs/guides/layout#支持的布局类型)。                                         | `unknown`                     | 按算法决定                              |
 
 `width`、`height` 和 `center` 使用图坐标。Graph 默认用画布的 CSS 像素尺寸作为布局宽高。`mindmap`、`indented` 和 `fishbone` 使用各自的尺寸与间距参数。
 
 ### 树布局 [#config-tree-layout-fields]
 
 同一棵树可以排成思维导图、目录列表或鱼骨图。数据用 `nodes` 声明节点，用 `edges` 的 `source → target` 表示父子关系。输入一棵有且只有一个根节点的连通树。
+
+这三种布局均为外部布局，从 `@antv/layout` 导入 `MindmapLayout`、`IndentedLayout` 或 `FishboneLayout` 后作为 `layout.type` 传入，无需注册。
 
 <div className="effect-table">
   | 布局                                        | 排列效果                                            | 适用场景              |
@@ -1209,10 +1213,11 @@ export function createDemoPanel(container: string | HTMLElement, description = '
 
 ```ts
 import type { GraphNode, LayoutConfig } from '@antv/g6-lite';
+import { MindmapLayout } from '@antv/layout';
 
 const leftBranches = new Set(['A', 'C']);
 const layout: LayoutConfig = {
-  type: 'mindmap',
+  type: MindmapLayout,
   direction: 'H',
   levelGap: 100,
   nodeGap: 24,
@@ -1230,14 +1235,16 @@ const layout: LayoutConfig = {
 | `branchColors` | 将分支颜色写入 `data._branchColor`，可在样式函数中读取。                           | `string[]`                                                                              | 内置 10 色      |
 | `getWidth`     | 获取节点宽度。                                                          | `(node: GraphNode) => number`                                                           | 返回 `100`     |
 | `getHeight`    | 获取节点高度。                                                          | `(node: GraphNode) => number`                                                           | 返回 `40`      |
-| `getSide`      | 决定分支放在哪一侧。回调中的节点只包含 `id` 和 `data`。                               | `(node: GraphNode, index: number, parentSide?: 'left' \| 'right') => 'left' \| 'right'` | 返回 `'right'` |
+| `getSide`      | 决定分支所在侧。需要原始业务数据时，用节点 `id` 查找输入数据。                               | `(node: GraphNode, index: number, parentSide?: 'left' \| 'right') => 'left' \| 'right'` | 返回 `'right'` |
 
 #### 缩进树 (indented) [#config-layout-indented]
 
 每个节点占一行，子节点排在父节点下方，层级越深缩进越多。调整 `indent` 控制缩进，调整 `rowHeight` 控制行距。
 
 ```ts
-const layout: LayoutConfig = { type: 'indented', indent: 72, rowHeight: 30 };
+import { IndentedLayout } from '@antv/layout';
+
+const layout: LayoutConfig = { type: IndentedLayout, indent: 72, rowHeight: 30 };
 const edge: EdgeConfig = { type: 'polyline', style: { router: 'indented', endArrow: false } };
 ```
 
@@ -1255,7 +1262,9 @@ const edge: EdgeConfig = { type: 'polyline', style: { router: 'indented', endArr
 用三层节点表示「问题 → 原因分类 → 具体原因」。`categoryGap` 拉开主干上的分类，`categoryDistance` 调整分类离主干的距离。
 
 ```ts
-const layout: LayoutConfig = { type: 'fishbone', categoryGap: 156, categoryDistance: 130, itemHStep: 54 };
+import { FishboneLayout } from '@antv/layout';
+
+const layout: LayoutConfig = { type: FishboneLayout, categoryGap: 156, categoryDistance: 130, itemHStep: 54 };
 const edge: EdgeConfig = { type: 'polyline', style: { router: 'fishbone', endArrow: false } };
 ```
 
@@ -1271,7 +1280,7 @@ const edge: EdgeConfig = { type: 'polyline', style: { router: 'fishbone', endArr
 
 ### 布局参数 [#config-library-layout-fields]
 
-在 `layout` 中设置布局类型 `type`，再加上表里的参数。例如，`layout: { type: 'dagre', rankdir: 'LR' }` 会让流程从左向右排列。
+在 `layout` 中设置布局类型 `type`，再加上表里的参数。例如，`layout: { type: DagreLayout, rankdir: 'LR' }` 会让流程从左向右排列。
 
 | 布局类型                   | 参数示例                                          | 效果                                        |
 | ---------------------- | --------------------------------------------- | ----------------------------------------- |
@@ -1292,9 +1301,9 @@ const edge: EdgeConfig = { type: 'polyline', style: { router: 'fishbone', endArr
 
 ```ts
 const layouts: Record<string, LayoutConfig> = {
-  grid: { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 },
-  circular: { type: 'circular', radius: 100 },
-  dagre: { type: 'dagre', rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
+  grid: { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 },
+  circular: { type: CircularLayout, radius: 100 },
+  dagre: { type: DagreLayout, rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
 };
 ```
 
@@ -1303,6 +1312,9 @@ const layouts: Record<string, LayoutConfig> = {
 ```ts
 import { Graph, type FitViewOptions, type LayoutConfig } from '@antv/g6-lite';
 import GUI from 'lil-gui';
+import { GridLayout } from '@antv/layout';
+import { CircularLayout } from '@antv/layout';
+import { DagreLayout } from '@antv/layout';
 
 export function getFitOptions(): FitViewOptions {
   return { padding: [56, 48, 76, 48] };
@@ -1311,9 +1323,9 @@ export function getFitOptions(): FitViewOptions {
 export async function run(container: HTMLElement) {
   // #region layout-options
   const layouts: Record<string, LayoutConfig> = {
-    grid: { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 },
-    circular: { type: 'circular', radius: 100 },
-    dagre: { type: 'dagre', rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
+    grid: { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 },
+    circular: { type: CircularLayout, radius: 100 },
+    dagre: { type: DagreLayout, rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
   };
   // #endregion layout-options
   const graph = new Graph({

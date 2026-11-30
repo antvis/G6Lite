@@ -14,18 +14,16 @@ Use it to organize ideas, knowledge, and categories.
 
 ## Basic usage [#basic-usage]
 
-This layout is optional. Import and register it before setting `layout.type`. For CDN usage, see [Optional layouts](/en/docs/guides/layout-overview#optional-layouts).
+This is an external layout. Import its class from `@antv/layout` and pass it as `layout.type`; no registration is required. See [Built-in and external layouts](/en/docs/guides/layout-overview#builtin-and-external-layouts).
 
 ```ts
-import { Graph, register } from '@antv/g6-lite';
-import mindmap from '@antv/g6-lite/layouts/mindmap';
-
-register('layout', 'mindmap', mindmap);
+import { Graph } from '@antv/g6-lite';
+import { MindmapLayout } from '@antv/layout';
 
 const graph = new Graph({
   container,
   data,
-  layout: { type: 'mindmap' },
+  layout: { type: MindmapLayout },
 });
 ```
 
@@ -49,9 +47,9 @@ Define parent-child relationships as edges. Use the parent ID as `source` and th
 
 
 ```ts
-import { Graph, register, type GraphNode, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphNode, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
 
-import mindmap from '@antv/g6-lite/layouts/mindmap';
+import { MindmapLayout } from '@antv/layout';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -97,9 +95,8 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 }
 
 export function run(container: HTMLElement) {
-  register('layout', 'mindmap', mindmap);
   const layout: LayoutConfig = {
-    type: 'mindmap',
+    type: MindmapLayout,
     direction: 'H',
     levelGap: 100,
     nodeGap: 24,
@@ -107,7 +104,7 @@ export function run(container: HTMLElement) {
     getHeight: (node: GraphNode) => node.id.length === 1 ? 64 : 16,
     getSide: (node: GraphNode) => /^[AC]/.test(node.id) ? 'left' : 'right',
   };
-  return render(container, layout, tree(layout.type));
+  return render(container, layout, tree('mindmap'));
 }
 ```
 

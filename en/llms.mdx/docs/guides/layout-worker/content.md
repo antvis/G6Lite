@@ -12,13 +12,13 @@ A Worker moves layout computation off the main thread so the canvas can stay res
 layout: { type: 'force-atlas2', worker: true, maxIteration: 100 },
 ```
 
-| layout.worker | Graph behavior                                                                                                                        |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Omitted       | Attempts a Worker at ≥ 1000 nodes; main thread below that threshold                                                                   |
-| true          | Attempts a Worker for built-in library layouts; registered extensions, including all six optional layouts, execute on the main thread |
-| false         | Explicitly disables Workers, including for large graphs                                                                               |
+| layout.worker | Graph behavior                                                                    |
+| ------------- | --------------------------------------------------------------------------------- |
+| Omitted       | Attempts a G6Lite Worker at 1,000 nodes or more for string-named built-in layouts |
+| true          | Attempts a G6Lite Worker for string-named built-in layouts                        |
+| false         | Disables the G6Lite Worker at any graph size                                      |
 
-Standalone runLayout has no node-count-based automatic switch. Worker failures fall back to the same main-thread algorithm. See the [layout reference](/en/docs/guides/layout#worker) for execution order and iteration defaults.
+A registered extension with a matching name takes precedence. Registered extensions and imported layout classes manage their own execution. Standalone `runLayout` uses a G6Lite Worker when explicitly requested. Worker failures fall back to the same main-thread algorithm. See the [layout reference](/en/docs/guides/layout#worker) for execution order and iteration defaults.
 
 ## Code and rendered result [#code-and-rendered-result]
 
@@ -29,9 +29,10 @@ The initial grid has 160 nodes. Run Worker requests ForceAtlas2; Grid restores t
 ```ts
 import { Graph, type LayoutConfig } from '@antv/g6-lite';
 import GUI from 'lil-gui';
+import { GridLayout } from '@antv/layout';
 
 export async function run(container: HTMLElement) {
-  const grid: LayoutConfig = { type: 'grid', rows: 10, cols: 16, width: 400, height: 200, worker: false };
+  const grid: LayoutConfig = { type: GridLayout, rows: 10, cols: 16, width: 400, height: 200, worker: false };
   const graph = new Graph({
     container,
     data: {
@@ -171,7 +172,7 @@ Creation, asset loading, postMessage cloning, or computation failures can trigge
 
 ## Cancellation and cleanup [#cancellation-and-cleanup]
 
-After rendering, graph.cancelLayout() can terminate that instance's active Worker and discard results. It neither rolls back completed layouts nor affects another Graph's Worker. To continue, setLayout again and await layout.
+After rendering, `graph.cancelLayout()` can terminate the instance's G6Lite Worker and discard the pending layout result. Custom layouts manage their own background tasks and resources. To continue, call `setLayout()` and await `layout()`.
 
 The example's generation check also protects application-side completion messages and fitView from stale calls. Call graph.destroy() on unmount, and clean up your own controls, timers, and subscriptions.
 

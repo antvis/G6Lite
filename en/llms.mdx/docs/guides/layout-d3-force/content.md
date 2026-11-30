@@ -42,7 +42,7 @@ The target link distance is 100, and negative `nodeStrength` repels nodes.
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -106,7 +106,7 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 
 export function run(container: HTMLElement) {
   const layout: LayoutConfig = { type: 'd3-force', linkDistance: 100, nodeStrength: -120, preventOverlap: true, nodeSize: 24 };
-  return render(container, layout, network(layout.type));
+  return render(container, layout, network('d3-force'));
 }
 ```
 

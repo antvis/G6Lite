@@ -44,7 +44,7 @@ const graph = new Graph({
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -116,7 +116,7 @@ export function run(container: HTMLElement) {
     nodeSize: 24,
     maxIteration: 200,
   };
-  return render(container, layout, network(layout.type));
+  return render(container, layout, network('force-atlas2'));
 }
 ```
 

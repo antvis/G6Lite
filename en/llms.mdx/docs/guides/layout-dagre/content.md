@@ -17,10 +17,12 @@ Use it for workflows, call chains, and dependency graphs.
 Set the layout type with `layout.type`.
 
 ```ts
+import { DagreLayout } from '@antv/layout';
+
 const graph = new Graph({
   container,
   data,
-  layout: { type: 'dagre' },
+  layout: { type: DagreLayout },
 });
 ```
 
@@ -42,7 +44,9 @@ The workflow runs left to right, with Review and Check on the same layer.
 
 
 ```ts
-import { Graph, register, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+import { Graph, type GraphOptions, type LayoutConfig } from '@antv/g6-lite';
+
+import { DagreLayout } from '@antv/layout';
 
 type ExampleOptions = Pick<GraphOptions, 'data' | 'node' | 'edge'>;
 
@@ -97,8 +101,8 @@ async function render(container: HTMLElement, layout: LayoutConfig, options: Exa
 }
 
 export function run(container: HTMLElement) {
-  const layout: LayoutConfig = { type: 'dagre', rankdir: 'LR', nodesep: 32, ranksep: 80, nodeSize: [80, 32] };
-  return render(container, layout, arrangement(layout.type));
+  const layout: LayoutConfig = { type: DagreLayout, rankdir: 'LR', nodesep: 32, ranksep: 80, nodeSize: [80, 32] };
+  return render(container, layout, arrangement('dagre'));
 }
 ```
 

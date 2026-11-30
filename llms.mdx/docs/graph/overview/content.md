@@ -59,7 +59,7 @@ await graph.render();
 | `edge`       | `EdgeConfig`                          | 直线边       | 配置线型、箭头和状态。                  |
 | `combo`      | `ComboConfig`                         | 内置样式      | 配置分组外观、标签和折叠形态。              |
 | `label`      | `LabelOptions`                        | 内置策略      | 控制标签的缩放和可见性。                 |
-| `layout`     | `LayoutConfig`                        | 使用数据坐标    | 指定布局算法及参数，由布局计算节点位置。         |
+| `layout`     | `LayoutConfig` 或 `LayoutConstructor`  | 使用数据坐标    | 配置布局算法及参数，也可直接传入布局类。         |
 | `behaviors`  | `BehaviorOption[]`                    | 缩放、拖动画布   | 配置缩放、拖拽、选择等交互。               |
 | `theme`      | `ThemeOption`                         | `'light'` | 设置画布和元素的默认样式。                |
 | `transforms` | `TransformOption[]`                   | 无         | 按顺序处理布局前的输入数据。               |
@@ -85,6 +85,7 @@ await graph.render();
 
 ```ts
 import { Graph } from '@antv/g6-lite';
+import { DagreLayout } from '@antv/layout';
 
 export async function run(container: HTMLElement) {
   const graph = new Graph({
@@ -141,7 +142,7 @@ export async function run(container: HTMLElement) {
       },
     },
     // #endregion element-options
-    layout: { type: 'dagre', rankdir: 'LR', ranksep: 84, nodesep: 16, nodeSize: 96 },
+    layout: { type: DagreLayout, rankdir: 'LR', ranksep: 84, nodesep: 16, nodeSize: 96 },
     label: { hideOnLowZoom: false, scaleWithZoom: false },
     behaviors: ['click-select', 'drag-canvas', 'zoom-canvas'],
     autoFit: { padding: 36 },

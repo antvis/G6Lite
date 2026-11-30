@@ -10,49 +10,61 @@
 
 ## 选择布局 [#选择布局]
 
-| 类型                                                 | 描述                         | 配置示例                                                              |
-| -------------------------------------------------- | -------------------------- | ----------------------------------------------------------------- |
-| [`grid`](/docs/guides/layout-grid)                 | 排成整齐的行列。                   | `{ type: 'grid', cols: 3 }`                                       |
-| [`circular`](/docs/guides/layout-circular)         | 沿圆周排列。                     | `{ type: 'circular', radius: 100 }`                               |
-| [`dagre`](/docs/guides/layout-dagre)               | 按流程或依赖关系分层。                | `{ type: 'dagre', rankdir: 'LR', ranksep: 80 }`                   |
-| [`force`](/docs/guides/layout-force)               | 让相连节点靠近，同时拉开节点间距。          | `{ type: 'force', linkDistance: 100 }`                            |
-| [`d3-force`](/docs/guides/layout-d3-force)         | 用 D3 力模拟排列关系网络。            | `{ type: 'd3-force', linkDistance: 100 }`                         |
-| [`force-atlas2`](/docs/guides/layout-force-atlas2) | 用力模拟呈现网络中的群组。              | `{ type: 'force-atlas2', kr: 12, kg: 0.5 }`                       |
-| [`fruchterman`](/docs/guides/layout-fruchterman)   | 用引力和斥力分布节点。                | `{ type: 'fruchterman', gravity: 4 }`                             |
-| [`radial`](/docs/guides/layout-radial)             | **可选。** 围绕指定节点，按图上的距离分圈。   | `{ type: 'radial', focusNode: '0', unitRadius: 68 }`              |
-| [`concentric`](/docs/guides/layout-concentric)     | 按节点度数排成同心圆。                | `{ type: 'concentric', sortBy: 'degree' }`                        |
-| [`mds`](/docs/guides/layout-mds)                   | **可选。** 用平面上的距离表现节点在图中的远近。 | `{ type: 'mds', linkDistance: 80 }`                               |
-| [`indented`](/docs/guides/layout-indented)         | **可选。** 把树排成逐层缩进的目录。       | `{ type: 'indented', indent: 80, rowHeight: 40 }`                 |
-| [`mindmap`](/docs/guides/layout-mindmap)           | **可选。** 把树排成脑图分支。          | `{ type: 'mindmap', levelGap: 120, nodeGap: 30 }`                 |
-| [`fishbone`](/docs/guides/layout-fishbone)         | **可选。** 沿鱼骨主干展示分类和条目。      | `{ type: 'fishbone', categoryGap: 180 }`                          |
-| [`random`](/docs/guides/layout-random)             | **可选。** 在指定范围内随机放置节点。      | `{ type: 'random', width: 800, height: 600, center: [400, 300] }` |
+| 类型                                                 | 描述                         | 配置示例                                                                  |
+| -------------------------------------------------- | -------------------------- | --------------------------------------------------------------------- |
+| [`force`](/docs/guides/layout-force)               | 让相连节点靠近，同时拉开节点间距。          | `{ type: 'force', linkDistance: 100 }`                                |
+| [`d3-force`](/docs/guides/layout-d3-force)         | 用 D3 力模拟排列关系网络。            | `{ type: 'd3-force', linkDistance: 100 }`                             |
+| [`force-atlas2`](/docs/guides/layout-force-atlas2) | 用力模拟呈现网络中的群组。              | `{ type: 'force-atlas2', kr: 12, kg: 0.5 }`                           |
+| [`fruchterman`](/docs/guides/layout-fruchterman)   | 用引力和斥力分布节点。                | `{ type: 'fruchterman', gravity: 4 }`                                 |
+| [`grid`](/docs/guides/layout-grid)                 | **外部。** 排成整齐的行列。           | `{ type: GridLayout, cols: 3 }`                                       |
+| [`circular`](/docs/guides/layout-circular)         | **外部。** 沿圆周排列。             | `{ type: CircularLayout, radius: 100 }`                               |
+| [`dagre`](/docs/guides/layout-dagre)               | **外部。** 按流程或依赖关系分层。        | `{ type: DagreLayout, rankdir: 'LR', ranksep: 80 }`                   |
+| [`concentric`](/docs/guides/layout-concentric)     | **外部。** 按节点度数排成同心圆。        | `{ type: ConcentricLayout, sortBy: 'degree' }`                        |
+| [`radial`](/docs/guides/layout-radial)             | **外部。** 围绕指定节点，按图上的距离分圈。   | `{ type: RadialLayout, focusNode: '0', unitRadius: 68 }`              |
+| [`mds`](/docs/guides/layout-mds)                   | **外部。** 用平面上的距离表现节点在图中的远近。 | `{ type: MDSLayout, linkDistance: 80 }`                               |
+| [`indented`](/docs/guides/layout-indented)         | **外部。** 把树排成逐层缩进的目录。       | `{ type: IndentedLayout, indent: 80, rowHeight: 40 }`                 |
+| [`mindmap`](/docs/guides/layout-mindmap)           | **外部。** 把树排成脑图分支。          | `{ type: MindmapLayout, levelGap: 120, nodeGap: 30 }`                 |
+| [`fishbone`](/docs/guides/layout-fishbone)         | **外部。** 沿鱼骨主干展示分类和条目。      | `{ type: FishboneLayout, categoryGap: 180 }`                          |
+| [`random`](/docs/guides/layout-random)             | **外部。** 在指定范围内随机放置节点。      | `{ type: RandomLayout, width: 800, height: 600, center: [400, 300] }` |
 
 表中的配置对象写在 `layout` 中。更多参数和效果见[布局通用配置项](/docs/guides/layout)。
 
-## 可选布局 [#optional-layouts]
+## 内置与外部布局 [#builtin-and-external-layouts]
 
-缩进树、思维导图、鱼骨图、放射布局、MDS 和随机布局需要先注册。npm 项目可以从各自的子路径导入，之后照常通过 `layout.type` 指定。
+本页的外部布局类示例需要包含布局重构的 G6Lite 构建。已发布的 `0.1.0` 仍使用 `type: 'dagre'` 等内置字符串名称，思维导图等可选布局从 `@antv/g6-lite/layouts/*` 导入后注册。
+
+G6Lite 只内置面向大规模图分析的四种力导向布局：`force`、`force-atlas2`、`d3-force`、`fruchterman`，直接用字符串指定即可。
+
+使用支持布局类的 G6Lite 构建时，在应用中安装 `@antv/layout`，再导入布局类并作为 `layout.type` 传入。
+
+```bash
+npm install @antv/layout@^2.1.0
+```
 
 ```ts
-import { register } from '@antv/g6-lite';
-import radial from '@antv/g6-lite/layouts/radial';
+import { Graph } from '@antv/g6-lite';
+import { DagreLayout } from '@antv/layout';
 
-register('layout', 'radial', radial);
-
-const layout = { type: 'radial', focusNode: '0', unitRadius: 68 };
+const graph = new Graph({
+  container: '#container',
+  data,
+  layout: { type: DagreLayout, rankdir: 'LR', ranksep: 80 },
+});
 ```
 
-通过 CDN 使用 UMD 时，在主脚本之后加载同版本的 `dist/g6-lite-layouts.min.js`，再从 `G6LiteLayouts` 取出要注册的布局。
+也可以省略配置对象，直接传布局类：`layout: DagreLayout`。
 
-```html
-<script src="https://cdn.jsdelivr.net/npm/@antv/g6-lite@0.1.0/dist/g6-lite.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@antv/g6-lite@0.1.0/dist/g6-lite-layouts.min.js"></script>
-<script>
-  G6Lite.register('layout', 'radial', G6LiteLayouts.radial);
-</script>
+外部布局类由各自的实现负责计算。`layout.worker` 调度的是 G6Lite 的字符串内置布局。
+
+## 其他布局 [#optional-layouts]
+
+缩进树、思维导图、鱼骨图、放射布局、MDS 和随机布局同样属于外部布局，直接从 `@antv/layout` 导入对应布局类即可，无需注册。以放射布局为例：
+
+```ts
+import { RadialLayout } from '@antv/layout';
+
+const layout = { type: RadialLayout, focusNode: '0', unitRadius: 68 };
 ```
-
-注册的布局在主线程运行。
 
 ## 配置与示例 [#配置与示例]
 
@@ -60,6 +72,7 @@ const layout = { type: 'radial', focusNode: '0', unitRadius: 68 };
 
 ```ts
 import { Graph } from '@antv/g6-lite';
+import { DagreLayout } from '@antv/layout';
 
 const graph = new Graph({
   container: '#container',
@@ -70,7 +83,7 @@ const graph = new Graph({
       { source: '审核', target: '发布' },
     ],
   },
-  layout: { type: 'dagre', rankdir: 'LR', ranksep: 80 },
+  layout: { type: DagreLayout, rankdir: 'LR', ranksep: 80 },
   node: { style: { label: (node) => node.id } },
 });
 
@@ -83,9 +96,9 @@ await graph.render();
 
 ```ts
 const layouts: Record<string, LayoutConfig> = {
-  grid: { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 },
-  circular: { type: 'circular', radius: 100 },
-  dagre: { type: 'dagre', rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
+  grid: { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 },
+  circular: { type: CircularLayout, radius: 100 },
+  dagre: { type: DagreLayout, rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
 };
 ```
 
@@ -94,6 +107,9 @@ const layouts: Record<string, LayoutConfig> = {
 ```ts
 import { Graph, type FitViewOptions, type LayoutConfig } from '@antv/g6-lite';
 import GUI from 'lil-gui';
+import { GridLayout } from '@antv/layout';
+import { CircularLayout } from '@antv/layout';
+import { DagreLayout } from '@antv/layout';
 
 export function getFitOptions(): FitViewOptions {
   return { padding: [56, 48, 76, 48] };
@@ -102,9 +118,9 @@ export function getFitOptions(): FitViewOptions {
 export async function run(container: HTMLElement) {
   // #region layout-options
   const layouts: Record<string, LayoutConfig> = {
-    grid: { type: 'grid', rows: 2, cols: 3, width: 360, height: 160 },
-    circular: { type: 'circular', radius: 100 },
-    dagre: { type: 'dagre', rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
+    grid: { type: GridLayout, rows: 2, cols: 3, width: 360, height: 160 },
+    circular: { type: CircularLayout, radius: 100 },
+    dagre: { type: DagreLayout, rankdir: 'LR', nodesep: 64, ranksep: 96, nodeSize: 28 },
   };
   // #endregion layout-options
   const graph = new Graph({

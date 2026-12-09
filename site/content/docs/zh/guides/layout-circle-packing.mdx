@@ -7,13 +7,17 @@ description: 用嵌套圆表示父子层级，以叶节点面积表达权重。
 
 Circle Packing 把子节点的圆放在父节点的圆内，适合展示组织、目录、预算或分类数据的层级和占比。叶节点面积与权重成正比，半径与权重的平方根成正比；父圆还包含间距和空白，不宜直接比较父圆面积来推断汇总值。
 
-它是 `@antv/layout@2.1.1` 提供的外部布局。使用当前仓库中支持布局类和尺寸回写的 G6Lite 构建，直接传入 `CirclePackingLayout`，无需注册。
+Circle Packing 是外部布局。从 `@antv/layout` 导入 `CirclePackingLayout`，并传给 `layout.type` 即可，无需注册。
 
 ## 基本用法
+
+使用前，需要在项目中单独安装提供该布局的 `@antv/layout`：
 
 ```bash
 npm install @antv/layout@2.1.1
 ```
+
+**G6Lite 版本要求：`@antv/g6-lite >= 0.1.1`。** `0.1.1` 为计划支持版本，尚未发布；当前已发布的 `0.1.0` 不支持本示例。
 
 ```ts
 import { Graph, type GraphNode } from '@antv/g6-lite';

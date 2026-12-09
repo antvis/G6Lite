@@ -7,13 +7,17 @@ description: Show parent-child hierarchy with nested circles and encode leaf wei
 
 Circle Packing places child circles inside their parent circles. Use it for organizational, directory, budget, or category hierarchies. Leaf area is proportional to weight, so radius is proportional to the square root of weight. Parent circles also include spacing and empty space; their areas do not directly represent aggregate values.
 
-This external layout is provided by `@antv/layout@2.1.1`. Use a G6Lite build from this repository that supports layout classes and computed sizes. Pass `CirclePackingLayout` directly without registration.
+Circle Packing is an external layout. Import `CirclePackingLayout` from `@antv/layout` and pass it as `layout.type`; no registration is required.
 
 ## Basic usage
+
+Install `@antv/layout` separately in your project to use this layout:
 
 ```bash
 npm install @antv/layout@2.1.1
 ```
+
+**G6Lite requirement: `@antv/g6-lite >= 0.1.1`.** Support is planned for `0.1.1`, which has not been released yet. The currently published `0.1.0` does not support this example.
 
 ```ts
 import { Graph, type GraphNode } from '@antv/g6-lite';

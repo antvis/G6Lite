@@ -2,6 +2,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { createPackedData } from '../../../site/demos/circle-packing';
 
 vi.mock('@antv/g6-lite', () => ({ Graph: class {} }));
+// Data conversion does not need the website's control-panel dependencies.
+vi.mock('../../../site/demos/demo-panel.ts', () => ({
+  createDemoPanel: vi.fn(),
+}));
 
 describe('circle packing demo data', () => {
   it('maps external layout output to existing coordinates and application style data', async () => {

@@ -1,0 +1,271 @@
+site/content/docs/en/guides/layout-mds.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 18,21-22,27
+site/content/docs/zh/guides/layout-arrangements.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 12-22
+site/content/docs/en/api/graph.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 765,767,778-780,829,831,837
+site/content/docs/en/guides/layout-arrangements.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 12-22
+site/content/docs/zh/guides/layout-circular.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 21-22,26,52-54
+site/content/docs/en/guides/edge.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 285-287
+site/src/components/homepage/homepage.tsx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 104-105,111
+site/demos/behaviors.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 7,37
+site/src/components/homepage/example-showcase.tsx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 13,73
+site/content/docs/zh/guides/layout-concentric.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 21-22,26
+site/content/docs/zh/guides/layout-mindmap.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 18,21-22,27
+site/content/docs/zh/api/graph.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 765,767,778-780,829,831,837
+site/demos/layouts.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 6-8,24,26-27
+tests/unit/graph.test.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 377,397,421,424
+site/content/docs/zh/guides/layout-random.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 18,21-22,27
+site/content/docs/en/guides/layout-dagre.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 21-22,26
+site/content/docs/zh/guides/custom-layout.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 10-11
+README.md
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 16,77,88,103,110-111,113
+site/content/docs/zh/guides/layout-dagre.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 21-22,26
+site/content/docs/zh/guides/layout-networks.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 21
+site/content/docs/en/guides/layout-fishbone.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 18,21-22,27
+src/layout/runLayout.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 41,114-119
+site/src/lib/node-doc-example-source.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 5-17,138-139,147-148,151
+site/content/docs/en/guides/custom-layout.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 10-11
+src/types.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 592-605,608-610,772
+site/demos/docs-layout-tree.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 1-2,12,23,28
+site/demos/radial-tree.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 4-5,37
+tests/unit/layout/layoutLoader.test.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 15,20-21,24-33
+skills/antv-g6lite-graph/references/templates/react-graph.tsx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 5,20-21,53
+package.json
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 76
+site/demos/docs-graph-options.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 2,59
+site/content/docs/en/guides/layout.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 14,27,33-37,42-43,51,77,85-87,101,139-141,154
+site/demos/indented-tree.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 10-11,67
+tests/unit/site/quick-start.test.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 2
+src/layout/layoutWorker.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 7,41-42,47-48
+site/demos/docs-layout-worker.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 3,6
+site/demos/layout-gallery.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 1-2,9-10,13-14
+site/demos/decoration-badges.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 5,63
+site/src/components/homepage/showcase-code.server.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 2,5,9-15,29-34,40-42,46-47,49,57,61-67
+site/content/docs/en/guides/data.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 194,199
+site/content/docs/zh/metrics/performance.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 6,8,37,39,41,43,45-54,56-59,61
+site/src/lib/playground-runtime.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 15,17,24,84
+site/content/docs/en/guides/layout-radial.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 18,21-22,27
+tests/bugfix/layout/layoutViewport.test.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 75
+site/content/docs/zh/compatibility/g6-v5-migration.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 35
+site/content/docs/en/guides/layout-random.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 18,21-22,27
+site/content/docs/zh/graph/overview.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 63
+site/content/docs/zh/guides/layout-trees.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 22
+site/demos/layout-worker-cancel.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 3,20,51,57
+README.zh-CN.md
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 16,77,88,103,110-111,113
+rollup.config.js
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 42
+site/content/docs/en/guides/layout-overview.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 20-29,33,35,37,39,41-42,45-47,49-53,56-68,76,87
+skills/antv-g6lite-graph/references/migration.md
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 20
+site/content/docs/en/guides/layout-indented.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 18,21-22,27
+site/demos/search-focus.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 6,48
+tests/unit/layout/workerLayout.test.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 37
+skills/antv-g6lite-graph/SKILL.md
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 17,28,45,59,70,78
+site/demos/docs-layout-result.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 2,13
+skills/antv-g6lite-graph/references/layouts.md
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 5-6,13-21,25,28-29,44,55-75,83-85,94-95
+site/content/docs/zh/getting-started/react.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 60
+src/index.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 84-85
+site/content/docs/en/compatibility/g6-v5-migration.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 37
+skills/antv-g6lite-graph/references/visual-design.md
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 18
+site/content/docs/zh/guides/layout-mds.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 18,21-22,27
+site/content/docs/zh/guides/layout-fishbone.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 18,21-22,27
+site/demos/docs-built-in-layout.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 1-13,17,20,23,54,58,67,70,74,85,94
+site/content/docs/en/getting-started/react.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 60
+site/content/docs/en/getting-started/vue.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 59
+site/demos/flowchart.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 6,85
+site/demos/shapes.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 5,54,96
+src/layout/layoutLoader.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 1-2,4,8-9
+site/demos/dependency-graph.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 5,45
+site/demos/neighbor-highlight.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 4-5,32
+site/content/docs/en/guides/layout-networks.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 21
+src/graph.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 45,923,1412-1417,1464,1466-1467,1473
+site/content/docs/en/guides/layout-mindmap.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 18,21-22,27
+src/layout/builtinLayouts.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 1-13
+site/content/docs/en/graph/overview.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 63
+site/content/docs/en/metrics/performance.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 6,8,41,43,45,47,49-58,60-63,65
+site/demos/docs-layout-switch.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 3-5,14-16
+site/demos/g6-v5-compat.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 8,93
+site/src/components/homepage/showcase-examples.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 1,187,218,222-223,244
+site/content/docs/zh/guides/layout-worker.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 12,20-22,24,44
+site/demos/docs-polyline-orth.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 3,8
+site/demos/docs-extension-layout.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 3,53
+skills/antv-g6lite-graph/references/troubleshooting.md
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 11,28
+site/demos/polyline-routing.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 5,49
+site/demos/fishbone.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 4-5,118
+site/src/components/homepage/content.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 31-32,186-187
+site/content/docs/zh/guides/layout-overview.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 20-29,33,35,37,39,41-42,45-47,49-53,56-68,76,87
+src/layout/layoutOptions.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 1-2,6,9
+site/demos/docs-layout-networks.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 1-2,8-9,22
+site/content/docs/en/guides/layout-worker.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 18-20,22,42
+site/content/docs/zh/api/options.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 23,104,119,554-555,567-568,589,593,611,618-620,638-640,656
+site/content/docs/en/guides/layout-concentric.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 21-22,26
+site/content/docs/zh/guides/layout.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 16,27,33-37,42-43,51,85-87,101,139-141,152
+site/content/docs/zh/guides/data.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 194,199
+site/content/docs/zh/guides/layout-indented.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 18,21-22,27
+site/content/docs/zh/guides/layout-grid.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 21-22,26
+site/demos/custom-behavior.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 11,77
+site/src/lib/quick-start.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 79
+site/content/docs/en/guides/layout-grid.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 21-22,26
+site/content/docs/zh/getting-started/quick-start.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 191,203,215
+site/demos/theme.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 6,39
+src/layout/libraryLayout.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 1-7,40,64
+site/demos/mindmap.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 4-5,141
+site/content/docs/zh/guides/edge.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 287-289
+site/demos/org-chart.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 6,64
+site/scripts/check-example-documentation.mjs
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 60-78,80
+site/content/docs/en/metrics/bundle-size.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 8-11
+site/demos/docs-events-lifecycle.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 3,17
+site/demos/docs-edge-indented.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 1-2,20
+site/src/components/homepage/bundle-measurement.json
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 2-4,7-8
+site/content/docs/zh/guides/layout-radial.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 18,21-22,27
+site/content/docs/zh/getting-started/vue.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 59
+site/demos/basic.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 5,27
+site/demos/custom-label-renderer.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 6,66
+site/demos/set-data.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 7-8,62,92,94
+site/content/docs/en/guides/layout-circular.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 21-22,26,52-54
+site/content/docs/en/api/options.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 23,104,119,554-555,567-568,589,593,611,618-620,638-640,656
+skills/antv-g6lite-graph/references/templates/standalone.html
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 141
+site/content/docs/zh/metrics/bundle-size.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 8-11
+site/demos/labels.ts
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 6,44,97
+site/content/docs/en/guides/layout-trees.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 22
+site/content/docs/en/getting-started/quick-start.mdx
+  s_ade6a0bfa505b9::t_95853c0ef6ff6a 191,203,215
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1111defa1c07c83fcd610d8cbe51a1611f850353",
+  "prompts": {},
+  "sessions": {
+    "s_ade6a0bfa505b9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2589f-3cf5-7731-8c3a-0fd9600fbdf7",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "gengsheng.wp <gengsheng.wp@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_95853c0ef6ff6a": 1,
+    "t_b89f7beb153d37": 1
+  }
+}

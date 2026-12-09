@@ -25,7 +25,7 @@ import { NodeDocExample } from '@/components/node-doc-example';
 | [`mds`](/docs/guides/layout-mds) | **外部。** 用平面上的距离表现节点在图中的远近。 | `{ type: MDSLayout, linkDistance: 80 }` |
 | [`indented`](/docs/guides/layout-indented) | **外部。** 把树排成逐层缩进的目录。 | `{ type: IndentedLayout, indent: 80, rowHeight: 40 }` |
 | [`mindmap`](/docs/guides/layout-mindmap) | **外部。** 把树排成脑图分支。 | `{ type: MindmapLayout, levelGap: 120, nodeGap: 30 }` |
-| [`circle-packing`](/docs/guides/layout-circle-packing) | **外部。** 用嵌套圆展示层级，以叶节点面积表达权重。 | `{ type: CirclePackingLayout, padding: 12 }` |
+| [`circle-packing`](/docs/guides/layout-circle-packing) | **外部。** 用嵌套圆展示层级，以叶节点面积表达权重。 | 用 `CirclePackingLayout` 计算圆心与直径，再传给 Graph 绘制。 |
 | [`fishbone`](/docs/guides/layout-fishbone) | **外部。** 沿鱼骨主干展示分类和条目。 | `{ type: FishboneLayout, categoryGap: 180 }` |
 | [`random`](/docs/guides/layout-random) | **外部。** 在指定范围内随机放置节点。 | `{ type: RandomLayout, width: 800, height: 600, center: [400, 300] }` |
 

@@ -16,7 +16,7 @@ The external class examples below require a G6Lite build that includes the layou
 | Focus-node distance rings | `RadialLayout` | `focusNode: 'root', unitRadius: 80` | Import from `@antv/layout` |
 | Distance-based overview | `MDSLayout` | `linkDistance: 80` | Import from `@antv/layout` |
 | Mind map | `MindmapLayout` | `direction: 'H', levelGap: 140, nodeGap: 32` | Import from `@antv/layout` |
-| Nested hierarchy and leaf weights | `CirclePackingLayout` | `padding: 12, nodeValue: (node) => Number(node.data?.value ?? 0)` | Import from `@antv/layout@2.1.1`; use node `parentId` and map output diameter `size` to `node.style.size` |
+| Nested hierarchy and leaf weights | `CirclePackingLayout` | `padding: 12, nodeValue: (node) => Number(node.data?.value ?? 0)` | Execute the external layout from `@antv/layout@^2.1.1`; pass its x/y to Graph, store output diameter in `data.diameter`, and read it in `node.style.size` |
 | Directory tree | `IndentedLayout` | `indent: 100, rowHeight: 44` | Import from `@antv/layout` |
 | Cause/category tree | `FishboneLayout` | `categoryGap: 180` | Import from `@antv/layout` |
 | Random initial positions | `RandomLayout` | `width: 800, height: 600` | Import from `@antv/layout` |

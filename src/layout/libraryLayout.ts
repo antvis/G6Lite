@@ -61,30 +61,22 @@ function mergeLibraryLayoutResult(
   layoutData: GraphData,
   layout: LayoutInstance,
 ): LayoutResult {
-  const positions = new Map<string | number, { x: number; y: number; size?: number | number[] }>();
-  layout.forEachNode((node) => positions.set(node.id, { x: node.x, y: node.y, size: node.size }));
+  const positions = new Map<string | number, [number, number]>();
+  layout.forEachNode((node) => positions.set(node.id, [node.x, node.y]));
   const layoutNodes = new Map(layoutData.nodes.map((node) => [node.id, node]));
   return {
     nodes: data.nodes.map((node) => {
       const position = positions.get(node.id);
-      const size = position?.size ?? node.size;
       const layoutNode = layoutNodes.get(node.id);
       const mergedData = layoutNode?.data ? { ...node.data, ...layoutNode.data } : node.data;
-      if (
-        position &&
-        node.x === position.x &&
-        node.y === position.y &&
-        node.size === size &&
-        !layoutNode?.data
-      ) {
+      if (position && node.x === position[0] && node.y === position[1] && !layoutNode?.data) {
         return node as GraphNode & { x: number; y: number };
       }
       return {
         ...node,
-        ...(size === undefined ? {} : { size }),
         data: mergedData,
-        x: position?.x ?? 0,
-        y: position?.y ?? 0,
+        x: position?.[0] ?? 0,
+        y: position?.[1] ?? 0,
       };
     }),
   };

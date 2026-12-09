@@ -5,6 +5,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@src': fileURLToPath(new URL('./src', import.meta.url)),
+      '@antv/g6-lite': fileURLToPath(new URL('./src/index.ts', import.meta.url)),
     },
   },
   test: {

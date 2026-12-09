@@ -74,7 +74,7 @@ import { NodeDocExample as LayoutDocExample } from '@/components/node-doc-exampl
 
 树的父子关系写在 `edges` 里，`source` 是父节点，`target` 是子节点。可在[树布局示例](/docs/guides/layout-trees#配置与示例)里切换脑图、缩进树和鱼骨图。
 
-[圆形打包布局 Circle Packing](/docs/guides/layout-circle-packing) 使用节点的 `parentId` 定义层级，并输出圆心与直径 `size`。它不依赖连线；将 `node.size` 映射到 `node.style.size`，即可用嵌套圆展示层级和权重。
+[圆形打包布局 Circle Packing](/docs/guides/layout-circle-packing) 使用输入节点的 `parentId` 定义层级，并输出圆心与直径 `size`。示例直接调用外部布局计算坐标，将直径存为 `data.diameter` 并映射到 `node.style.size`，再交给 Graph 绘制。
 
 ### 树布局类型 [#函数式树布局]
 

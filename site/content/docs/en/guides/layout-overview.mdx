@@ -25,7 +25,7 @@ A layout determines where nodes go. A workflow can run left to right, while a fo
 | [`mds`](/en/docs/guides/layout-mds) | **External.** Approximate graph distances in two dimensions. | `{ type: MDSLayout, linkDistance: 80 }` |
 | [`indented`](/en/docs/guides/layout-indented) | **External.** Arrange a tree as an indented list. | `{ type: IndentedLayout, indent: 80, rowHeight: 40 }` |
 | [`mindmap`](/en/docs/guides/layout-mindmap) | **External.** Arrange a tree as mind map branches. | `{ type: MindmapLayout, levelGap: 120, nodeGap: 30 }` |
-| [`circle-packing`](/en/docs/guides/layout-circle-packing) | **External.** Nest circles by hierarchy and encode leaf weight as area. | `{ type: CirclePackingLayout, padding: 12 }` |
+| [`circle-packing`](/en/docs/guides/layout-circle-packing) | **External.** Nest circles by hierarchy and encode leaf weight as area. | Compute centers and diameters with `CirclePackingLayout`, then pass them to Graph for rendering. |
 | [`fishbone`](/en/docs/guides/layout-fishbone) | **External.** Arrange categories and items along a fishbone spine. | `{ type: FishboneLayout, categoryGap: 180 }` |
 | [`random`](/en/docs/guides/layout-random) | **External.** Scatter nodes randomly within an area. | `{ type: RandomLayout, width: 800, height: 600, center: [400, 300] }` |
 

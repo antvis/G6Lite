@@ -38,8 +38,6 @@ A, B, and C belong to the same Combo in this diagram. Each edge connects two nod
 | `fx` | `number` | No | Horizontal coordinate is unfixed | Sets the node's horizontal coordinate after layout. |
 | `fy` | `number` | No | Vertical coordinate is unfixed | Sets the node's vertical coordinate after layout. |
 | `comboId` | `string` | No | No group membership | ID of the containing Combo. It must reference a group declared in `combos`. |
-| `parentId` | `string \| null` | No | No parent | Used by hierarchical layouts such as [Circle Packing](/en/docs/guides/layout-circle-packing), independently of Combo membership. |
-| `size` | `number \| number[]` | No | — | Computed layout size; Circle Packing outputs a diameter. Read it in `node.style.size` to render it. |
 | `states` | `NodeState[]` | No | `[]` | Initial node states such as `['selected']`. Use `node.stateStyles` to configure their appearance. |
 
 ### Edge data (GraphEdge) [#graphedge]

@@ -7,7 +7,7 @@ description: Show parent-child hierarchy with nested circles and encode leaf wei
 
 Circle Packing places child circles inside their parent circles. Use it for organizational, directory, budget, or category hierarchies. Leaf area is proportional to weight, so radius is proportional to the square root of weight. Parent circles also include spacing and empty space; their areas do not directly represent aggregate values.
 
-Circle Packing is an external layout. Import `CirclePackingLayout` from `@antv/layout` and pass it as `layout.type`; no registration is required.
+Circle Packing is an external layout. Use `@antv/layout` to compute circle centers and diameters, then pass the resulting coordinates and style data to G6Lite for rendering. No layout registration is required.
 
 ## Basic usage
 
@@ -20,35 +20,51 @@ npm install @antv/layout@2.1.1
 **G6Lite requirement: `@antv/g6-lite >= 0.1.1`.**
 
 ```ts
-import { Graph, type GraphNode } from '@antv/g6-lite';
+import { Graph, type GraphData } from '@antv/g6-lite';
 import { CirclePackingLayout } from '@antv/layout';
+
+const input = {
+  // Put ancestors first so child circles are drawn on top.
+  nodes: [
+    { id: 'root', parentId: null, data: { value: 0 } },
+    { id: 'research', parentId: 'root', data: { value: 1 } },
+    { id: 'engineering', parentId: 'root', data: { value: 4 } },
+  ],
+  edges: [],
+};
+const layout = new CirclePackingLayout({
+  width: 600,
+  height: 600,
+  center: [300, 300],
+  padding: 12,
+  nodeValue: (node) => Number(node.data?.value ?? 0),
+});
+await layout.execute(input);
+
+const originals = new Map(input.nodes.map((node) => [node.id, node]));
+const nodes: GraphData['nodes'] = [];
+layout.forEachNode(({ id, x, y, size }) => {
+  const original = originals.get(String(id))!;
+  nodes.push({
+    id: original.id,
+    x,
+    y,
+    data: { ...original.data, parentId: original.parentId, diameter: Number(size) },
+  });
+});
+layout.destroy();
 
 const graph = new Graph({
   container: '#container',
-  data: {
-    // Put ancestors first so child circles are drawn on top.
-    nodes: [
-      { id: 'root' },
-      { id: 'research', parentId: 'root', data: { value: 1 } },
-      { id: 'engineering', parentId: 'root', data: { value: 4 } },
-    ],
-    edges: [],
-  },
-  layout: {
-    type: CirclePackingLayout,
-    width: 600,
-    height: 600,
-    padding: 12,
-    nodeValue: (node: GraphNode) => Number(node.data?.value ?? 0),
-  },
+  data: { nodes, edges: [] },
   node: {
     type: 'circle',
     style: {
-      size: (node) => Number(node.size ?? 0),
-      fill: (node) => node.parentId ? '#5B8FF9' : '#e8efff',
+      size: (node) => Number(node.data?.diameter ?? 0),
+      fill: (node) => node.id === 'root' ? '#e8efff' : '#5B8FF9',
       stroke: '#fff',
       strokeWidth: 2,
-      label: (node) => node.parentId ? node.id : false,
+      label: (node) => node.id === 'root' ? false : node.id,
       labelPlacement: 'center',
     },
   },
@@ -59,11 +75,11 @@ await graph.render();
 graph.fitView({ padding: 32 });
 ```
 
-The output `size` is the circle's **diameter**. G6Lite writes it back alongside `x` and `y`; explicitly map it to `node.style.size` to render the computed size. In this example, engineering has four times research's area and twice its diameter.
+The output `size` is the circle's **diameter**. This example stores it in the application field `data.diameter` and reads it through `node.style.size`. Pass `x` and `y` directly as node coordinates. Graph has no layout configured, so it uses these existing positions. In this example, engineering has four times research's area and twice its diameter.
 
 ## Data requirements
 
-- Define hierarchy with the top-level `parentId` field. Edges do not determine nesting, so `edges` may be empty.
+- Define the layout input hierarchy with the top-level `parentId` field. Edges do not determine nesting, so `edges` may be empty. The example preserves this application information in the rendered nodes' `data.parentId`.
 - Omit `parentId` or set it to `null` for roots. Multiple roots are packed into an implicit root that is not included in the output.
 - Every non-root parent must exist, and the hierarchy must be acyclic. Invalid references or cycles cause the layout to reject.
 - Only leaves contribute weight; internal-node values are ignored. The `nodeValue` callback receives the original input node and can read `node.data`.
@@ -73,16 +89,16 @@ The output `size` is the circle's **diameter**. G6Lite writes it back alongside 
 | Option | Description | Type | Default |
 | --- | --- | --- | --- |
 | `padding` | Approximate spacing between siblings and between parent and child circles | `number` | `0` |
-| `nodeValue` | Leaf weight: a constant, expression, or callback reading the original node | `number \| string \| ((node: GraphNode) => number)` | `1` |
-| `width`, `height` | Packing bounds; the shorter dimension determines the circular area's diameter | `number` | Canvas dimensions injected by Graph |
-| `center` | Packing center | `[number, number]` | Bounds center injected by Graph |
+| `nodeValue` | Leaf weight: a constant, expression, or callback reading the original node; `NodeData` is from `@antv/layout` | `number \| string \| ((node: NodeData) => number)` | `1` |
+| `width`, `height` | Packing bounds; the shorter dimension determines the circular area's diameter | `number` | Browser viewport dimensions, or `0` outside a browser |
+| `center` | Packing center | `[number, number]` | `[width / 2, height / 2]` |
 
-Nonpositive and nonfinite weights count as `0`. When no leaf has positive weight, the layout falls back to leaf counts. External classes run on the main thread; G6Lite's `worker: true` does not move this class into its Worker.
+Nonpositive and nonfinite weights count as `0`. When no leaf has positive weight, the layout falls back to leaf counts. This example executes the external layout directly on the main thread.
 
 ## Runnable example
 
 ![Nested circles for three departments and nine activities](/examples/circle-packing.png)
 
-[Open the circle packing example](/en/docs/examples/circle-packing) and switch between **Weighted** and **Equal** areas. To update a layout, call `graph.setLayout(...)` followed by `await graph.layout()`. Both sizes and positions update. Call `graph.fitView()` afterward to fit the result.
+[Open the circle packing example](/en/docs/examples/circle-packing) and switch between **Weighted** and **Equal** areas. Each switch executes `CirclePackingLayout`, converts the result to GraphData, and calls `graph.setData()` to update the view, followed by `graph.fitView()` to fit it.
 
 [Layout overview](/en/docs/guides/layout-overview) · [Common layout options](/en/docs/guides/layout) · [Layout reference](/en/docs/api/options#options-layout)

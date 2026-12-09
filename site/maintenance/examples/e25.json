@@ -20,6 +20,6 @@
     }
   ],
   "fixes": [
-    "Preserve computed layout size and parentId through layout merging, DataModel, renderer views, and exported snapshots"
+    "Execute CirclePackingLayout and map its output inside the demo; render x/y and data.diameter through existing Graph APIs without core changes"
   ]
 }

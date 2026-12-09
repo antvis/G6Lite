@@ -134,6 +134,7 @@
               "children": [
                 "guides/layout-indented",
                 "guides/layout-mindmap",
+                "guides/layout-circle-packing",
                 "guides/layout-fishbone",
                 "guides/layout-radial",
                 "guides/layout-mds",

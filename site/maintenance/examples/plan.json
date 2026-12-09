@@ -1,8 +1,12 @@
 {
   "recorded": "2026-11-05",
   "baseline": "8a674c2b",
-  "scope": "E06–E24: audit all 51 existing site cases in 17 independent three-case packages; repair only demonstrated gaps",
+  "scope": "E06–E24: audit the original 51 site cases in 17 three-case packages. E25 adds the circle packing case and its runtime verification.",
   "groups": [
+    {
+      "batch": "E25",
+      "cases": ["circle-packing"]
+    },
     {
       "batch": "E07",
       "cases": [
@@ -141,6 +145,13 @@
     }
   ],
   "cases": [
+    {
+      "id": "circle-packing",
+      "file": "circle-packing.ts",
+      "batch": "E25",
+      "bilingual": { "title": true, "description": true, "interaction": true, "dataDescription": true },
+      "documentation": ["/docs/guides/layout-circle-packing", "/docs/api/options#options-layout"]
+    },
     {
       "id": "basic",
       "file": "basic.ts",

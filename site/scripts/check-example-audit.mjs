@@ -9,7 +9,7 @@ const catalog = read('demos/catalog.json').filter((item) => item.audiences.inclu
 const audited = new Set();
 for (const group of plan.groups) {
   const receipt = read('maintenance/examples/' + group.batch.toLowerCase() + '.json');
-  if (receipt.batch !== group.batch || receipt.status !== 'passed' || receipt.cases.length !== 3) throw new Error('Incomplete batch: ' + group.batch);
+  if (receipt.batch !== group.batch || receipt.status !== 'passed' || !group.cases.length || receipt.cases.length !== group.cases.length) throw new Error('Incomplete batch: ' + group.batch);
   if (JSON.stringify(receipt.cases.map((item) => item.id)) !== JSON.stringify(group.cases)) throw new Error('Batch membership changed: ' + group.batch);
   for (const item of receipt.cases) {
     const demo = catalog.find((entry) => entry.id === item.id);
@@ -18,5 +18,5 @@ for (const group of plan.groups) {
     audited.add(item.id);
   }
 }
-if (audited.size !== catalog.length || catalog.length !== 51) throw new Error('Incomplete 51-case audit');
+if (audited.size !== catalog.length) throw new Error('Incomplete ' + catalog.length + '-case audit');
 console.log(plan.groups.length + ' independent batches cover all ' + audited.size + ' cases exactly once.');

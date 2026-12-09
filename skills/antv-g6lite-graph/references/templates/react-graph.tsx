@@ -17,7 +17,7 @@ type Runtime = {
 };
 
 // Pass immutable data snapshots: <RelationshipGraph data={data} onNodeClick={openDetails} />.
-// This template requires React, a G6Lite build with layout class support, and @antv/layout@^2.1.0.
+// This template requires React, a G6Lite build with layout class support, and @antv/layout@2.1.1.
 // For the published G6Lite 0.1.0, remove the DagreLayout import and use type: 'dagre' below.
 export function RelationshipGraph({ data, onNodeClick }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);

@@ -235,6 +235,8 @@ export function createDemoPanel(container: string | HTMLElement, description = '
 
 Set parent-child relationships in `edges`, with the parent as `source` and the child as `target`. Compare mind map, indented, and fishbone layouts in the [tree layout example](/en/docs/guides/layout-trees#configuration-and-example).
 
+[Circle Packing](/en/docs/guides/layout-circle-packing) defines hierarchy through input `parentId` fields and outputs circle centers and diameters (`size`). The example executes the external layout directly, stores diameters in `data.diameter`, and maps them to `node.style.size` for Graph to render.
+
 ### Tree layouts [#functional-tree-layouts]
 
 Use a connected tree with one root and no cycles.
@@ -347,3 +349,4 @@ Check roots, edge direction, and connectivity. mindmap uses levelGap/nodeGap, no
 * [Organization chart](/en/docs/examples/org-chart)
 * [Mind map](/en/docs/examples/mindmap)
 * [Fishbone diagram](/en/docs/examples/fishbone)
+* [Circle packing](/en/docs/examples/circle-packing)

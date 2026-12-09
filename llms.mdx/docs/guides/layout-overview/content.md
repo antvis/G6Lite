@@ -10,22 +10,23 @@
 
 ## 选择布局 [#选择布局]
 
-| 类型                                                 | 描述                         | 配置示例                                                                  |
-| -------------------------------------------------- | -------------------------- | --------------------------------------------------------------------- |
-| [`force`](/docs/guides/layout-force)               | 让相连节点靠近，同时拉开节点间距。          | `{ type: 'force', linkDistance: 100 }`                                |
-| [`d3-force`](/docs/guides/layout-d3-force)         | 用 D3 力模拟排列关系网络。            | `{ type: 'd3-force', linkDistance: 100 }`                             |
-| [`force-atlas2`](/docs/guides/layout-force-atlas2) | 用力模拟呈现网络中的群组。              | `{ type: 'force-atlas2', kr: 12, kg: 0.5 }`                           |
-| [`fruchterman`](/docs/guides/layout-fruchterman)   | 用引力和斥力分布节点。                | `{ type: 'fruchterman', gravity: 4 }`                                 |
-| [`grid`](/docs/guides/layout-grid)                 | **外部。** 排成整齐的行列。           | `{ type: GridLayout, cols: 3 }`                                       |
-| [`circular`](/docs/guides/layout-circular)         | **外部。** 沿圆周排列。             | `{ type: CircularLayout, radius: 100 }`                               |
-| [`dagre`](/docs/guides/layout-dagre)               | **外部。** 按流程或依赖关系分层。        | `{ type: DagreLayout, rankdir: 'LR', ranksep: 80 }`                   |
-| [`concentric`](/docs/guides/layout-concentric)     | **外部。** 按节点度数排成同心圆。        | `{ type: ConcentricLayout, sortBy: 'degree' }`                        |
-| [`radial`](/docs/guides/layout-radial)             | **外部。** 围绕指定节点，按图上的距离分圈。   | `{ type: RadialLayout, focusNode: '0', unitRadius: 68 }`              |
-| [`mds`](/docs/guides/layout-mds)                   | **外部。** 用平面上的距离表现节点在图中的远近。 | `{ type: MDSLayout, linkDistance: 80 }`                               |
-| [`indented`](/docs/guides/layout-indented)         | **外部。** 把树排成逐层缩进的目录。       | `{ type: IndentedLayout, indent: 80, rowHeight: 40 }`                 |
-| [`mindmap`](/docs/guides/layout-mindmap)           | **外部。** 把树排成脑图分支。          | `{ type: MindmapLayout, levelGap: 120, nodeGap: 30 }`                 |
-| [`fishbone`](/docs/guides/layout-fishbone)         | **外部。** 沿鱼骨主干展示分类和条目。      | `{ type: FishboneLayout, categoryGap: 180 }`                          |
-| [`random`](/docs/guides/layout-random)             | **外部。** 在指定范围内随机放置节点。      | `{ type: RandomLayout, width: 800, height: 600, center: [400, 300] }` |
+| 类型                                                     | 描述                           | 配置示例                                                                  |
+| ------------------------------------------------------ | ---------------------------- | --------------------------------------------------------------------- |
+| [`force`](/docs/guides/layout-force)                   | 让相连节点靠近，同时拉开节点间距。            | `{ type: 'force', linkDistance: 100 }`                                |
+| [`d3-force`](/docs/guides/layout-d3-force)             | 用 D3 力模拟排列关系网络。              | `{ type: 'd3-force', linkDistance: 100 }`                             |
+| [`force-atlas2`](/docs/guides/layout-force-atlas2)     | 用力模拟呈现网络中的群组。                | `{ type: 'force-atlas2', kr: 12, kg: 0.5 }`                           |
+| [`fruchterman`](/docs/guides/layout-fruchterman)       | 用引力和斥力分布节点。                  | `{ type: 'fruchterman', gravity: 4 }`                                 |
+| [`grid`](/docs/guides/layout-grid)                     | **外部。** 排成整齐的行列。             | `{ type: GridLayout, cols: 3 }`                                       |
+| [`circular`](/docs/guides/layout-circular)             | **外部。** 沿圆周排列。               | `{ type: CircularLayout, radius: 100 }`                               |
+| [`dagre`](/docs/guides/layout-dagre)                   | **外部。** 按流程或依赖关系分层。          | `{ type: DagreLayout, rankdir: 'LR', ranksep: 80 }`                   |
+| [`concentric`](/docs/guides/layout-concentric)         | **外部。** 按节点度数排成同心圆。          | `{ type: ConcentricLayout, sortBy: 'degree' }`                        |
+| [`radial`](/docs/guides/layout-radial)                 | **外部。** 围绕指定节点，按图上的距离分圈。     | `{ type: RadialLayout, focusNode: '0', unitRadius: 68 }`              |
+| [`mds`](/docs/guides/layout-mds)                       | **外部。** 用平面上的距离表现节点在图中的远近。   | `{ type: MDSLayout, linkDistance: 80 }`                               |
+| [`indented`](/docs/guides/layout-indented)             | **外部。** 把树排成逐层缩进的目录。         | `{ type: IndentedLayout, indent: 80, rowHeight: 40 }`                 |
+| [`mindmap`](/docs/guides/layout-mindmap)               | **外部。** 把树排成脑图分支。            | `{ type: MindmapLayout, levelGap: 120, nodeGap: 30 }`                 |
+| [`circle-packing`](/docs/guides/layout-circle-packing) | **外部。** 用嵌套圆展示层级，以叶节点面积表达权重。 | 用 `CirclePackingLayout` 计算圆心与直径，再传给 Graph 绘制。                         |
+| [`fishbone`](/docs/guides/layout-fishbone)             | **外部。** 沿鱼骨主干展示分类和条目。        | `{ type: FishboneLayout, categoryGap: 180 }`                          |
+| [`random`](/docs/guides/layout-random)                 | **外部。** 在指定范围内随机放置节点。        | `{ type: RandomLayout, width: 800, height: 600, center: [400, 300] }` |
 
 表中的配置对象写在 `layout` 中。更多参数和效果见[布局通用配置项](/docs/guides/layout)。
 
@@ -38,7 +39,7 @@ G6Lite 只内置面向大规模图分析的四种力导向布局：`force`、`fo
 使用支持布局类的 G6Lite 构建时，在应用中安装 `@antv/layout`，再导入布局类并作为 `layout.type` 传入。
 
 ```bash
-npm install @antv/layout@^2.1.0
+npm install @antv/layout@2.1.1
 ```
 
 ```ts

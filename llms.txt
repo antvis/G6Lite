@@ -40,6 +40,7 @@
   - [同心圆布局 Concentric](/docs/guides/layout-concentric): 按排序指标把节点分到不同圆环，指标值较大的节点靠近中心。
   - [缩进树布局 Indented](/docs/guides/layout-indented): 节点按树的遍历顺序逐行排列，子节点随层级加深而缩进。
   - [思维导图布局 Mindmap](/docs/guides/layout-mindmap): 分支从中心主题向一侧或两侧展开。
+  - [圆形打包布局 Circle Packing](/docs/guides/layout-circle-packing): 用嵌套圆表示父子层级，以叶节点面积表达权重。
   - [鱼骨布局 Fishbone](/docs/guides/layout-fishbone): 问题放在主干末端，原因分类沿主干两侧展开。
   - [放射布局 Radial](/docs/guides/layout-radial): 节点按到中心节点的最短路径距离分圈。
   - [多维尺度布局 MDS](/docs/guides/layout-mds): 多维尺度分析（MDS）用平面距离近似表示图中节点的最短路径距离。
@@ -126,6 +127,7 @@
   - [查询、批量状态与可见性](/docs/examples/queries-and-states): 验证元素、邻接、状态查询，以及批量状态和可见性控制
   - [视口与坐标转换](/docs/examples/viewport-controls): 验证 camera、fit、zoom、focus、resize 和屏幕/图坐标互转
   - [更多布局示例](/docs/examples/layout-gallery): 比较 radial、concentric、ForceAtlas2、fruchterman、MDS 和 random
+  - [圆形打包图](/docs/examples/circle-packing): 用嵌套圆展示层级，并比较权重面积与等权面积
   - [点选、框选与拉索选择](/docs/examples/selection-behaviors): 在同一示例中比较 click、brush 和 lasso 选择行为
   - [拖拽边端点](/docs/examples/drag-edge): 把边的端点拖到另一个节点上，完成重新连线。
   - [搜索并聚焦](/docs/examples/search-focus): 按名称搜索节点，高亮匹配项并把视口移过去。
@@ -184,6 +186,7 @@
   - [Concentric layout](/en/docs/guides/layout-concentric): Place nodes in rings by a ranking metric, with higher values near the center.
   - [Indented tree layout](/en/docs/guides/layout-indented): List nodes in traversal order and indent them by depth.
   - [Mind map layout](/en/docs/guides/layout-mindmap): Expand branches to one or both sides of a central topic.
+  - [Circle Packing layout](/en/docs/guides/layout-circle-packing): Show parent-child hierarchy with nested circles and encode leaf weights as area.
   - [Fishbone layout](/en/docs/guides/layout-fishbone): Place a problem at the end of a spine, with cause categories on either side.
   - [Radial layout](/en/docs/guides/layout-radial): Place nodes in rings by shortest-path distance from a focal node.
   - [MDS layout](/en/docs/guides/layout-mds): Multidimensional scaling (MDS) approximates shortest-path distances in two dimensions.
@@ -270,6 +273,7 @@
   - [Queries, batch states, and visibility](/en/docs/examples/queries-and-states): Inspect elements, adjacency, and states while controlling batch states and visibility
   - [Viewport and coordinate conversion](/en/docs/examples/viewport-controls): Validate camera, fit, zoom, focus, resize, and screen/graph coordinate conversion
   - [More layout examples](/en/docs/examples/layout-gallery): Compare radial, concentric, ForceAtlas2, fruchterman, MDS, and random layouts
+  - [Circle packing](/en/docs/examples/circle-packing): Explore a nested hierarchy and compare weighted and equal leaf areas
   - [Click, brush, and lasso selection](/en/docs/examples/selection-behaviors): Compare click, brush, and lasso selection behaviors in one example
   - [Drag edge endpoints](/en/docs/examples/drag-edge): Drag an edge endpoint onto another node to reconnect it.
   - [Search and focus](/en/docs/examples/search-focus): Search nodes by name, highlight matches, and move the viewport to them.

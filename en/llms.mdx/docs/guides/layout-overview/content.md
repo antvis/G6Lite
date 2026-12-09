@@ -10,22 +10,23 @@ A layout determines where nodes go. A workflow can run left to right, while a fo
 
 ## Choose a layout [#choose-a-layout]
 
-| Type                                                  | Description                                                               | Example configuration                                                 |
-| ----------------------------------------------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| [`force`](/en/docs/guides/layout-force)               | Bring linked nodes closer while spacing nodes apart.                      | `{ type: 'force', linkDistance: 100 }`                                |
-| [`d3-force`](/en/docs/guides/layout-d3-force)         | Arrange a network with D3 force simulation.                               | `{ type: 'd3-force', linkDistance: 100 }`                             |
-| [`force-atlas2`](/en/docs/guides/layout-force-atlas2) | Use force simulation to reveal network clusters.                          | `{ type: 'force-atlas2', kr: 12, kg: 0.5 }`                           |
-| [`fruchterman`](/en/docs/guides/layout-fruchterman)   | Spread nodes using attraction and repulsion.                              | `{ type: 'fruchterman', gravity: 4 }`                                 |
-| [`grid`](/en/docs/guides/layout-grid)                 | **External.** Arrange nodes in rows and columns.                          | `{ type: GridLayout, cols: 3 }`                                       |
-| [`circular`](/en/docs/guides/layout-circular)         | **External.** Arrange nodes along a circle.                               | `{ type: CircularLayout, radius: 100 }`                               |
-| [`dagre`](/en/docs/guides/layout-dagre)               | **External.** Arrange steps or dependencies in layers.                    | `{ type: DagreLayout, rankdir: 'LR', ranksep: 80 }`                   |
-| [`concentric`](/en/docs/guides/layout-concentric)     | **External.** Arrange nodes in concentric rings by degree.                | `{ type: ConcentricLayout, sortBy: 'degree' }`                        |
-| [`radial`](/en/docs/guides/layout-radial)             | **External.** Arrange nodes in rings by graph distance from a focal node. | `{ type: RadialLayout, focusNode: '0', unitRadius: 68 }`              |
-| [`mds`](/en/docs/guides/layout-mds)                   | **External.** Approximate graph distances in two dimensions.              | `{ type: MDSLayout, linkDistance: 80 }`                               |
-| [`indented`](/en/docs/guides/layout-indented)         | **External.** Arrange a tree as an indented list.                         | `{ type: IndentedLayout, indent: 80, rowHeight: 40 }`                 |
-| [`mindmap`](/en/docs/guides/layout-mindmap)           | **External.** Arrange a tree as mind map branches.                        | `{ type: MindmapLayout, levelGap: 120, nodeGap: 30 }`                 |
-| [`fishbone`](/en/docs/guides/layout-fishbone)         | **External.** Arrange categories and items along a fishbone spine.        | `{ type: FishboneLayout, categoryGap: 180 }`                          |
-| [`random`](/en/docs/guides/layout-random)             | **External.** Scatter nodes randomly within an area.                      | `{ type: RandomLayout, width: 800, height: 600, center: [400, 300] }` |
+| Type                                                      | Description                                                               | Example configuration                                                                            |
+| --------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| [`force`](/en/docs/guides/layout-force)                   | Bring linked nodes closer while spacing nodes apart.                      | `{ type: 'force', linkDistance: 100 }`                                                           |
+| [`d3-force`](/en/docs/guides/layout-d3-force)             | Arrange a network with D3 force simulation.                               | `{ type: 'd3-force', linkDistance: 100 }`                                                        |
+| [`force-atlas2`](/en/docs/guides/layout-force-atlas2)     | Use force simulation to reveal network clusters.                          | `{ type: 'force-atlas2', kr: 12, kg: 0.5 }`                                                      |
+| [`fruchterman`](/en/docs/guides/layout-fruchterman)       | Spread nodes using attraction and repulsion.                              | `{ type: 'fruchterman', gravity: 4 }`                                                            |
+| [`grid`](/en/docs/guides/layout-grid)                     | **External.** Arrange nodes in rows and columns.                          | `{ type: GridLayout, cols: 3 }`                                                                  |
+| [`circular`](/en/docs/guides/layout-circular)             | **External.** Arrange nodes along a circle.                               | `{ type: CircularLayout, radius: 100 }`                                                          |
+| [`dagre`](/en/docs/guides/layout-dagre)                   | **External.** Arrange steps or dependencies in layers.                    | `{ type: DagreLayout, rankdir: 'LR', ranksep: 80 }`                                              |
+| [`concentric`](/en/docs/guides/layout-concentric)         | **External.** Arrange nodes in concentric rings by degree.                | `{ type: ConcentricLayout, sortBy: 'degree' }`                                                   |
+| [`radial`](/en/docs/guides/layout-radial)                 | **External.** Arrange nodes in rings by graph distance from a focal node. | `{ type: RadialLayout, focusNode: '0', unitRadius: 68 }`                                         |
+| [`mds`](/en/docs/guides/layout-mds)                       | **External.** Approximate graph distances in two dimensions.              | `{ type: MDSLayout, linkDistance: 80 }`                                                          |
+| [`indented`](/en/docs/guides/layout-indented)             | **External.** Arrange a tree as an indented list.                         | `{ type: IndentedLayout, indent: 80, rowHeight: 40 }`                                            |
+| [`mindmap`](/en/docs/guides/layout-mindmap)               | **External.** Arrange a tree as mind map branches.                        | `{ type: MindmapLayout, levelGap: 120, nodeGap: 30 }`                                            |
+| [`circle-packing`](/en/docs/guides/layout-circle-packing) | **External.** Nest circles by hierarchy and encode leaf weight as area.   | Compute centers and diameters with `CirclePackingLayout`, then pass them to Graph for rendering. |
+| [`fishbone`](/en/docs/guides/layout-fishbone)             | **External.** Arrange categories and items along a fishbone spine.        | `{ type: FishboneLayout, categoryGap: 180 }`                                                     |
+| [`random`](/en/docs/guides/layout-random)                 | **External.** Scatter nodes randomly within an area.                      | `{ type: RandomLayout, width: 800, height: 600, center: [400, 300] }`                            |
 
 Pass these configuration objects to `layout`. See [Common layout options](/en/docs/guides/layout) for more parameters and previews.
 
@@ -38,7 +39,7 @@ G6Lite bundles only four force-directed layouts for large-scale graph analysis: 
 With a G6Lite build that accepts layout classes, install `@antv/layout` directly in your app. Import the layout class and pass it as `layout.type`.
 
 ```bash
-npm install @antv/layout@^2.1.0
+npm install @antv/layout@2.1.1
 ```
 
 ```ts

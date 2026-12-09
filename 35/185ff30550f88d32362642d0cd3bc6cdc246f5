@@ -1,0 +1,24 @@
+site/content/docs/en/guides/layout-circle-packing.mdx
+  s_ade6a0bfa505b9::t_adf24513a9b6f1 20
+site/content/docs/zh/guides/layout-circle-packing.mdx
+  s_ade6a0bfa505b9::t_adf24513a9b6f1 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "35185ff30550f88d32362642d0cd3bc6cdc246f5",
+  "prompts": {},
+  "sessions": {
+    "s_ade6a0bfa505b9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2589f-3cf5-7731-8c3a-0fd9600fbdf7",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "gengsheng.wp <gengsheng.wp@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_adf24513a9b6f1": 9
+  }
+}

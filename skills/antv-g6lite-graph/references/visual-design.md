@@ -15,7 +15,7 @@ Keep the existing application's design language. For a standalone graph, choose 
 | --- | --- |
 | Small flow/dependency graph | Dagre left-to-right; labels on each node; directional edges; generous rank spacing |
 | Relationship network | Force layout; short external labels; hover emphasis and click details |
-| Mind map/tree | Register the tree layout; use hierarchy and branch colors; keep full labels readable inside rectangles |
+| Mind map/tree | Choose a [tree layout for your G6Lite version](layouts.md). Use hierarchy and branch colors and keep labels readable inside rectangles. |
 | Dense or large network | Reduce default labels; reveal relevant labels/details through supported configuration or application UI; provide search and focus |
 
 Start around 12–14 CSS pixels for ordinary labels and validate at the target viewport. Long names need sufficient node width, spacing, or supported `labelMaxWidth` settings; do not shrink every label until it becomes unreadable. Use `node.style.label` / `edge.style.label` instead of copying repository-only demo canvas helpers.

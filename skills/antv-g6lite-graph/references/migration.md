@@ -17,7 +17,7 @@ Requirements such as React/HTML node trees, multiple renderers, SSR, 3D, full an
 | Nodes/edges | Built-in circle/rect and supported edge paths, or a supported extension | Actual appearance, labels, hit areas |
 | Styles | G6Lite `node.style`, `edge.style`, state styles | Field names and callback signatures |
 | Arrows | Boolean `endArrow`/`startArrow` and numeric `arrowSize` | Render and drag after conversion |
-| Layout | A supported built-in or registered optional layout | Parameters, hierarchy, cancellation, Worker behavior |
+| Layout | A built-in layout, or an imported class on builds that support layout classes | Parameters, hierarchy, cancellation, Worker behavior |
 | Behaviors | G6Lite names and configuration shapes | Required defaults included in a replacement list |
 | Events | Typed node/edge/Combo/canvas payloads | IDs, coordinates, selection and drag payloads |
 | Data updates | `setData`, incremental mutation/state/position APIs | Camera and state retention policies |

@@ -1,0 +1,33 @@
+site/demos/circle-packing.ts
+  s_ade6a0bfa505b9::t_7c823c85058d75 29-32,49,69-80,83-86,89-134,140,142-148
+  s_ade6a0bfa505b9::t_46834b80e0b4f0 5-7,10-11
+site/content/docs/zh/guides/layout-circle-packing.mdx
+  s_ade6a0bfa505b9::t_7c823c85058d75 86-88
+site/content/docs/en/guides/layout-circle-packing.mdx
+  s_ade6a0bfa505b9::t_7c823c85058d75 86-88
+site/src/lib/site-examples.ts
+  s_ade6a0bfa505b9::t_7c823c85058d75 808-809
+site/maintenance/examples/e25.json
+  s_ade6a0bfa505b9::t_a676f660b8fccb 13-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7c87cd71362e8d90209e0dd2e2dfca711cfe7674",
+  "prompts": {},
+  "sessions": {
+    "s_ade6a0bfa505b9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2589f-3cf5-7731-8c3a-0fd9600fbdf7",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "gengsheng.wp <gengsheng.wp@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_46834b80e0b4f0": 10,
+    "t_7c823c85058d75": 10,
+    "t_a676f660b8fccb": 10
+  }
+}

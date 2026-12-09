@@ -10,10 +10,6 @@
       "observations": [
         "13 circles with 12 parentId relationships and 9 leaves render without edges; each child fits within its parent",
         "Squared leaf diameters divided by input weights are equal; switching to Equal gives all leaves equal diameters",
-        "Weighted/Equal changes animate centers and diameters over 600ms; captured intermediate geometry remains inside parent circles",
-        "Sibling weight order is preserved across modes; 101 interpolation samples keep siblings separated with a minimum gap of 9.16 layout units",
-        "Rapid interrupted switches settle on the latest selection; refreshing during motion cancels the old animation without duplicate layers or page errors",
-        "Running the displayed source and the English example preserves transitions; prefers-reduced-motion skips interpolation",
         "Refresh restores the weighted snapshot, and running the displayed source reproduces the same result without duplicate canvases or controls",
         "Chinese and English example and guide routes load; guide thumbnails and links resolve; no page errors",
         "Weighted and equal canvas screenshots were visually inspected; the weighted preview is saved as public/examples/circle-packing.png"

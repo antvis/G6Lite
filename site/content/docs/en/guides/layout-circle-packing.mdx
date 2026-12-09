@@ -83,8 +83,6 @@ Nonpositive and nonfinite weights count as `0`. When no leaf has positive weight
 
 ![Nested circles for three departments and nine activities](/examples/circle-packing.png)
 
-[Open the circle packing example](/en/docs/examples/circle-packing) and switch between **Weighted** and **Equal** areas. Circle centers and sizes transition smoothly over approximately 600ms. Switching again continues from the current view. The example applies changes immediately when the system requests reduced motion.
-
-Call `graph.setLayout(...)` followed by `await graph.layout()` to compute the new layout. The example uses `requestAnimationFrame`, `graph.updateNodePositions()`, and `graph.updateNodeData()` to interpolate positions and displayed diameters, then calls `graph.fitView()` to fit the result.
+[Open the circle packing example](/en/docs/examples/circle-packing) and switch between **Weighted** and **Equal** areas. To update a layout, call `graph.setLayout(...)` followed by `await graph.layout()`. Both sizes and positions update. Call `graph.fitView()` afterward to fit the result.
 
 [Layout overview](/en/docs/guides/layout-overview) · [Common layout options](/en/docs/guides/layout) · [Layout reference](/en/docs/api/options#options-layout)

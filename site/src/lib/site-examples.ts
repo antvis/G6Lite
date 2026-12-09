@@ -805,8 +805,8 @@ const exampleDefinitions: readonly SiteExampleDefinition[] = [
       en: 'Show organizational hierarchy with nested circles and encode leaf weights as area.',
     },
     interaction: {
-      zh: '切换权重与等权面积，观察圆心和大小的平滑过渡；缩放、拖拽或适应画布查看完整层级。',
-      en: 'Switch between weighted and equal areas to animate circle positions and sizes, then zoom, pan, or fit the hierarchy.',
+      zh: '切换权重与等权面积，比较圆的大小；缩放、拖拽或适应画布查看完整层级。',
+      en: 'Switch between weighted and equal areas, then zoom, pan, or fit the hierarchy.',
     },
     dataDescription: {
       zh: '虚构公司的 3 个部门、9 项业务和 1 个根节点，共 13 个圆；父子关系由 parentId 定义，无连线。',

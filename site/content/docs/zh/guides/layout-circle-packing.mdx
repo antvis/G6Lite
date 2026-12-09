@@ -83,8 +83,6 @@ graph.fitView({ padding: 32 });
 
 ![三个部门和九项业务的嵌套圆](/examples/circle-packing.png)
 
-[打开圆形打包图示例](/docs/examples/circle-packing)，切换「权重 / Weighted」和「等权 / Equal」比较面积编码。示例会用约 600ms 的平滑过渡同步移动圆心、缩放圆；连续切换会从当前画面继续，系统开启“减少动态效果”时直接显示结果。
-
-切换时先 `graph.setLayout(...)`，再 `await graph.layout()` 获取新布局。示例通过 `requestAnimationFrame`、`graph.updateNodePositions()` 和 `graph.updateNodeData()` 逐帧更新位置和显示直径，完成后用 `graph.fitView()` 适配画布。
+[打开圆形打包图示例](/docs/examples/circle-packing)，切换「权重 / Weighted」和「等权 / Equal」比较面积编码。切换时先 `graph.setLayout(...)`，再 `await graph.layout()`，尺寸和坐标会一起更新，最后可用 `graph.fitView()` 适配画布。
 
 [布局总览](/docs/guides/layout-overview) · [布局通用配置项](/docs/guides/layout) · [布局配置参考](/docs/api/options#options-layout)

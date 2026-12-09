@@ -1,0 +1,14 @@
+tests/unit/site/circlePacking.test.ts
+  h_bc34e7226ccce5 5-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e1d1e394d7d8e96396ebee720eb081f75bba613d",
+  "prompts": {},
+  "humans": {
+    "h_bc34e7226ccce5": {
+      "author": "gengsheng.wp <gengsheng.wp@antgroup.com>"
+    }
+  }
+}

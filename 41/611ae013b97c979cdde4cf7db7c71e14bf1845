@@ -1,0 +1,62 @@
+site/content/docs/zh/getting-started/quick-start.mdx
+  s_ade6a0bfa505b9::t_31a81e20a9b852 23,28,33,113,131,191,195
+site/content/docs/zh/compatibility/g6-v5-migration.mdx
+  s_ade6a0bfa505b9::t_31a81e20a9b852 15,72
+site/content/docs/en/compatibility/g6-v5-migration.mdx
+  s_ade6a0bfa505b9::t_31a81e20a9b852 15,74
+site/content/docs/zh/compatibility/browser.mdx
+  s_ade6a0bfa505b9::t_31a81e20a9b852 46
+skills/antv-g6lite-graph/SKILL.md
+  s_ade6a0bfa505b9::t_31a81e20a9b852 28,43
+site/src/components/example-stackblitz.tsx
+  s_ade6a0bfa505b9::t_31a81e20a9b852 6
+skills/antv-g6lite-graph/references/layouts.md
+  s_ade6a0bfa505b9::t_31a81e20a9b852 5,60
+README.zh-CN.md
+  s_ade6a0bfa505b9::t_31a81e20a9b852 14,40,88,92
+site/content/docs/en/api/options.mdx
+  s_ade6a0bfa505b9::t_31a81e20a9b852 432
+README.md
+  s_ade6a0bfa505b9::t_31a81e20a9b852 14,40,88,92
+site/content/docs/zh/compatibility/troubleshooting.mdx
+  s_ade6a0bfa505b9::t_31a81e20a9b852 78,88
+site/content/docs/zh/guides/layout-overview.mdx
+  s_ade6a0bfa505b9::t_31a81e20a9b852 36,40
+package.json
+  s_ade6a0bfa505b9::t_caeb1411956122 3
+site/content/docs/en/compatibility/troubleshooting.mdx
+  s_ade6a0bfa505b9::t_31a81e20a9b852 78,88
+site/content/docs/zh/api/options.mdx
+  s_ade6a0bfa505b9::t_31a81e20a9b852 432
+site/content/docs/en/compatibility/browser.mdx
+  s_ade6a0bfa505b9::t_31a81e20a9b852 48
+site/content/docs/en/getting-started/quick-start.mdx
+  s_ade6a0bfa505b9::t_31a81e20a9b852 23,28,33,113,131,191,195
+CHANGELOG.md
+  s_ade6a0bfa505b9::t_028824999ba767 1-47
+skills/antv-g6lite-graph/references/templates/react-graph.tsx
+  s_ade6a0bfa505b9::t_31a81e20a9b852 20-21
+site/content/docs/en/guides/layout-overview.mdx
+  s_ade6a0bfa505b9::t_31a81e20a9b852 36,40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "41611ae013b97c979cdde4cf7db7c71e14bf1845",
+  "prompts": {},
+  "sessions": {
+    "s_ade6a0bfa505b9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2589f-3cf5-7731-8c3a-0fd9600fbdf7",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "gengsheng.wp <gengsheng.wp@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_028824999ba767": 20,
+    "t_31a81e20a9b852": 20,
+    "t_caeb1411956122": 20
+  }
+}

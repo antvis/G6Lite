@@ -795,6 +795,30 @@ const exampleDefinitions: readonly SiteExampleDefinition[] = [
     ],
   },
   {
+    id: 'circle-packing',
+    file: 'circle-packing.ts',
+    category: 'layouts',
+    group: { zh: '层级与占比', en: 'Hierarchy and proportions' },
+    title: { zh: '圆形打包图', en: 'Circle packing' },
+    description: {
+      zh: '用嵌套圆展示组织层级，以叶节点面积表达业务权重。',
+      en: 'Show organizational hierarchy with nested circles and encode leaf weights as area.',
+    },
+    interaction: {
+      zh: '切换权重与等权面积，比较圆的大小；缩放、拖拽或适应画布查看完整层级。',
+      en: 'Switch between weighted and equal areas, then zoom, pan, or fit the hierarchy.',
+    },
+    dataDescription: {
+      zh: '虚构公司的 3 个部门、9 项业务和 1 个根节点，共 13 个圆；父子关系由 parentId 定义，无连线。',
+      en: 'A fictional company with 3 departments, 9 activities, and 1 root: 13 circles linked by parentId, without edges.',
+    },
+    tags: ['circle-packing', 'parentId', 'node.circle', 'node.size'],
+    metrics: [
+      { label: { zh: '圆', en: 'Circles' }, value: '13' },
+      { label: { zh: '叶节点', en: 'Leaves' }, value: '9' },
+    ],
+  },
+  {
     id: 'fishbone',
     file: 'fishbone.ts',
     category: 'layouts',

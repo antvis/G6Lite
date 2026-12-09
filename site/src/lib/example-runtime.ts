@@ -46,6 +46,7 @@ const loaders: Record<string, () => Promise<SiteExampleModule>> = {
   relationship: () => import('../../demos/relationship.ts'),
   'org-chart': () => import('../../demos/org-chart.ts'),
   mindmap: () => import('../../demos/mindmap.ts'),
+  'circle-packing': () => import('../../demos/circle-packing.ts'),
   fishbone: () => import('../../demos/fishbone.ts'),
   tooltip: () => import('../../demos/tooltip.ts'),
   hover: () => import('../../demos/hover.ts'),

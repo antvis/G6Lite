@@ -1,0 +1,25 @@
+{
+  "recorded": "2026-12-09",
+  "batch": "E25",
+  "method": "Playwright with headless Google Chrome against localhost:3011; visible controls, rendered JSON data tab, and inspected canvas screenshots",
+  "status": "passed",
+  "cases": [
+    {
+      "id": "circle-packing",
+      "file": "circle-packing.ts",
+      "observations": [
+        "13 circles with 12 parentId relationships and 9 leaves render without edges; each child fits within its parent",
+        "Squared leaf diameters divided by input weights are equal; switching to Equal gives all leaves equal diameters",
+        "Refresh restores the weighted snapshot, and running the displayed source reproduces the same result without duplicate canvases or controls",
+        "Chinese and English example and guide routes load; guide thumbnails and links resolve; no page errors",
+        "Weighted and equal canvas screenshots were visually inspected; the weighted preview is saved as public/examples/circle-packing.png"
+      ],
+      "runtime": "passed",
+      "refresh": "passed",
+      "bilingualMetadataAndLinks": "present; static export and link checks use the existing whole-site validation scripts"
+    }
+  ],
+  "fixes": [
+    "Preserve computed layout size and parentId through layout merging, DataModel, renderer views, and exported snapshots"
+  ]
+}

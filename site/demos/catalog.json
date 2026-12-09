@@ -1086,6 +1086,19 @@
     }
   },
   {
+    "id": "circle-packing",
+    "file": "circle-packing.ts",
+    "title": "圆形打包图",
+    "description": "以嵌套圆展示层级，并切换叶节点的权重面积与等权面积。",
+    "category": "layout",
+    "docsGroup": "layout",
+    "kind": "functional",
+    "audiences": ["playground", "site"],
+    "coverage": ["layout.circle-packing", "node.size", "data.parentId"],
+    "releaseCheck": "visual",
+    "capture": { "mode": "visual", "settleMs": 700, "deviceScaleFactor": 2 }
+  },
+  {
     "id": "layout-worker-cancel",
     "file": "layout-worker-cancel.ts",
     "title": "Worker 布局与取消",

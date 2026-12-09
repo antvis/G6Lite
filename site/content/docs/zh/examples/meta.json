@@ -38,6 +38,7 @@
     "queries-and-states",
     "viewport-controls",
     "layout-gallery",
+    "circle-packing",
     "selection-behaviors",
     "drag-edge",
     "search-focus",

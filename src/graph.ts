@@ -38,6 +38,7 @@ import type {
   ElementState,
   FitViewOptions,
   GraphData,
+  GraphNode,
   GraphEventMap,
   GraphOptions,
   InternalCombo,
@@ -408,7 +409,7 @@ export class Graph {
    * Add a single node. Triggers partial process on next frame.
    * The node must have a unique id and x,y coordinates.
    */
-  addNode(node: { id: string; x: number; y: number; data?: Record<string, unknown> }): void {
+  addNode(node: GraphNode & { x: number; y: number }): void {
     const runtime = this.getRuntime();
     if (!runtime) return;
     runtime.dataModel.addNode(node);
@@ -420,9 +421,7 @@ export class Graph {
    * Add multiple nodes in one batch. More efficient than calling addNode repeatedly
    * because it triggers a single render.
    */
-  addNodes(
-    nodes: Array<{ id: string; x: number; y: number; data?: Record<string, unknown> }>,
-  ): void {
+  addNodes(nodes: Array<GraphNode & { x: number; y: number }>): void {
     const runtime = this.getRuntime();
     if (!runtime) return;
     runtime.dataModel.addNodes(nodes);

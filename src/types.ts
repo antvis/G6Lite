@@ -19,6 +19,10 @@ export interface GraphNode {
   fy?: number;
   states?: NodeState[];
   comboId?: string;
+  /** Parent node used by hierarchical layouts such as circle packing. */
+  parentId?: string | null;
+  /** Size computed by a layout; map it to node.style.size to render it. */
+  size?: number | number[];
 }
 
 /** Extended payload attached to an edge. */
@@ -294,6 +298,8 @@ export interface GraphEdge {
 export interface NodeModel {
   readonly id: string;
   readonly name?: string;
+  readonly parentId?: string | null;
+  readonly size?: number | readonly number[];
   readonly x: number;
   readonly y: number;
   readonly data?: Readonly<Record<string, unknown>>;
@@ -594,7 +600,13 @@ export interface LayoutInstance {
   execute: (data: GraphData) => Promise<void>;
   forEachNode: (
     fn: (
-      node: { id: string | number; x: number; y: number; data?: Record<string, unknown> },
+      node: {
+        id: string | number;
+        x: number;
+        y: number;
+        size?: number | number[];
+        data?: Record<string, unknown>;
+      },
       index?: number,
     ) => void,
   ) => void;

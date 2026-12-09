@@ -22,6 +22,8 @@ import type {
 export interface InternalNode {
   id: string;
   name?: string;
+  parentId?: string | null;
+  size?: number | number[];
   x: number;
   y: number;
   data?: Record<string, unknown>;
@@ -110,6 +112,8 @@ export class DataModel {
   addNode(node: {
     id: string;
     name?: string;
+    parentId?: string | null;
+    size?: number | number[];
     x: number;
     y: number;
     data?: Record<string, unknown>;
@@ -119,6 +123,8 @@ export class DataModel {
     this._nodes.push({
       id: node.id,
       name: node.name,
+      parentId: node.parentId,
+      size: node.size,
       x: node.x,
       y: node.y,
       data: node.data, // Direct reference, no copy
@@ -132,6 +138,8 @@ export class DataModel {
     nodes: Array<{
       id: string;
       name?: string;
+      parentId?: string | null;
+      size?: number | number[];
       x: number;
       y: number;
       data?: Record<string, unknown>;
@@ -144,6 +152,8 @@ export class DataModel {
       this._nodes.push({
         id: node.id,
         name: node.name,
+        parentId: node.parentId,
+        size: node.size,
         x: node.x,
         y: node.y,
         data: node.data, // Direct reference, no copy
@@ -584,6 +594,8 @@ export class DataModel {
     nodes: Array<{
       id: string;
       name?: string;
+      parentId?: string | null;
+      size?: number | number[];
       x: number;
       y: number;
       data?: Record<string, unknown>;
@@ -616,6 +628,8 @@ export class DataModel {
       this._nodes.push({
         id: n.id,
         name: n.name,
+        parentId: n.parentId,
+        size: n.size,
         x: n.x,
         y: n.y,
         data: n.data, // Direct reference
@@ -764,6 +778,8 @@ export class DataModel {
   toLayoutNodes(): Array<{
     id: string;
     name?: string;
+    parentId?: string | null;
+    size?: number | number[];
     x: number;
     y: number;
     data?: Record<string, unknown>;
@@ -772,6 +788,8 @@ export class DataModel {
     return this._nodes.map((n) => ({
       id: n.id,
       name: n.name,
+      parentId: n.parentId,
+      size: n.size,
       x: n.x,
       y: n.y,
       data: n.data,
@@ -806,6 +824,8 @@ export class DataModel {
       const states = this.toExportNodeStates(n.id, n.states);
       const comboId = this._nodeToCombo.get(n.id);
       if (n.name !== undefined) node.name = n.name;
+      if (n.parentId !== undefined) node.parentId = n.parentId;
+      if (n.size !== undefined) node.size = Array.isArray(n.size) ? [...n.size] : n.size;
       if (n.data !== undefined) node.data = { ...n.data };
       if (states.length > 0) node.states = states;
       if (comboId !== undefined) node.comboId = comboId;

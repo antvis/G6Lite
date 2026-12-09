@@ -73,7 +73,7 @@
   },
   "dependencies": {
     "@antv/event-emitter": "^0.1.3",
-    "@antv/layout": "^2.1.0",
+    "@antv/layout": "2.1.1",
     "regl": "^2.1.1"
   },
   "engines": {

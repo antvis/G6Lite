@@ -74,6 +74,8 @@ Use **Layout** to compare Grid, Circular, and Dagre on the same data. The code s
 
 Set parent-child relationships in `edges`, with the parent as `source` and the child as `target`. Compare mind map, indented, and fishbone layouts in the [tree layout example](/en/docs/guides/layout-trees#configuration-and-example).
 
+[Circle Packing](/en/docs/guides/layout-circle-packing) defines hierarchy through each node's `parentId` and outputs circle centers and diameters (`size`). It does not depend on edges. Map `node.size` to `node.style.size` to display nested circles and leaf weights.
+
 ### Tree layouts [#functional-tree-layouts]
 
 Use a connected tree with one root and no cycles.
@@ -188,3 +190,4 @@ Check roots, edge direction, and connectivity. mindmap uses levelGap/nodeGap, no
 - [Organization chart](/en/docs/examples/org-chart)
 - [Mind map](/en/docs/examples/mindmap)
 - [Fishbone diagram](/en/docs/examples/fishbone)
+- [Circle packing](/en/docs/examples/circle-packing)

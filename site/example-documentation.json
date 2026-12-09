@@ -63,6 +63,10 @@
       },
       "href": "/docs/guides/layout"
     },
+    "circlePacking": {
+      "title": { "zh": "圆形打包布局", "en": "Circle packing layout" },
+      "href": "/docs/guides/layout-circle-packing"
+    },
     "layoutApi": {
       "title": {
         "zh": "布局参考",
@@ -269,6 +273,7 @@
       "layout",
       "layoutApi"
     ],
+    "circle-packing": ["circlePacking", "layoutApi"],
     "flowchart": [
       "layout",
       "layoutApi"

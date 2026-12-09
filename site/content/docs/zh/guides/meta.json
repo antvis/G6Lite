@@ -25,6 +25,7 @@
     "layout-concentric",
     "layout-indented",
     "layout-mindmap",
+    "layout-circle-packing",
     "layout-fishbone",
     "layout-radial",
     "layout-mds",

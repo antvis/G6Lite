@@ -38,6 +38,8 @@ import { NodeDocExample } from '@/components/node-doc-example';
 | `fx` | `number` | 否 | 不固定横坐标 | 布局计算完成后，将节点的横坐标设为此值。 |
 | `fy` | `number` | 否 | 不固定纵坐标 | 布局计算完成后，将节点的纵坐标设为此值。 |
 | `comboId` | `string` | 否 | 不属于分组 | 所属 Combo 的 ID，需引用 `combos` 中已声明的分组。 |
+| `parentId` | `string \| null` | 否 | 无父节点 | 用于[圆形打包布局](/docs/guides/layout-circle-packing)等层级布局，与 Combo 分组独立。 |
+| `size` | `number \| number[]` | 否 | — | 布局输出的尺寸；圆形打包输出直径，通过 `node.style.size` 回调读取并绘制。 |
 | `states` | `NodeState[]` | 否 | `[]` | 节点的初始状态，例如 `['selected']`。通过 `node.stateStyles` 配置对应外观。 |
 
 ### 边数据（GraphEdge） [#graphedge]

@@ -20,17 +20,17 @@ import { QuickStartExample } from '@/components/quick-start-example';
 
 ```bash
 # npm
-npm install @antv/g6-lite@0.1.0
+npm install @antv/g6-lite@0.1.1
 ```
 
 ```bash
 # pnpm
-pnpm add @antv/g6-lite@0.1.0
+pnpm add @antv/g6-lite@0.1.1
 ```
 
 ```bash
 # Yarn
-yarn add @antv/g6-lite@0.1.0
+yarn add @antv/g6-lite@0.1.1
 ```
 
 </div>
@@ -110,7 +110,7 @@ try {
 ESM CDN 通过模块脚本导入 `Graph`，并加载所选布局。使用普通 `<script>` 标签时，见下方的 [UMD 接入](#cdn-umd)。
 
 ```js
-import { Graph } from 'https://esm.sh/@antv/g6-lite@0.1.0?bundle';
+import { Graph } from 'https://esm.sh/@antv/g6-lite@0.1.1?bundle';
 ```
 
 ### 创建关系图
@@ -128,7 +128,7 @@ import { Graph } from 'https://esm.sh/@antv/g6-lite@0.1.0?bundle';
   <body>
     <div id="container" style="height: 360px"></div>
     <script type="module">
-      import { Graph } from 'https://esm.sh/@antv/g6-lite@0.1.0?bundle';
+      import { Graph } from 'https://esm.sh/@antv/g6-lite@0.1.1?bundle';
 
       const data = {
         nodes: [
@@ -188,11 +188,11 @@ import { Graph } from 'https://esm.sh/@antv/g6-lite@0.1.0?bundle';
 
 ### 使用 UMD 脚本 [#cdn-umd]
 
-UMD 主脚本包含运行依赖和内置布局，加载后通过 `G6Lite.Graph` 创建图。下面的 `0.1.0` 示例用内置的 `force` 绘制两个节点和一条边：
+UMD 主脚本包含运行依赖和内置布局，加载后通过 `G6Lite.Graph` 创建图。下面的 `0.1.1` 示例用内置的 `force` 绘制两个节点和一条边：
 
 ```html
 <div id="container" style="width: 100%; height: 360px"></div>
-<script src="https://cdn.jsdelivr.net/npm/@antv/g6-lite@0.1.0/dist/g6-lite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@antv/g6-lite@0.1.1/dist/g6-lite.min.js"></script>
 <script>
   const graph = new G6Lite.Graph({
     container: '#container',

@@ -3,7 +3,7 @@ const packageJson = JSON.stringify({
   private: true,
   type: 'module',
   scripts: { dev: 'vite --host', build: 'vite build' },
-  dependencies: { '@antv/g6-lite': '0.1.0', 'lil-gui': '^0.21.0' },
+  dependencies: { '@antv/g6-lite': '0.1.1', '@antv/layout': '^2.1.1', 'lil-gui': '^0.21.0' },
   devDependencies: { vite: '5.4.21' },
 }, null, 2);
 

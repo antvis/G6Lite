@@ -1,0 +1,62 @@
+tests/unit/site/circlePacking.test.ts
+  s_ade6a0bfa505b9::t_50752ac3f844a5 1-2,4,6-15,19-22,25-27,29-30,34-42,45-51
+  s_ade6a0bfa505b9::t_19eec5acbd651a 16-18
+site/content/docs/en/guides/layout-circle-packing.mdx
+  s_ade6a0bfa505b9::t_9f5f54d68bd3de 29,93-94
+  s_ade6a0bfa505b9::t_7e6953fe87eb43 10,23,26-28,30-56,59,63-64,67,78,82,92,96,102
+site/content/docs/en/guides/layout.mdx
+  s_ade6a0bfa505b9::t_50752ac3f844a5 77
+src/types.ts
+  s_ade6a0bfa505b9::t_eaa3c0181253aa 597
+site/maintenance/examples/e25.json
+  s_ade6a0bfa505b9::t_50752ac3f844a5 23
+site/content/docs/zh/guides/layout.mdx
+  s_ade6a0bfa505b9::t_50752ac3f844a5 77
+package.json
+  s_ade6a0bfa505b9::t_cc3ebeffc67641 76
+site/content/docs/zh/guides/layout-circle-packing.mdx
+  s_ade6a0bfa505b9::t_7e6953fe87eb43 10,23,26-28,30-56,59,63-64,67,78,82,92,96,102
+  s_ade6a0bfa505b9::t_9f5f54d68bd3de 29,93-94
+site/demos/circle-packing.ts
+  s_ade6a0bfa505b9::t_04108493fa975b 42-45
+  s_ade6a0bfa505b9::t_cc3ebeffc67641 1,14,28,31,33,35-41,46-48,50-52,56,60,82-86,96
+  s_ade6a0bfa505b9::t_7e6953fe87eb43 27
+  s_ade6a0bfa505b9::t_9f5f54d68bd3de 16
+site/content/docs/zh/guides/layout-overview.mdx
+  s_ade6a0bfa505b9::t_50752ac3f844a5 28
+skills/antv-g6lite-graph/references/layouts.md
+  s_ade6a0bfa505b9::t_50752ac3f844a5 19
+vitest.config.ts
+  s_ade6a0bfa505b9::t_04108493fa975b 8
+src/graph.ts
+  s_ade6a0bfa505b9::t_eaa3c0181253aa 411,423-425
+src/layout/libraryLayout.ts
+  s_ade6a0bfa505b9::t_eaa3c0181253aa 64-65,72,78-79
+site/content/docs/en/guides/layout-overview.mdx
+  s_ade6a0bfa505b9::t_50752ac3f844a5 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "803d7a90bd91ecd25986e89f0fd3dbdd04dfcfd5",
+  "prompts": {},
+  "sessions": {
+    "s_ade6a0bfa505b9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2589f-3cf5-7731-8c3a-0fd9600fbdf7",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "gengsheng.wp <gengsheng.wp@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_04108493fa975b": 11,
+    "t_19eec5acbd651a": 11,
+    "t_50752ac3f844a5": 11,
+    "t_7e6953fe87eb43": 11,
+    "t_9f5f54d68bd3de": 11,
+    "t_cc3ebeffc67641": 11,
+    "t_eaa3c0181253aa": 11
+  }
+}

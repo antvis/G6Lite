@@ -1,0 +1,109 @@
+tests/unit/layout/circlePacking.test.ts
+  s_ade6a0bfa505b9::t_fd9ef5b46bac7b 56-57
+  s_ade6a0bfa505b9::t_5866e9d2cfa7ee 1-3,7-22,28-41,45,49-52,60,62-70,78-79
+  s_ade6a0bfa505b9::t_13e5ade807cf14 4-6,53-55,58-59,61
+  s_ade6a0bfa505b9::t_358bbd51f7d4ba 23-27,42-44,46-48,71-77
+site/src/lib/site-examples.ts
+  s_ade6a0bfa505b9::t_5866e9d2cfa7ee 798-820
+  s_ade6a0bfa505b9::t_9079437796957b 797
+site/content/docs/zh/guides/meta.json
+  s_ade6a0bfa505b9::t_d4a2eac5821dd5 28
+src/dataModel.ts
+  s_ade6a0bfa505b9::t_13e5ade807cf14 25-26,115-116,126-127,141-142,155-156,597-598,631-632,781-782,791-792,827-828
+site/content/docs/en/guides/layout-circle-packing.mdx
+  s_ade6a0bfa505b9::t_09a14beb3c7047 1-79,81-84
+  s_ade6a0bfa505b9::t_42fca578772efb 80
+site/content/docs/zh/guides/layout.mdx
+  s_ade6a0bfa505b9::t_09a14beb3c7047 77-78,187
+site/content/docs/zh/api/options.mdx
+  s_ade6a0bfa505b9::t_50f3809c829965 94-95
+src/types.ts
+  s_ade6a0bfa505b9::t_f6ae1f2a4a5c9d 301-302
+  s_ade6a0bfa505b9::t_5866e9d2cfa7ee 22-25,603-609
+skills/antv-g6lite-graph/references/templates/react-graph.tsx
+  s_ade6a0bfa505b9::t_50f3809c829965 20
+src/layout/libraryLayout.ts
+  s_ade6a0bfa505b9::t_5866e9d2cfa7ee 70,73-79,84,86-87
+  s_ade6a0bfa505b9::t_358bbd51f7d4ba 64-65
+site/content/docs/en/api/options.mdx
+  s_ade6a0bfa505b9::t_50f3809c829965 94-95
+site/content/docs/en/guides/data.mdx
+  s_ade6a0bfa505b9::t_50f3809c829965 41-42
+site/scripts/check-example-audit.mjs
+  s_ade6a0bfa505b9::t_211c6876a639e9 12,21
+src/graph.ts
+  s_ade6a0bfa505b9::t_fd9ef5b46bac7b 424
+  s_ade6a0bfa505b9::t_8b940885b75619 41
+  s_ade6a0bfa505b9::t_13e5ade807cf14 412
+site/maintenance/examples/plan.json
+  s_ade6a0bfa505b9::t_211c6876a639e9 4,6-9,148-154
+package.json
+  s_ade6a0bfa505b9::t_95d86d390cbb15 76
+site/content/docs/en/guides/layout-overview.mdx
+  s_ade6a0bfa505b9::t_09a14beb3c7047 28,43
+site/maintenance/examples/e25.json
+  s_ade6a0bfa505b9::t_42fca578772efb 1-25
+site/content/docs/en/examples/circle-packing.mdx
+  s_ade6a0bfa505b9::t_09a14beb3c7047 1-9
+skills/antv-g6lite-graph/references/layouts.md
+  s_ade6a0bfa505b9::t_50f3809c829965 5,19,65
+site/content/docs/zh/guides/layout-circle-packing.mdx
+  s_ade6a0bfa505b9::t_42fca578772efb 80
+  s_ade6a0bfa505b9::t_09a14beb3c7047 1-79,81-84
+site/demos/catalog.json
+  s_ade6a0bfa505b9::t_5866e9d2cfa7ee 1089-1100
+  s_ade6a0bfa505b9::t_28990868b4a652 1088
+site/src/lib/example-runtime.ts
+  s_ade6a0bfa505b9::t_5866e9d2cfa7ee 49
+site/docs-navigation.json
+  s_ade6a0bfa505b9::t_5866e9d2cfa7ee 137
+site/content/docs/en/examples/meta.json
+  s_ade6a0bfa505b9::t_d4a2eac5821dd5 41
+site/content/docs/zh/examples/circle-packing.mdx
+  s_ade6a0bfa505b9::t_09a14beb3c7047 1-9
+site/content/docs/zh/examples/meta.json
+  s_ade6a0bfa505b9::t_d4a2eac5821dd5 41
+site/demos/circle-packing.ts
+  s_ade6a0bfa505b9::t_5866e9d2cfa7ee 1-79
+site/example-documentation.json
+  s_ade6a0bfa505b9::t_5866e9d2cfa7ee 66-69,276
+site/content/docs/zh/guides/data.mdx
+  s_ade6a0bfa505b9::t_50f3809c829965 41-42
+site/content/docs/en/guides/layout.mdx
+  s_ade6a0bfa505b9::t_09a14beb3c7047 77-78,193
+site/content/docs/en/guides/meta.json
+  s_ade6a0bfa505b9::t_d4a2eac5821dd5 28
+site/content/docs/zh/guides/layout-overview.mdx
+  s_ade6a0bfa505b9::t_09a14beb3c7047 28,43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7add468db8166bfaef56e617ee9cb504ac080dbe",
+  "prompts": {},
+  "sessions": {
+    "s_ade6a0bfa505b9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2589f-3cf5-7731-8c3a-0fd9600fbdf7",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "gengsheng.wp <gengsheng.wp@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_09a14beb3c7047": 1,
+    "t_13e5ade807cf14": 1,
+    "t_211c6876a639e9": 1,
+    "t_358bbd51f7d4ba": 1,
+    "t_42fca578772efb": 1,
+    "t_50f3809c829965": 1,
+    "t_5866e9d2cfa7ee": 1,
+    "t_8b940885b75619": 1,
+    "t_95d86d390cbb15": 1,
+    "t_d4a2eac5821dd5": 1,
+    "t_f4548ddf37dfaf": 1,
+    "t_f6ae1f2a4a5c9d": 1,
+    "t_fd9ef5b46bac7b": 1
+  }
+}

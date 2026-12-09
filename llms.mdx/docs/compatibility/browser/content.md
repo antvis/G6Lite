@@ -42,7 +42,7 @@ ESM 包通过模块 Worker URL 加载布局资源。验证部署子路径、Work
 
 ## 模块、SSR 与资源 [#模块ssr-与资源]
 
-`0.1.0` 提供 ESM、UMD 和类型声明。CommonJS 应用可在客户端异步调用 `await import('@antv/g6-lite')`。Graph 在浏览器端出图。框架接入见 [React](/docs/getting-started/react)和 [Vue](/docs/getting-started/vue)，普通脚本接入见 [UMD 示例](/docs/getting-started/quick-start#cdn-umd)。
+`0.1.1` 提供 ESM、UMD 和类型声明。CommonJS 应用可在客户端异步调用 `await import('@antv/g6-lite')`。Graph 在浏览器端出图。框架接入见 [React](/docs/getting-started/react)和 [Vue](/docs/getting-started/vue)，普通脚本接入见 [UMD 示例](/docs/getting-started/quick-start#cdn-umd)。
 
 React、Vue 等框架应在组件挂载到客户端后创建图。需求涉及任意 HTML 或 React 节点树、服务端出图或完整动画编排时，应先核对所需能力。Combo 的嵌套、折叠和运行时归组 API 仍标记为实验性，具体行为见 [Combo 配置](/docs/api/options#options-combo)。
 

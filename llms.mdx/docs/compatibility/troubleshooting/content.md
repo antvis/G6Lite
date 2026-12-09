@@ -74,7 +74,7 @@ Graph 不能在普通 Node.js / SSR 阶段出图。在客户端挂载后创建�
 
 ### 安装后某个字段不存在怎么办？ [#安装后某个字段不存在怎么办]
 
-先检查已安装的版本和包根类型，核对字段是否属于该版本的公开 API。`0.1.0` 提供 ESM、UMD 和类型声明；安装方式见[快速上手](/docs/getting-started/quick-start)，普通脚本接入见 [UMD 示例](/docs/getting-started/quick-start#cdn-umd)。
+先检查已安装的版本和包根类型，核对字段是否属于该版本的公开 API。`0.1.1` 提供 ESM、UMD 和类型声明；安装方式见[快速上手](/docs/getting-started/quick-start)，普通脚本接入见 [UMD 示例](/docs/getting-started/quick-start#cdn-umd)。
 
 ## 选型、功能与示例 [#选型功能与示例]
 
@@ -84,7 +84,7 @@ Graph 不能在普通 Node.js / SSR 阶段出图。在客户端挂载后创建�
 
 ### Combo 可以使用吗？ [#combo-可以使用吗]
 
-`0.1.0` 支持 Combo 分组。嵌套、折叠和运行时归组三类 API 仍标记为实验性，接入前请核对 [Combo 配置与限制](/docs/api/options#options-combo)。
+`0.1.1` 支持 Combo 分组。嵌套、折叠和运行时归组三类 API 仍标记为实验性，接入前请核对 [Combo 配置与限制](/docs/api/options#options-combo)。
 
 ### 示例能在线运行吗？ [#示例能在线运行吗]
 

@@ -32,11 +32,11 @@ Pass these configuration objects to `layout`. See [Common layout options](/en/do
 
 ## Built-in and external layouts [#builtin-and-external-layouts]
 
-The external layout class examples on this page require a G6Lite build that includes the layout refactor. The published `0.1.0` uses built-in string names such as `type: 'dagre'`. Optional layouts such as mind maps are imported from `@antv/g6-lite/layouts/*` and registered before use.
+The external layout class examples on this page require `@antv/g6-lite >= 0.1.1`. When upgrading from `0.1.0`, replace non-force string names such as `type: 'dagre'` with layout classes imported from `@antv/layout`. The `@antv/g6-lite/layouts/*` entries and `g6-lite-layouts.min.js` have been removed. Import optional layouts from `@antv/layout` as well; registration is no longer needed.
 
 G6Lite bundles only four force-directed layouts for large-scale graph analysis: `force`, `force-atlas2`, `d3-force`, and `fruchterman`. Use their string names directly.
 
-With a G6Lite build that accepts layout classes, install `@antv/layout` directly in your app. Import the layout class and pass it as `layout.type`.
+Install `@antv/layout` directly in your app. Import the layout class and pass it as `layout.type`.
 
 ```bash
 npm install @antv/layout@2.1.1

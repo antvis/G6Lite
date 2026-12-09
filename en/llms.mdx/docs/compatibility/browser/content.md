@@ -44,7 +44,7 @@ regl uses dynamic function compilation, which conflicts with strict CSP that pro
 
 ## Modules, SSR, and resources [#modules-ssr-and-resources]
 
-`0.1.0` provides ESM, UMD, and type declarations. CommonJS applications can use `await import('@antv/g6-lite')` in asynchronous client code. Graph renders in the browser. See [React](/en/docs/getting-started/react) and [Vue](/en/docs/getting-started/vue) for framework integration, or the [UMD example](/en/docs/getting-started/quick-start#cdn-umd) for script tags.
+`0.1.1` provides ESM, UMD, and type declarations. CommonJS applications can use `await import('@antv/g6-lite')` in asynchronous client code. Graph renders in the browser. See [React](/en/docs/getting-started/react) and [Vue](/en/docs/getting-started/vue) for framework integration, or the [UMD example](/en/docs/getting-started/quick-start#cdn-umd) for script tags.
 
 In React and Vue, create the graph after the component mounts on the client. Check the available APIs if you need arbitrary HTML or React node trees, server-side rendering, or full animation orchestration. Combo APIs for nesting, collapsing, and changing membership at runtime remain experimental; see [Combo configuration](/en/docs/api/options#options-combo) for their behavior.
 

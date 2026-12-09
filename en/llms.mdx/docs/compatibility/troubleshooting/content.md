@@ -74,7 +74,7 @@ Import values and types from the `@antv/g6-lite` package root and use the declar
 
 ### What if an installed package does not contain a field? [#what-if-an-installed-package-does-not-contain-a-field]
 
-Check the installed version and its root declarations to confirm that the field belongs to that version's public API. `0.1.0` provides ESM, UMD, and type declarations. See [Quick start](/en/docs/getting-started/quick-start) for installation and the [UMD example](/en/docs/getting-started/quick-start#cdn-umd) for script-tag integration.
+Check the installed version and its root declarations to confirm that the field belongs to that version's public API. `0.1.1` provides ESM, UMD, and type declarations. See [Quick start](/en/docs/getting-started/quick-start) for installation and the [UMD example](/en/docs/getting-started/quick-start#cdn-umd) for script-tag integration.
 
 ## Choosing features and finding examples [#choosing-features-and-finding-examples]
 
@@ -84,7 +84,7 @@ Compare required graphics, runtime, and interactions, then validate with your ow
 
 ### Can I use Combo? [#can-i-use-combo]
 
-`0.1.0` supports Combo groups. The APIs for nesting, collapsing, and changing membership at runtime remain experimental. Review [Combo configuration and limitations](/en/docs/api/options#options-combo) before using them.
+`0.1.1` supports Combo groups. The APIs for nesting, collapsing, and changing membership at runtime remain experimental. Review [Combo configuration and limitations](/en/docs/api/options#options-combo) before using them.
 
 ### Can examples run online? [#can-examples-run-online]
 

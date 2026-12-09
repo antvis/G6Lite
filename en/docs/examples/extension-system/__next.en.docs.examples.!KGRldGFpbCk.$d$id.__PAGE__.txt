@@ -1,5 +1,5 @@
 1:"$Sreact.fragment"
-3:I[266110,["/_next/static/chunks/3pnuutxh6vngh.js","/_next/static/chunks/0itbisld93ip-.js","/_next/static/chunks/1286m2qhphwhz.js","/_next/static/chunks/16mixjizstln5.js","/_next/static/chunks/3i_7_o5qedh-h.js","/_next/static/chunks/3c3ernesepv2c.js","/_next/static/chunks/1e2sbxo3bj-ra.js","/_next/static/chunks/1z6c1e0evxbwd.js","/_next/static/chunks/10y89rr8lu9vb.js","/_next/static/chunks/0a0n9f2-_rbp0.js","/_next/static/chunks/0l6dwbhfzph9w.js"],"ExampleDetailClient"]
+3:I[266110,["/_next/static/chunks/3pnuutxh6vngh.js","/_next/static/chunks/0itbisld93ip-.js","/_next/static/chunks/3qr1vpdkzy-m_.js","/_next/static/chunks/16mixjizstln5.js","/_next/static/chunks/3i_7_o5qedh-h.js","/_next/static/chunks/0ocl1iao-pfh7.js","/_next/static/chunks/1e2sbxo3bj-ra.js","/_next/static/chunks/1z6c1e0evxbwd.js","/_next/static/chunks/10y89rr8lu9vb.js","/_next/static/chunks/0a0n9f2-_rbp0.js","/_next/static/chunks/0l6dwbhfzph9w.js"],"ExampleDetailClient"]
 7:I[675049,["/_next/static/chunks/3uttw1_lsv8sm.js","/_next/static/chunks/2hscboar6z993.js"],"OutletBoundary"]
 8:"$Sreact.suspense"
 2:T412,{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Extension system showcase","description":"Combine decoration, edge, layout, transform, behavior, and plugin extensions","url":"https://g6lite.antv.vision/en/docs/examples/extension-system","mainEntityOfPage":"https://g6lite.antv.vision/en/docs/examples/extension-system","image":"https://g6lite.antv.vision/en/og/docs/examples/extension-system/image.png","inLanguage":"en","author":{"@type":"Organization","name":"AntV","url":"https://antv.antgroup.com"},"publisher":{"@type":"Organization","name":"AntV","url":"https://antv.antgroup.com"},"isPartOf":{"@id":"https://g6lite.antv.vision/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://g6lite.antv.vision/en"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://g6lite.antv.vision/en/docs"},{"@type":"ListItem","position":3,"name":"Extension system showcase","item":"https://g6lite.antv.vision/en/docs/examples/extension-system"}]}]}4:T1e9e,/**
@@ -264,7 +264,7 @@ export async function run(container: string | HTMLElement) {
   });
   return graph;
 }
-0:{"rsc":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],[["$","$L3","extension-system",{"id":"extension-system","locale":"en","initialSource":"$4"}]]],["$L5"],"$L6"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"nZWnSvKjfLiPEI3HDwQxW"}
+0:{"rsc":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],[["$","$L3","extension-system",{"id":"extension-system","locale":"en","initialSource":"$4"}]]],["$L5"],"$L6"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"cWMbsjzQqe-VQVOB_iAz1"}
 5:["$","script","script-0",{"src":"/_next/static/chunks/0l6dwbhfzph9w.js","async":true}]
 6:["$","$L7",null,{"children":["$","$8",null,{"name":"Next.MetadataOutlet","children":"$@9"}]}]
 9:null

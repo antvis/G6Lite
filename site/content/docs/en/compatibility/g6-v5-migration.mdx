@@ -12,7 +12,7 @@ Validate the most complex nodes, interactions, labels, and groups first. Keep G6
 ## Installation and imports
 
 ```bash
-npm install @antv/g6-lite@0.1.0
+npm install @antv/g6-lite@0.1.1
 ```
 
 Import values and types from @antv/g6-lite only; do not migrate to deep src/dist paths.
@@ -71,7 +71,7 @@ Runtime node additions require positions; full replacement and incremental write
 
 ## Node, Edge and Combo configuration
 
-Built-in circle/rect and common edges reuse WebGL primitives; they do not replace arbitrary scene-graph shapes. State styles live in node.stateStyles, edge.stateStyles, and combo.style.stateStyles. `0.1.0` provides Combo groups; APIs for nesting, collapsing, and changing membership at runtime remain experimental. Review [Combo configuration and limitations](/en/docs/api/options#options-combo) before migrating those features.
+Built-in circle/rect and common edges reuse WebGL primitives; they do not replace arbitrary scene-graph shapes. State styles live in node.stateStyles, edge.stateStyles, and combo.style.stateStyles. `0.1.1` provides Combo groups; APIs for nesting, collapsing, and changing membership at runtime remain experimental. Review [Combo configuration and limitations](/en/docs/api/options#options-combo) before migrating those features.
 
 [Nodes](/en/docs/guides/node#options-node) · [Edges](/en/docs/api/options#options-edge) · [Combo](/en/docs/api/options#options-combo)
 

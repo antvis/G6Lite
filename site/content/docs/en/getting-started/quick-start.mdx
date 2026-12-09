@@ -20,17 +20,17 @@ For projects using a bundler such as Vite or Webpack, install G6Lite with one of
 
 ```bash
 # npm
-npm install @antv/g6-lite@0.1.0
+npm install @antv/g6-lite@0.1.1
 ```
 
 ```bash
 # pnpm
-pnpm add @antv/g6-lite@0.1.0
+pnpm add @antv/g6-lite@0.1.1
 ```
 
 ```bash
 # Yarn
-yarn add @antv/g6-lite@0.1.0
+yarn add @antv/g6-lite@0.1.1
 ```
 
 </div>
@@ -110,7 +110,7 @@ Call `graph.destroy()` before removing the container or unmounting the component
 The ESM CDN imports `Graph` through a module script and loads the selected layout. For a regular `<script>` tag, use the [UMD integration](#cdn-umd) below.
 
 ```js
-import { Graph } from 'https://esm.sh/@antv/g6-lite@0.1.0?bundle';
+import { Graph } from 'https://esm.sh/@antv/g6-lite@0.1.1?bundle';
 ```
 
 ### Create the graph
@@ -128,7 +128,7 @@ Save the HTML below as `index.html` and open it in your browser.
   <body>
     <div id="container" style="height: 360px"></div>
     <script type="module">
-      import { Graph } from 'https://esm.sh/@antv/g6-lite@0.1.0?bundle';
+      import { Graph } from 'https://esm.sh/@antv/g6-lite@0.1.1?bundle';
 
       const data = {
         nodes: [
@@ -188,11 +188,11 @@ Save the HTML below as `index.html` and open it in your browser.
 
 ### Use the UMD script [#cdn-umd]
 
-The UMD script includes runtime dependencies and built-in layouts. This `0.1.0` example uses the built-in `force` layout to draw two nodes and one edge with `G6Lite.Graph`:
+The UMD script includes runtime dependencies and built-in layouts. This `0.1.1` example uses the built-in `force` layout to draw two nodes and one edge with `G6Lite.Graph`:
 
 ```html
 <div id="container" style="width: 100%; height: 360px"></div>
-<script src="https://cdn.jsdelivr.net/npm/@antv/g6-lite@0.1.0/dist/g6-lite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@antv/g6-lite@0.1.1/dist/g6-lite.min.js"></script>
 <script>
   const graph = new G6Lite.Graph({
     container: '#container',

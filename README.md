@@ -11,7 +11,7 @@ English | [简体中文](./README.zh-CN.md)
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@antv/g6-lite/v/0.1.0"><img alt="npm version" src="https://img.shields.io/badge/version-0.1.0-blue"></a>
+  <a href="https://www.npmjs.com/package/@antv/g6-lite/v/0.1.1"><img alt="npm version" src="https://img.shields.io/badge/version-0.1.1-blue"></a>
   <a href="https://github.com/antvis/G6Lite/actions/workflows/build.yml"><img alt="build" src="https://github.com/antvis/G6Lite/actions/workflows/build.yml/badge.svg"></a>
   <a href="https://unpkg.com/@antv/g6-lite/dist/g6-lite.min.js"><img alt="UMD gzip size" src="https://img.badgesize.io/https://unpkg.com/@antv/g6-lite/dist/g6-lite.min.js?compression=gzip&amp;label=UMD%20gzip"></a>
   <a href="./LICENSE"><img alt="MIT license" src="https://img.shields.io/npm/l/@antv/g6-lite.svg"></a>
@@ -37,7 +37,7 @@ English | [简体中文](./README.zh-CN.md)
 ## Install
 
 ```bash
-npm install @antv/g6-lite@0.1.0
+npm install @antv/g6-lite@0.1.1
 ```
 
 ## Quick Start
@@ -85,11 +85,11 @@ Only package-root exports from `@antv/g6-lite` and `package.json#exports` are pu
 
 ## CDN / UMD
 
-Use the UMD build in a browser to access `window.G6Lite`. This example uses the built-in `force` layout in `0.1.0`. See the [layout overview](https://g6lite.antv.vision/en/docs/guides/layout-overview) for layout options by version.
+Use the UMD build in a browser to access `window.G6Lite`. This example uses the built-in `force` layout in `0.1.1`. See the [layout overview](https://g6lite.antv.vision/en/docs/guides/layout-overview) for layout options by version.
 
 ```html
 <div id="container" style="width: 100%; height: 500px"></div>
-<script src="https://cdn.jsdelivr.net/npm/@antv/g6-lite@0.1.0/dist/g6-lite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@antv/g6-lite@0.1.1/dist/g6-lite.min.js"></script>
 <script>
   const graph = new G6Lite.Graph({
     container: '#container',

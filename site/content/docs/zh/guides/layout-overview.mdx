@@ -33,11 +33,11 @@ import { NodeDocExample } from '@/components/node-doc-example';
 
 ## 内置与外部布局 [#builtin-and-external-layouts]
 
-本页的外部布局类示例需要包含布局重构的 G6Lite 构建。已发布的 `0.1.0` 仍使用 `type: 'dagre'` 等内置字符串名称，思维导图等可选布局从 `@antv/g6-lite/layouts/*` 导入后注册。
+本页的外部布局类示例要求 `@antv/g6-lite >= 0.1.1`。从 `0.1.0` 升级时，将 `type: 'dagre'` 等非力导向布局字符串改为从 `@antv/layout` 导入的布局类。`@antv/g6-lite/layouts/*` 和 `g6-lite-layouts.min.js` 已移除，可选布局也改为从 `@antv/layout` 导入，无需注册。
 
 G6Lite 只内置面向大规模图分析的四种力导向布局：`force`、`force-atlas2`、`d3-force`、`fruchterman`，直接用字符串指定即可。
 
-使用支持布局类的 G6Lite 构建时，在应用中安装 `@antv/layout`，再导入布局类并作为 `layout.type` 传入。
+在应用中安装 `@antv/layout`，再导入布局类并作为 `layout.type` 传入。
 
 ```bash
 npm install @antv/layout@2.1.1

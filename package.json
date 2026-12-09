@@ -1,6 +1,6 @@
 {
   "name": "@antv/g6-lite",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lightweight graph visualization, built for large-scale relationship data",
   "type": "module",
   "main": "dist/index.js",

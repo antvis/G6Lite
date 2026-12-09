@@ -2,7 +2,7 @@
 
 Choose by the question the graph should answer, then tune against actual node sizes and labels. Preserve known `x`/`y` by omitting layout.
 
-The external class examples below require a G6Lite build that includes the layout refactor and `@antv/layout@2.1.1` as a direct dependency. For the published G6Lite `0.1.0`, use built-in string names such as `dagre`. Import and register optional layouts from `@antv/g6-lite/layouts/*`, or load the same release's `g6-lite-layouts.min.js` alongside the main UMD script and register from `G6LiteLayouts`.
+The external class examples below require G6Lite `>= 0.1.1` and `@antv/layout@^2.1.1` as a direct dependency. Only for the older G6Lite `0.1.0`, use built-in string names such as `dagre`. Import and register optional layouts from `@antv/g6-lite/layouts/*`, or load the same release's `g6-lite-layouts.min.js` alongside the main UMD script and register from `G6LiteLayouts`.
 
 ## Decision table
 
@@ -57,7 +57,7 @@ The same pattern applies to `CircularLayout`, `GridLayout`, `DagreLayout`, `Conc
 
 ## CDN: use built-in layouts or load @antv/layout separately
 
-Use the built-in force-directed layouts with the main UMD script. To use a layout class, serve the `g6-lite.min.js` from a G6Lite build that includes the layout refactor and load the AntV Layout UMD script:
+Use the built-in force-directed layouts with the main UMD script. To use a layout class, serve `g6-lite.min.js` from G6Lite 0.1.1 or later and load the AntV Layout UMD script:
 
 ```html
 <div id="container" style="width: 100%; height: 360px"></div>

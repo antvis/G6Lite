@@ -25,7 +25,7 @@ Read only the resources needed for the current task. Paths below are relative to
 ## Work from the actual environment
 
 1. Identify the runtime/framework, input data, approximate node/edge counts, required interactions, and target viewport. Infer routine choices from the project; ask only when missing information changes the implementation.
-2. In an existing project, inspect the installed package version and public declarations before choosing options. The basic examples work with 0.1.0. External layout classes require a G6Lite build that includes the layout refactor.
+2. In an existing project, inspect the installed package version and public declarations before choosing options. The basic examples work with 0.1.0. External layout classes require G6Lite 0.1.1 or later.
 3. For a new graph, prove the container and data with a small runnable configuration. Preserve an existing working instance when modifying a graph.
 4. Add the selected layout, visual encoding, and interactions. Use public state/data APIs for updates and destroy the instance on unmount.
 5. Validate the requested behavior in a browser when available. Report the delivered files, how to run them, what was checked, and any capability still unverified.
@@ -40,7 +40,7 @@ Default to this unversioned URL for standalone examples and previews:
 <script src="https://unpkg.com/@antv/g6-lite"></script>
 ```
 
-It resolves npm's `latest` tag and the package's UMD entry, exposing `window.G6Lite`. Do not hardcode `0.1.0` throughout generated examples. When the user requests a fixed release or reproducible deployment, resolve and use that exact version. The unversioned URL does not upgrade an already loaded page.
+It resolves npm's `latest` tag and the package's UMD entry, exposing `window.G6Lite`. Do not hardcode a fixed version throughout generated examples unless requested. When the user requests a fixed release or reproducible deployment, resolve and use that exact version. The unversioned URL does not upgrade an already loaded page.
 
 For an alternative CDN, use `https://cdn.jsdelivr.net/npm/@antv/g6-lite/dist/g6-lite.min.js`. The layout loading steps depend on the G6Lite version. See [layouts.md](references/layouts.md) for the external class and 0.1.0 optional layout APIs.
 
